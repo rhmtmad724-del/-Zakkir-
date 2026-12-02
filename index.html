@@ -14,6 +14,8 @@
             --banner-grad: linear-gradient(135deg, #1f2937, #065f46);
             --btn-bg: #059669;
             --btn-hover: #047857;
+            --whatsapp-bg: #25d366;
+            --whatsapp-hover: #1ebe5d;
             --border-color: #333;
         }
 
@@ -26,6 +28,8 @@
             --banner-grad: linear-gradient(135deg, #2c3e50, #27ae60);
             --btn-bg: #27ae60;
             --btn-hover: #219653;
+            --whatsapp-bg: #25d366;
+            --whatsapp-hover: #1ebe5d;
             --border-color: #eee;
         }
 
@@ -38,6 +42,8 @@
             --banner-grad: linear-gradient(135deg, #1e40af, #0369a1);
             --btn-bg: #0284c7;
             --btn-hover: #0369a1;
+            --whatsapp-bg: #25d366;
+            --whatsapp-hover: #1ebe5d;
             --border-color: #475569;
         }
 
@@ -99,7 +105,6 @@
             font-size: 22px;
         }
 
-        /* نظام الصفحات المتعددة */
         .page {
             display: none;
         }
@@ -119,7 +124,7 @@
             font-size: 18px;
             margin: 15px 0;
             color: var(--box-text);
-            min-height: 60px;
+            min-height: 50px;
         }
 
         .action-btn {
@@ -130,6 +135,55 @@
             font-size: 15px;
             border-radius: 5px;
             cursor: pointer;
+            margin-top: 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .whatsapp-btn {
+            background-color: var(--whatsapp-bg);
+            color: white;
+            font-weight: bold;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: var(--whatsapp-hover);
+        }
+
+        /* تنسيق خيارات أسئلة السيرة */
+        .quiz-question {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .quiz-option-btn {
+            background-color: var(--container-bg);
+            color: var(--text-color);
+            border: 1px solid var(--box-text);
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .quiz-option-btn:hover {
+            background-color: var(--box-text);
+            color: white;
+        }
+
+        .quiz-result {
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 14px;
         }
 
         /* شريط التنقل السفلي */
@@ -159,7 +213,7 @@
             font-weight: bold;
         }
 
-        /* السبحة الإلكترونية */
+        /* السبحة */
         .counter-number {
             font-size: 45px;
             font-weight: bold;
@@ -173,7 +227,7 @@
             justify-content: center;
         }
 
-        /* أوقات الصلاة */
+        /* الصلاة */
         .prayer-times {
             text-align: right;
             font-size: 15px;
@@ -204,16 +258,27 @@
                 </div>
             </div>
 
-            <!-- 1. الصفحة الرئيسية -->
+            <!-- 1. الصفحة الرئيسية (تتضمن سؤال السيرة وقناة الواتساب) -->
             <div id="page-home" class="page active">
                 <div class="banner">
                     <h1>تطبيق ذَكِّر 🌙</h1>
-                    <p>رفيقك اليومي للذكر والقرآن والصلاة</p>
+                    <p>رفيقك اليومي للذكر والقرآن والسيرة</p>
                 </div>
+                
+                <!-- قناة الواتساب -->
                 <div class="section">
-                    <h3>💡 إشعار تذكيري نشط</h3>
-                    <p id="notificationText" style="font-size: 14px; color: var(--box-text);">جاري تحميل التذكيرات...</p>
-                    <button class="action-btn" onclick="triggerNotification()" style="font-size: 12px; padding: 6px 12px;">إرسال إشعار تجريبي</button>
+                    <h3>📢 قناة الواتساب الرسمية</h3>
+                    <p style="font-size: 13px; margin: 8px 0; color: var(--text-color);">انضم لقناتنا على الواتساب ليصلك كل جديد يومياً:</p>
+                    <a href="https://whatsapp.com/channel/0029VbCN7CA2f3EOO9zLi613" target="_blank" class="action-btn whatsapp-btn">انضم لقناة الواتساب 💬</a>
+                </div>
+
+                <!-- سؤال السيرة النبوية -->
+                <div class="section">
+                    <h3>📜 سؤال السيرة النبوية</h3>
+                    <div class="quiz-question" id="quizQuestionText">جاري تحميل السؤال...</div>
+                    <div class="quiz-options" id="quizOptionsContainer"></div>
+                    <div class="quiz-result" id="quizResultText"></div>
+                    <button class="action-btn" onclick="loadNewQuiz()" style="font-size: 12px; padding: 6px 12px; margin-top: 12px;">سؤال آخر</button>
                 </div>
             </div>
 
@@ -287,6 +352,70 @@
             btnElement.classList.add('active');
         }
 
+        // قاعدة بيانات أسئلة السيرة النبوية (اختيار من متعدد)
+        const selaQuiz = [
+            {
+                question: "ما هو اسم غار حراء الذي كان النبي ﷺ يتحنث فيه؟",
+                options: ["غار الثور", "غار حراء", "غار أُحد"],
+                correct: 1
+            },
+            {
+                question: "من هي أول زوجات النبي ﷺ؟",
+                options: ["عائشة بنت أبي بكر", "حفصة بنت عمر", "خديجة بنت خويلد"],
+                correct: 2
+            },
+            {
+                question: "في أي عام هجري كانت غزوة بدر الكبرى؟",
+                options: ["السنة الأولى للهجرة", "السنة الثانية للهجرة", "السنة الثالثة للهجرة"],
+                correct: 1
+            },
+            {
+                question: "من هو الصحابي الذي لُقب بـ (سيف الله المسلول)؟",
+                options: ["خالد بن الوليد", "حمزة بن عبد المطلب", "علي بن أبي طالب"],
+                correct: 0
+            },
+            {
+                question: "ما اسم المرضعة التي أُرضع النبي ﷺ في بني سعد عندها؟",
+                options: ["حليمة السعدية", "ثويبة الأسلمية", "شيماء بنت الحارث"],
+                correct: 0
+            }
+        ];
+
+        function loadNewQuiz() {
+            const randomIndex = Math.floor(Math.random() * selaQuiz.length);
+            const q = selaQuiz[randomIndex];
+            
+            document.getElementById("quizQuestionText").innerText = q.question;
+            document.getElementById("quizResultText").innerText = "";
+            
+            const optionsContainer = document.getElementById("quizOptionsContainer");
+            optionsContainer.innerHTML = "";
+            
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement("button");
+                btn.className = "quiz-option-btn";
+                btn.innerText = opt;
+                btn.onclick = function() {
+                    checkAnswer(index, q.correct);
+                };
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex, correctIndex) {
+            const resultText = document.getElementById("quizResultText");
+            if (selectedIndex === correctIndex) {
+                resultText.style.color = "#34d399";
+                resultText.innerText = "إجابة صحيحة! أحسنتِ 🌟";
+            } else {
+                resultText.style.color = "#f87171";
+                resultText.innerText = "إجابة خاطئة، حاولي مرة أخرى! ❌";
+            }
+        }
+
+        // تشغيل أول سؤال فور فتح التطبيق
+        loadNewQuiz();
+
         // الأذكار
         const azkar = [
             "سبحان الله وبحمده، سبحان الله العظيم",
@@ -322,20 +451,6 @@
             count = 0;
             document.getElementById("counterValue").innerText = count;
         }
-
-        // الإشعارات والتنبيهات
-        const reminders = [
-            "🔔 تذكير: لا تنسَ قراءة وردك من القرآن اليوم!",
-            "🌙 تذكير: وقت صلاة وقرب من الله، استعد لها.",
-            "📿 تذكير: ابدأ لسانك بذكر الله (سبحان الله وبحمده)."
-        ];
-        function triggerNotification() {
-            const randomRem = reminders[Math.floor(Math.random() * reminders.length)];
-            document.getElementById("notificationText").innerText = randomRem;
-            alert(randomRem); // تظهر كإشعار منبثق حقيقي داخل التطبيق
-        }
-        // عرض إشعار عشوائي أول ما يفتح التطبيق
-        document.getElementById("notificationText").innerText = reminders[0];
 
         // الثيمات
         function setTheme(themeName) {
