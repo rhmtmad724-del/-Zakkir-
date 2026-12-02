@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تطبيق ذَكِّر | ZAKKIR الشامل</title>
+    <title>تطبيق ذَكِّر الشامل</title>
     <style>
         :root {
             --bg-color: #fcf9f2;
@@ -409,8 +409,11 @@
 
             <!-- 3. القرآن الكريم وصوت المنشاوي -->
             <div id="page-quran" class="page">
-                <div class="section">
-                    <h3>📖 المصحف الشريف والتلاوة العطرة</h3>
+                <div class="section" id="quranSection" style="transition: all 0.3s ease;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+                        <h3 style="margin: 0; font-size: 14px;">📖 المصحف الشريف والتلاوة العطرة</h3>
+                        <button class="action-btn" onclick="toggleFullScreen()" style="width: auto; padding: 4px 10px; font-size: 11px; margin-top: 0;">⛶ ملء الشاشة</button>
+                    </div>
                     <p style="font-size: 11px; color: var(--box-text); text-align: center; margin: 4px 0;">استمع للشيخ محمد صديق المنشاوي وتصفح المصحف:</p>
                     
                     <div style="background: var(--container-bg); padding: 8px; border-radius: 10px; margin-bottom: 8px; border: 1px solid var(--border-color);">
@@ -421,7 +424,7 @@
                         </audio>
                     </div>
 
-                    <div style="background: #fff; border-radius: 10px; height: 82vh; overflow: hidden; border: 1px solid var(--border-color);">
+                    <div id="quranFrameContainer" style="background: #fff; border-radius: 10px; height: 75vh; overflow: hidden; border: 1px solid var(--border-color);">
                         <iframe src="https://quran.com/1" style="width: 100%; height: 100%; border: none;" title="المصحف الشريف"></iframe>
                     </div>
                 </div>
@@ -541,6 +544,30 @@
             const targetPage = document.getElementById('page-' + pageId);
             if(targetPage) targetPage.classList.add('active');
             if(btnEl) btnEl.classList.add('active');
+        }
+
+        // دالة تفعيل وضع ملء الشاشة لقسم القرآن الكريم
+        function toggleFullScreen() {
+            const elem = document.getElementById('quranSection');
+            if (!document.fullscreenElement) {
+                if (elem.requestFullscreen) {
+                    elem.requestFullscreen();
+                } else if (elem.webkitRequestFullscreen) { /* Safari */
+                    elem.webkitRequestFullscreen();
+                } else if (elem.msRequestFullscreen) { /* IE11 */
+                    elem.msRequestFullscreen();
+                }
+                document.getElementById('quranFrameContainer').style.height = '85vh';
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+                document.getElementById('quranFrameContainer').style.height = '75vh';
+            }
         }
 
         function updateClock() {
@@ -820,7 +847,7 @@
             {q: "كم عدد سور القرآن الكريم؟", opts: ["112 سورة", "114 سورة", "120 سورة"], ans: 1},
             {q: "في أي عام هجري وقعت غزوة بدر الكبرى؟", opts: ["السنة الأولى", "السنة الثانية", "السنة الثالثة"], ans: 1},
             {q: "من هو أول من أسلم من الصبيان؟", opts: ["علي بن أبي طالب", "زيد بن حارثة", "بلال بن رباح"], ans: 0}
-        ];  {q: " من الصحابي الملقب بـ الطيار ؟" , opts : ["جعفر ابن عبد الله" ,"عثمان بن عفان" , "زيد بن حارثة"], ans: 0}
+        ];
 
         function loadNewQuiz() {
             const qObj = quizList[Math.floor(Math.random() * quizList.length)];
@@ -836,7 +863,7 @@
                 b.onclick = () => {
                     if(idx === qObj.ans) {
                         document.getElementById('quizResultText').style.color = "#059669";
-                        document.getElementById('quizResultText').innerText = "إجابة صحيحة وموفقة! 🌷🤍";
+                        document.getElementById('quizResultText').innerText = "إجابة صحيحة ومففقة! 🌟";
                     } else {
                         document.getElementById('quizResultText').style.color = "#dc2626";
                         document.getElementById('quizResultText').innerText = "إجابة خاطئة، حاول مرة أخرى! ❌";
