@@ -3,59 +3,117 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تطبيق ذَكِّر</title>
+    <title>تطبيق ذَكِّر الشامل</title>
     <style>
         body {
             font-family: Tahoma, sans-serif;
             background-color: #f4f7f6;
             text-align: center;
-            padding: 50px;
+            padding: 20px;
             color: #333;
+            margin: 0;
         }
         .container {
             background-color: white;
-            padding: 30px;
+            padding: 20px;
             border-radius: 15px;
             box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            max-width: 400px;
+            max-width: 450px;
             margin: auto;
         }
-        h1 {
-            color: #2c3e50;
-        }
-        .zekr-box {
-            font-size: 20px;
-            margin: 20px 0;
+        .banner {
+            background: linear-gradient(135deg, #2c3e50, #27ae60);
+            color: white;
             padding: 20px;
-            background-color: #e8f4f8;
             border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            margin: 5px 0;
+            font-size: 24px;
+        }
+        .section {
+            background-color: #e8f4f8;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        h3 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        .box-content {
+            font-size: 18px;
+            margin: 10px 0;
             color: #2980b9;
+            min-height: 50px;
         }
         button {
             background-color: #27ae60;
             color: white;
             border: none;
-            padding: 10px 20px;
-            font-size: 16px;
+            padding: 8px 16px;
+            font-size: 14px;
             border-radius: 5px;
             cursor: pointer;
         }
         button:hover {
             background-color: #219653;
         }
+        .prayer-times {
+            text-align: right;
+            font-size: 16px;
+            background: #fff;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        .prayer-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <h1>تطبيق ذَكِّر 🌙</h1>
-        <p>ذكر بها قلبك</p>
-        
-        <div class="zekr-box" id="zekrDisplay">
-            سبحان الله وبحمده، سبحان الله العظيم
+        <!-- غلاف التطبيق -->
+        <div class="banner">
+            <h1>تطبيق ذَكِّر 🌙</h1>
+            <p>رفيقك اليومي للذكر والقرآن والصلاة</p>
         </div>
         
-        <button onclick="changeZekr()">ذكر آخر</button>
+        <!-- قسم الأذكار -->
+        <div class="section">
+            <h3>📿 الأذكار اليومية</h3>
+            <div class="box-content" id="zekrDisplay">
+                سبحان الله وبحمده، سبحان الله العظيم
+            </div>
+            <button onclick="changeZekr()">ذكر آخر</button>
+        </div>
+
+        <!-- قسم آيات القرآن الكريم -->
+        <div class="section">
+            <h3>📖 آية كريمة</h3>
+            <div class="box-content" id="quranDisplay">
+                "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ"
+            </div>
+            <button onclick="changeQuran()">آية أخرى</button>
+        </div>
+
+        <!-- قسم مواقيت الصلاة -->
+        <div class="section">
+            <h3>🕌 مواقيت الصلاة (اليوم)</h3>
+            <div class="prayer-times">
+                <div class="prayer-row"><span>الفجر</span> <b>05:00 ص</b></div>
+                <div class="prayer-row"><span>الشروق</span> <b>06:30 ص</b></div>
+                <div class="prayer-row"><span>الظهر</span> <b>11:54 ص</b></div>
+                <div class="prayer-row"><span>العصر</span> <b>02:45 م</b></div>
+                <div class="prayer-row"><span>المغرب</span> <b>05:10 م</b></div>
+                <div class="prayer-row"><span>العشاء</span> <b>06:30 م</b></div>
+            </div>
+        </div>
     </div>
 
     <script>
@@ -67,12 +125,23 @@
             "لا حول ولا قوة إلا بالله العلي العظيم"
         ];
 
+        const quranVerses = [
+            "\"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ\"",
+            "\"فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ\"",
+            "\"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ\"",
+            "\"وَتَوَكَّلْ عَلَى الْحَيِّ الَّذِي لَا يَمُوتُ\""
+        ];
+
         function changeZekr() {
             const randomIndex = Math.floor(Math.random() * azkar.length);
             document.getElementById("zekrDisplay").innerText = azkar[randomIndex];
+        }
+
+        function changeQuran() {
+            const randomIndex = Math.floor(Math.random() * quranVerses.length);
+            document.getElementById("quranDisplay").innerText = quranVerses[randomIndex];
         }
     </script>
 
 </body>
 </html>
-
