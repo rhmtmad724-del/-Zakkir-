@@ -93,7 +93,7 @@
 
         .prayer-times-mini {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 4px;
             margin-top: 10px;
             background: rgba(255, 255, 255, 0.18);
@@ -270,6 +270,16 @@
             margin-bottom: 8px;
         }
 
+        .subtle-note {font-size:11px;line-height:1.8;color:var(--text-color);opacity:.82;margin:5px 0 9px;}
+        .progress-track {height:9px;background:var(--border-color);border-radius:20px;overflow:hidden;margin:8px 0;}
+        .progress-fill {height:100%;width:0;background:var(--btn-bg);border-radius:20px;transition:width .2s;}
+        .bookmark-row {display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--container-bg);border:1px solid var(--border-color);border-radius:9px;padding:8px;margin:6px 0;text-align:right;}
+        .small-btn {border:1px solid var(--border-color);background:var(--box-bg);color:var(--text-color);border-radius:8px;padding:6px 9px;font-size:11px;cursor:pointer;}
+        body.dark-mode {--bg-color:#171614;--container-bg:#22201d;--text-color:#eee7dc;--box-bg:#302b25;--box-text:#d6b978;--border-color:#494137;--banner-grad:linear-gradient(135deg,#665334,#3f3424);}
+        body.dark-mode .grid-card:hover,body.dark-mode .item-card:hover {background:#393229;}
+        body.dark-mode .reader-body {background:#1a1917;}
+        body.dark-mode #quranFrameContainer {background:#fff;}
+
         /* نافذة القراءة المفهرسة والمنظمة */
         #detailModal {
             display: none;
@@ -351,6 +361,7 @@
                 <div class="header-icons">
                     <button class="icon-btn" onclick="switchPage('favorites')" title="المفضلة">❤️</button>
                     <button class="icon-btn" onclick="switchPage('notifications')" title="الإشعارات">🔔</button>
+                    <button class="icon-btn" id="nightModeBtn" onclick="toggleNightMode()" title="الوضع الليلي">🌙</button>
                     <label class="icon-btn" title="تغيير لون التطبيق">🎨<input type="color" id="themeColor" value="#b89753" style="display:none;" onchange="changeTheme(this.value)"></label>
                 </div>
             </div>
@@ -400,10 +411,30 @@
                         <span>🌙</span>
                         <h4>المناسبات</h4>
                     </div>
+                    <div class="grid-card" onclick="switchPage('tracker')">
+                        <span>📝</span>
+                        <h4>وردِي اليومي</h4>
+                    </div>
                 </div>
 
                 <div class="section" style="padding: 8px 12px; margin-bottom: 8px;">
                     <a href="https://whatsapp.com/channel/0029VbCN7CA2f3EOO9zLi613" target="_blank" class="action-btn whatsapp-btn" style="margin-top:0; font-size:12px;">انضم لقناة الواتساب الرسمية 💬</a>
+                </div>
+
+                <div class="section" style="padding: 10px;">
+                    <h3 style="font-size: 13px;">🌿 زاد اليوم: آية وحديث</h3>
+                    <div style="background:var(--container-bg);border:1px solid var(--border-color);border-radius:10px;padding:10px;margin-bottom:8px;text-align:right;">
+                        <b style="font-size:11px;color:var(--box-text);">📖 آية اليوم</b>
+                        <div id="dailyAyahText" style="font-size:14px;line-height:2.1;margin:7px 0;"></div>
+                        <div id="dailyAyahMeaning" class="subtle-note"></div>
+                        <div id="dailyAyahSource" style="font-size:10px;color:var(--box-text);"></div>
+                    </div>
+                    <div style="background:var(--container-bg);border:1px solid var(--border-color);border-radius:10px;padding:10px;text-align:right;">
+                        <b style="font-size:11px;color:var(--box-text);">🕊️ حديث اليوم</b>
+                        <div id="dailyHadithText" style="font-size:13px;line-height:2;margin:7px 0;"></div>
+                        <div id="dailyHadithSource" style="font-size:10px;color:var(--box-text);"></div>
+                    </div>
+                    <p class="subtle-note" style="margin-bottom:0;">يتغير المحتوى تلقائيًا كل يوم، مع ذكر مصدر الحديث ومرجع الآية.</p>
                 </div>
 
                 <div class="section" style="padding: 10px;">
@@ -444,9 +475,29 @@
                         <button class="action-btn" onclick="moveSurah(-1)" style="margin:0;padding:7px;font-size:11px;">السورة السابقة</button>
                         <button class="action-btn" onclick="moveSurah(1)" style="margin:0;padding:7px;font-size:11px;">السورة التالية</button>
                     </div>
+                    <div class="hide-on-full" style="background:var(--container-bg);border:1px solid var(--border-color);border-radius:10px;padding:9px;margin:8px 0;text-align:right;">
+                        <b style="font-size:12px;color:var(--box-text);">📌 موضع القراءة والعلامات المرجعية</b>
+                        <p class="subtle-note">يُحفظ اختيار السورة تلقائيًا. ولحفظ آية بعينها، اكتبي رقمها ثم اضغطي حفظ موضعي.</p>
+                        <div style="display:grid;grid-template-columns:1fr 90px;gap:6px;">
+                            <input id="lastAyahInput" class="form-control" type="number" min="1" max="286" placeholder="رقم الآية (اختياري)" style="margin:0;">
+                            <button class="small-btn" onclick="saveLastReading()">حفظ موضعي</button>
+                        </div>
+                        <div id="lastReadingLabel" class="subtle-note" style="margin-top:7px;">لم يتم حفظ موضع بعد.</div>
+                        <button class="action-btn" onclick="resumeLastReading()" style="margin:0 0 8px;padding:7px;">↩ متابعة آخر موضع</button>
+                        <div style="border-top:1px solid var(--border-color);padding-top:8px;margin-top:3px;">
+                            <b style="font-size:11px;">إضافة علامة مرجعية جديدة</b>
+                            <input id="bookmarkName" class="form-control" placeholder="اسم العلامة، مثل: موضع المراجعة" style="margin:6px 0;">
+                            <div style="display:grid;grid-template-columns:1fr 90px;gap:6px;">
+                                <select id="bookmarkSurah" class="form-control" style="margin:0;"></select>
+                                <input id="bookmarkAyah" class="form-control" type="number" min="1" max="286" placeholder="رقم الآية" style="margin:0;">
+                            </div>
+                            <button class="action-btn" onclick="addQuranBookmark()" style="margin:7px 0 0;padding:7px;">♡ حفظ العلامة</button>
+                            <div id="quranBookmarksList" style="margin-top:6px;"></div>
+                        </div>
+                    </div>
                     <div class="hide-on-full" style="background: var(--container-bg); padding: 8px; border-radius: 10px; margin-bottom: 8px; border: 1px solid var(--border-color);">
                         <div style="font-size: 11px; font-weight: bold; margin-bottom: 4px;">🎧 تلاوة بصوت القارئ الشيخ محمد صديق المنشاوي</div>
-                        <audio controls style="width: 100%; height: 32px;">
+                        <audio id="quranAudio" controls style="width: 100%; height: 32px;">
                             <source src="https://server11.mp3quran.net/minsh/SURA001.mp3" type="audio/mpeg">
                             متصفحك لا يدعم تشغيل الصوت
                         </audio>
@@ -480,11 +531,25 @@
                 </div>
             </div>
 
+            <!-- متابعة الورد اليومي -->
+            <div id="page-tracker" class="page">
+                <div class="section">
+                    <h3>📝 متابعة الورد اليومي</h3>
+                    <p class="subtle-note">اختاري ما أنجزتِه اليوم. تُحفظ العلامات على هذا الجهاز، وتبدأ قائمة جديدة تلقائيًا مع بداية يوم جديد.</p>
+                    <div id="trackerDate" style="text-align:center;font-size:11px;color:var(--box-text);"></div>
+                    <div id="trackerProgressText" style="font-weight:bold;text-align:center;margin-top:8px;">أنجزتِ 0 من 6</div>
+                    <div class="progress-track"><div id="trackerProgressBar" class="progress-fill"></div></div>
+                    <div id="trackerList"></div>
+                    <button class="action-btn" onclick="resetDailyTracker()" style="background:#8b7355;">إعادة ضبط متابعة اليوم</button>
+                </div>
+            </div>
+
             <!-- 5. المكتبة العلمية وقراءة الكتب المفهرسة -->
             <div id="page-library" class="page">
                 <div class="section">
                     <h3>📚 مكتبة القراءة الشرعية المعتبرة</h3>
                     <p style="font-size: 11px; color: var(--box-text); text-align: center; margin-bottom: 6px;">اضغط على أي كتاب لفتح فهارسه وقراءته كاملاً مرتباً 🤍</p>
+                    <input id="librarySearch" class="form-control" placeholder="ابحثي عن كتاب أو مؤلف..." oninput="renderLibrary(this.value)">
                     <div class="scrollable-list" id="libraryContainer"></div>
                 </div>
             </div>
@@ -526,10 +591,8 @@
             <div id="page-favorites" class="page">
                 <div class="section">
                     <h3>❤️ المحفوظات والمفضلة</h3>
-                    <div class="scrollable-list">
-                        <div class="item-card">📌 دعاء استخارة وراحة بال (محفوظ).</div>
-                        <div class="item-card">📌 فضل قيام الليل والاستغفار بالأسحار (محفوظ).</div>
-                    </div>
+                    <p class="subtle-note">هنا هتلاقي علامات المصحف المرجعية المحفوظة على جهازك.</p>
+                    <div class="scrollable-list" id="favoritesContainer"></div>
                 </div>
             </div>
         </div>
@@ -541,6 +604,7 @@
             <button class="nav-btn" onclick="switchPage('quran', this)">القرآن</button>
             <button class="nav-btn" onclick="switchPage('tasbeeh', this)">السبحة</button>
             <button class="nav-btn" onclick="switchPage('library', this)">المكتبة</button>
+            <button class="nav-btn" onclick="switchPage('tracker', this)">وردي</button>
         </div>
     </div>
 
@@ -573,6 +637,27 @@
             if(targetPage) targetPage.classList.add('active');
             if(btnEl) btnEl.classList.add('active');
         }
+
+        function readStore(key, fallback) {
+            try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+            catch (e) { return fallback; }
+        }
+        function writeStore(key, value) {
+            try { localStorage.setItem(key, JSON.stringify(value)); }
+            catch (e) { console.warn('تعذر حفظ البيانات على هذا الجهاز', e); }
+        }
+        function toggleNightMode() {
+            document.body.classList.toggle('dark-mode');
+            const enabled = document.body.classList.contains('dark-mode');
+            localStorage.setItem('zakkir-night-mode', enabled ? '1' : '0');
+            document.getElementById('nightModeBtn').innerText = enabled ? '☀️' : '🌙';
+        }
+        function initNightMode() {
+            const enabled = localStorage.getItem('zakkir-night-mode') === '1';
+            document.body.classList.toggle('dark-mode', enabled);
+            document.getElementById('nightModeBtn').innerText = enabled ? '☀️' : '🌙';
+        }
+        initNightMode();
 
         // دالة تفعيل وضع ملء الشاشة وإخفاء العناصر الأخرى
         function toggleFullScreen() {
@@ -611,22 +696,109 @@
             const now = new Date();
             let h = now.getHours(), m = now.getMinutes();
             document.getElementById('liveClock').innerText = (h < 10 ? '0':'') + h + ':' + (m < 10 ? '0':'') + m;
+            try { document.getElementById('hijriDate').innerText = new Intl.DateTimeFormat('ar-EG-u-ca-islamic', {day:'numeric',month:'long',year:'numeric'}).format(now) + ' هـ'; }
+            catch(e) { document.getElementById('hijriDate').innerText = 'ذَكِّر'; }
         }
         setInterval(updateClock, 1000);
         updateClock();
 
         // فهرس سور القرآن والتنقل بينها
         const surahNames = ["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+        const surahVerseCounts = [7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+        function isValidAyah(surah, ayah) { return Number.isInteger(ayah) && ayah >= 1 && ayah <= surahVerseCounts[surah-1]; }
         const surahSelect = document.getElementById('surahIndex');
         surahSelect.innerHTML = surahNames.map((name,i)=>`<option value="${i+1}">${i+1}. سورة ${name}</option>`).join('');
         let currentSurah = 1;
-        function goToSurah(value) {
+        const bookmarkSurahSelect = document.getElementById('bookmarkSurah');
+        bookmarkSurahSelect.innerHTML = surahNames.map((name,i)=>`<option value="${i+1}">${i+1}. ${name}</option>`).join('');
+        function quranUrl(surah, ayah) {
+            return `https://quran.com/${surah}${ayah ? '/' + ayah : ''}?locale=ar`;
+        }
+        function updateLastReadingLabel() {
+            const saved = readStore('zakkir-last-reading', null);
+            const label = document.getElementById('lastReadingLabel');
+            if (!saved) { label.innerText = 'لم يتم حفظ موضع بعد.'; return; }
+            label.innerText = `آخر موضع محفوظ: سورة ${surahNames[saved.surah-1]}${saved.ayah ? '، الآية ' + saved.ayah : ''}`;
+        }
+        function saveLastReading() {
+            const ayahRaw = document.getElementById('lastAyahInput').value.trim();
+            const ayah = ayahRaw ? Number(ayahRaw) : null;
+            if (ayahRaw && !isValidAyah(currentSurah, ayah)) { alert(`رقم الآية غير صحيح. سورة ${surahNames[currentSurah-1]} عدد آياتها ${surahVerseCounts[currentSurah-1]}.`); return; }
+            const saved = {surah:currentSurah, ayah:ayah, savedAt:new Date().toISOString()};
+            writeStore('zakkir-last-reading', saved);
+            updateLastReadingLabel();
+            alert('تم حفظ موضع القراءة على هذا الجهاز 🤍');
+        }
+        function resumeLastReading() {
+            const saved = readStore('zakkir-last-reading', null);
+            if (!saved) { alert('لم تحفظي موضع قراءة بعد.'); return; }
+            goToSurah(saved.surah, saved.ayah, false);
+        }
+        function goToSurah(value, ayah=null, updateSaved=true) {
             currentSurah = Math.max(1, Math.min(114, Number(value)||1));
-            document.getElementById('quranFrame').src = `https://quran.com/${currentSurah}?locale=ar`;
+            const targetAyah = ayah ? Number(ayah) : null;
+            document.getElementById('quranFrame').src = quranUrl(currentSurah, targetAyah);
             surahSelect.value = String(currentSurah);
+            bookmarkSurahSelect.value = String(currentSurah);
+            document.getElementById('quranAudio').src = `https://server11.mp3quran.net/minsh/SURA${String(currentSurah).padStart(3,'0')}.mp3`;
+            if (updateSaved) {
+                const old = readStore('zakkir-last-reading', null);
+                writeStore('zakkir-last-reading', {surah:currentSurah, ayah:null, savedAt:new Date().toISOString()});
+                document.getElementById('lastAyahInput').value = '';
+                updateLastReadingLabel();
+            }
         }
         function moveSurah(delta) { goToSurah(currentSurah + delta); }
-        function openQuranExternal() { window.open(`https://quran.com/${currentSurah}?locale=ar`, '_blank', 'noopener'); }
+        function openQuranExternal() { window.open(quranUrl(currentSurah), '_blank', 'noopener'); }
+        function addQuranBookmark() {
+            const name = document.getElementById('bookmarkName').value.trim() || `سورة ${surahNames[Number(bookmarkSurahSelect.value)-1]}`;
+            const surah = Number(bookmarkSurahSelect.value);
+            const ayah = Number(document.getElementById('bookmarkAyah').value);
+            if (!isValidAyah(surah, ayah)) { alert(`اكتبي رقم آية صحيحًا من 1 إلى ${surahVerseCounts[surah-1]} لسورة ${surahNames[surah-1]}.`); return; }
+            const list = readStore('zakkir-quran-bookmarks', []);
+            list.push({id:Date.now(),name,surah,ayah});
+            writeStore('zakkir-quran-bookmarks', list);
+            document.getElementById('bookmarkName').value = '';
+            document.getElementById('bookmarkAyah').value = '';
+            renderQuranBookmarks();
+        }
+        function renderQuranBookmarks() {
+            const list = readStore('zakkir-quran-bookmarks', []);
+            const box = document.getElementById('quranBookmarksList');
+            const favorites = document.getElementById('favoritesContainer');
+            box.innerHTML = '';
+            if (!list.length) box.innerHTML = '<p class="subtle-note">لا توجد علامات مرجعية حتى الآن.</p>';
+            list.forEach(item => {
+                const row = document.createElement('div'); row.className='bookmark-row';
+                const info = document.createElement('div'); info.style.flex='1';
+                const title = document.createElement('b'); title.style.fontSize='11px'; title.textContent=item.name;
+                const sub = document.createElement('div'); sub.className='subtle-note'; sub.textContent=`سورة ${surahNames[item.surah-1]} — الآية ${item.ayah}`;
+                info.append(title,sub);
+                const open = document.createElement('button'); open.className='small-btn'; open.textContent='فتح'; open.onclick=()=>goToSurah(item.surah,item.ayah,false);
+                const del = document.createElement('button'); del.className='small-btn'; del.textContent='حذف'; del.onclick=()=>deleteQuranBookmark(item.id);
+                row.append(info,open,del); box.appendChild(row);
+            });
+            if (favorites) {
+                favorites.innerHTML = '';
+                if (!list.length) favorites.innerHTML = '<div class="item-card">لا توجد محفوظات بعد. أضيفي علامة من قسم المصحف وستظهر هنا.</div>';
+                list.forEach(item=>{
+                    const row=document.createElement('div'); row.className='bookmark-row';
+                    const info=document.createElement('div'); info.style.flex='1'; info.textContent=`♡ ${item.name} — سورة ${surahNames[item.surah-1]}، الآية ${item.ayah}`;
+                    const open=document.createElement('button'); open.className='small-btn'; open.textContent='فتح'; open.onclick=()=>{switchPage('quran');goToSurah(item.surah,item.ayah,false);};
+                    row.append(info,open); favorites.appendChild(row);
+                });
+            }
+        }
+        function deleteQuranBookmark(id) {
+            writeStore('zakkir-quran-bookmarks', readStore('zakkir-quran-bookmarks', []).filter(x=>x.id!==id));
+            renderQuranBookmarks();
+        }
+        const initialReading = readStore('zakkir-last-reading', null);
+        if (initialReading) { currentSurah = initialReading.surah; surahSelect.value=String(currentSurah); bookmarkSurahSelect.value=String(currentSurah); }
+        document.getElementById('quranFrame').src = quranUrl(currentSurah, initialReading?.ayah || null);
+        document.getElementById('quranAudio').src = `https://server11.mp3quran.net/minsh/SURA${String(currentSurah).padStart(3,'0')}.mp3`;
+        updateLastReadingLabel();
+        renderQuranBookmarks();
 
         // مواقيت الصلاة من خدمة الحساب بعد موافقة المستخدم على الموقع
         function formatPrayerTime(value) {
@@ -724,7 +896,9 @@
         let activeAzkarType = 'sabah';
         function renderAzkar(type) {
             activeAzkarType = type;
-            activeAzkar = azkarData[type].map(item => ({...item, remaining:item.count}));
+            const key = `zakkir-azkar-${new Date().toLocaleDateString('en-CA')}-${type}`;
+            const saved = readStore(key, null);
+            activeAzkar = saved || azkarData[type].map(item => ({...item, remaining:item.count}));
             drawAzkar();
         }
         function drawAzkar() {
@@ -734,6 +908,7 @@
             container.innerHTML = `<div style="text-align:center; padding:8px; margin-bottom:8px; background:var(--container-bg); border:1px solid var(--border-color); border-radius:10px; color:var(--box-text); font-size:12px;">أُنجز ${completed} من ${total} ذكرًا <button class="action-btn" onclick="renderAzkar(activeAzkarType)" style="width:auto; margin:0 6px; padding:4px 8px; font-size:10px;">إعادة من البداية</button></div>`;
             if (!activeAzkar.length) {
                 container.innerHTML += `<div class="item-card" style="text-align:center; color:var(--box-text); font-weight:bold;">ما شاء الله! أتممت جميع الأذكار 🤍</div>`;
+                writeStore(`zakkir-azkar-${new Date().toLocaleDateString('en-CA')}-${activeAzkarType}`, activeAzkar);
                 return;
             }
             activeAzkar.forEach((item, index) => {
@@ -744,6 +919,7 @@
                 div.innerHTML = `<div style="line-height:2; font-size:13px;">${item.text}</div>${item.note ? `<div style="font-size:10px; color:var(--box-text); margin-top:5px;">تنبيه: ${item.note}</div>` : ''}<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:9px;"><span style="font-size:11px; color:var(--box-text);">${remainingText}</span><button class="action-btn" onclick="completeZekr(${index})" style="width:auto; margin:0; padding:6px 12px; font-size:11px;">${item.remaining > 1 ? 'تم الترديد' : 'إتمام الذكر ✓'}</button></div>`;
                 container.appendChild(div);
             });
+            writeStore(`zakkir-azkar-${new Date().toLocaleDateString('en-CA')}-${activeAzkarType}`, activeAzkar);
         }
         function completeZekr(index) {
             if (!activeAzkar[index]) return;
@@ -753,14 +929,17 @@
         }
         renderAzkar('sabah');
 
-        let count = 0;
+        let count = Number(localStorage.getItem('zakkir-tasbeeh-count') || 0);
+        document.getElementById('counterVal').innerText = count;
         function countUp() {
             count++;
             document.getElementById('counterVal').innerText = count;
+            localStorage.setItem('zakkir-tasbeeh-count', String(count));
         }
         function resetCounter() {
             count = 0;
             document.getElementById('counterVal').innerText = count;
+            localStorage.setItem('zakkir-tasbeeh-count', '0');
         }
         function updateZekrTarget() {
             const sel = document.getElementById('tasbeehSelect').value;
@@ -775,10 +954,21 @@
                 opt.value = val; opt.innerText = val;
                 sel.appendChild(opt);
                 sel.value = val;
+                const custom = readStore('zakkir-custom-adhkar', []);
+                if (!custom.includes(val)) { custom.push(val); writeStore('zakkir-custom-adhkar', custom); }
+                localStorage.setItem('zakkir-selected-zekr', val);
                 updateZekrTarget();
                 document.getElementById('customZekr').value = '';
             }
         }
+        readStore('zakkir-custom-adhkar', []).forEach(value => {
+            const opt=document.createElement('option'); opt.value=value; opt.textContent=value;
+            document.getElementById('tasbeehSelect').appendChild(opt);
+        });
+        const savedTasbeeh = localStorage.getItem('zakkir-selected-zekr');
+        if (savedTasbeeh && [...document.getElementById('tasbeehSelect').options].some(o=>o.value===savedTasbeeh)) document.getElementById('tasbeehSelect').value=savedTasbeeh;
+        document.getElementById('activeZekrLabel').innerText=document.getElementById('tasbeehSelect').value;
+        document.getElementById('tasbeehSelect').addEventListener('change',()=>localStorage.setItem('zakkir-selected-zekr',document.getElementById('tasbeehSelect').value));
 
         // بيانات المكتبة الكاملة (الأربعون النووية كاملة بجميع أحاديثها مع الشرح والفهرس)
         const libraryData = [
@@ -811,7 +1001,7 @@
                     },
                     {
                         name: "الدرس الرابع: أقسام التوحيد وشرائط الصلاة",
-                        content: "بيان توحيد الربوبية وتوحيد الأولوية وتوحيد الأسماء والصفات، وشروط الصلاة وأركانها وواجباتها."
+                        content: "بيان توحيد الربوبية وتوحيد الألوهية وتوحيد الأسماء والصفات، وشروط الصلاة وأركانها وواجباتها."
                     }
                 ]
             },
@@ -833,10 +1023,10 @@
             }
         ];
 
-        function renderLibrary() {
+        function renderLibrary(query='') {
             const container = document.getElementById('libraryContainer');
             container.innerHTML = '';
-            libraryData.forEach((item) => {
+            libraryData.filter(item => (item.title + ' ' + item.author).toLowerCase().includes(String(query).toLowerCase())).forEach((item) => {
                 const div = document.createElement('div');
                 div.className = 'item-card';
                 const actionText = item.type === 'pdf'
@@ -933,8 +1123,8 @@
 
         const quizList = [
             {q: "من هو الصحابي الجليل الملقب بسيف الله المسلول؟", opts: ["خالد بن الوليد", "حمزة بن عبد المطلب", "علي بن أبي طالب"], ans: 0},
-            {q: "من هو الصحابي الجليل الملقب بأبو تراب وباب مدينة العلم؟", opts: ["عمر بن الخطاب", "علي بن أبي طالب", "عثمان بن عفان"], ans: 1},
-            {q: "ما هي السورة التي تسمى قلب القرآن؟", opts: ["سورة الملك", "سورة يس", "سورة الواقعة"], ans: 1},
+            {q: "من الصحابي الذي كناه النبي ﷺ بأبي تراب؟", opts: ["عمر بن الخطاب", "علي بن أبي طالب", "عثمان بن عفان"], ans: 1},
+            {q: "ما السورة التي ورد في صحيح البخاري أنها تعدل ثلث القرآن؟", opts: ["سورة الإخلاص", "سورة الفلق", "سورة الناس"], ans: 0},
             {q: "كم عدد سور القرآن الكريم؟", opts: ["112 سورة", "114 سورة", "120 سورة"], ans: 1},
             {q: "في أي عام هجري وقعت غزوة بدر الكبرى؟", opts: ["السنة الأولى", "السنة الثانية", "السنة الثالثة"], ans: 1},
             {q: "من هو أول من أسلم من الصبيان؟", opts: ["علي بن أبي طالب", "زيد بن حارثة", "بلال بن رباح"], ans: 0}
@@ -954,7 +1144,7 @@
                 b.onclick = () => {
                     if(idx === qObj.ans) {
                         document.getElementById('quizResultText').style.color = "#059669";
-                        document.getElementById('quizResultText').innerText = "إجابة صحيحة ومففقة! 🌟";
+                        document.getElementById('quizResultText').innerText = "إجابة صحيحة وموفقة! 🌟";
                     } else {
                         document.getElementById('quizResultText').style.color = "#dc2626";
                         document.getElementById('quizResultText').innerText = "إجابة خاطئة، حاول مرة أخرى! ❌";
@@ -965,10 +1155,70 @@
         }
         loadNewQuiz();
 
+        const dailyAyat = [
+            {text:'﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾',meaning:'تذكير بأن الشدة لا تدوم، وأن الله جعل مع العسر يسرًا وفرجًا.',source:'سورة الشرح: 5–6 — المعنى مستفاد من تفسير السعدي.'},
+            {text:'﴿الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾',meaning:'تسكن قلوب المؤمنين وتطمئن بذكر الله والإقبال عليه.',source:'سورة الرعد: 28 — المعنى مستفاد من تفسير السعدي.'},
+            {text:'﴿وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنتُمُ الْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ﴾',meaning:'نهيٌ عن الوهن والحزن، وتثبيت للمؤمنين عند الشدائد.',source:'سورة آل عمران: 139 — المعنى إجمالي.'},
+            {text:'﴿قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا﴾',meaning:'دعوة إلى عدم اليأس من رحمة الله، والمسارعة إلى التوبة؛ فالآية فيمن تاب وأناب.',source:'سورة الزمر: 53 — يُراجع تفسير الآية لفهم سياقها.'}
+        ];
+        const dailyAhadith = [
+            {text:'«إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى».',source:'متفق عليه: رواه البخاري ومسلم.'},
+            {text:'«من كان يؤمن بالله واليوم الآخر فليقل خيرًا أو ليصمت».',source:'متفق عليه: رواه البخاري ومسلم.'},
+            {text:'«الكلمة الطيبة صدقة».',source:'متفق عليه: رواه البخاري ومسلم.'},
+            {text:'«أحب الأعمال إلى الله أدومها وإن قل».',source:'متفق عليه: رواه البخاري ومسلم.'},
+            {text:'«يسروا ولا تعسروا، وبشروا ولا تنفروا».',source:'متفق عليه: رواه البخاري ومسلم.'}
+        ];
+        function renderDailyReminder() {
+            const start=new Date(new Date().getFullYear(),0,0);
+            const day=Math.floor((new Date()-start)/86400000);
+            const ayah=dailyAyat[day%dailyAyat.length], hadith=dailyAhadith[day%dailyAhadith.length];
+            document.getElementById('dailyAyahText').textContent=ayah.text;
+            document.getElementById('dailyAyahMeaning').textContent=ayah.meaning;
+            document.getElementById('dailyAyahSource').textContent=ayah.source;
+            document.getElementById('dailyHadithText').textContent=hadith.text;
+            document.getElementById('dailyHadithSource').textContent=hadith.source;
+        }
+        renderDailyReminder();
+
         function changeTheme(hex) {
             document.documentElement.style.setProperty('--btn-bg', hex);
             document.documentElement.style.setProperty('--box-text', hex);
+            localStorage.setItem('zakkir-accent-color', hex);
         }
+        const savedAccent = localStorage.getItem('zakkir-accent-color');
+        if (savedAccent) { document.getElementById('themeColor').value=savedAccent; changeTheme(savedAccent); }
+
+        // متابعة العادات اليومية: تُحفظ محليًا بحسب تاريخ اليوم.
+        const dailyTasks = [
+            'قراءة الورد القرآني',
+            'أذكار الصباح',
+            'أذكار المساء',
+            'أذكار النوم',
+            'ورد الاستغفار',
+            'الصلاة على النبي ﷺ'
+        ];
+        function todayKey() { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+        function renderDailyTracker() {
+            const key='zakkir-daily-tracker-'+todayKey();
+            const state=readStore(key, {});
+            document.getElementById('trackerDate').textContent=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+            const list=document.getElementById('trackerList'); list.innerHTML='';
+            dailyTasks.forEach((task,index)=>{
+                const label=document.createElement('label'); label.className='bookmark-row'; label.style.cursor='pointer';
+                const cb=document.createElement('input'); cb.type='checkbox'; cb.checked=!!state[index]; cb.style.width='19px'; cb.style.height='19px';
+                const txt=document.createElement('span'); txt.style.flex='1'; txt.style.fontSize='12px'; txt.textContent=task;
+                cb.addEventListener('change',()=>{const latest=readStore(key,{});latest[index]=cb.checked;writeStore(key,latest);renderDailyTracker();});
+                label.append(cb,txt); list.appendChild(label);
+            });
+            const done=dailyTasks.filter((_,i)=>!!state[i]).length;
+            document.getElementById('trackerProgressText').textContent=`أنجزتِ ${done} من ${dailyTasks.length}`;
+            document.getElementById('trackerProgressBar').style.width=`${done/dailyTasks.length*100}%`;
+        }
+        function resetDailyTracker() {
+            if (!confirm('هل تريدين إعادة ضبط متابعة اليوم؟')) return;
+            localStorage.removeItem('zakkir-daily-tracker-'+todayKey()); renderDailyTracker();
+        }
+        renderDailyTracker();
     </script>
 </body>
 </html>
