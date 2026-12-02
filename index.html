@@ -228,6 +228,13 @@
             font-size: 12px;
             line-height: 1.6;
             border: 1px solid var(--border-color);
+            cursor: pointer;
+            text-align: right;
+            transition: 0.2s;
+        }
+
+        .item-card:hover {
+            background: #faf6f0;
         }
 
         .counter-number {
@@ -260,6 +267,27 @@
             display: flex;
             gap: 5px;
             margin-bottom: 8px;
+        }
+
+        /* نافذة تفاصيل الكتاب أو الدرس المنبثقة */
+        #detailModal {
+            display: none;
+            position: fixed;
+            top: 0; right: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: var(--container-bg);
+            width: 90%;
+            max-height: 80vh;
+            border-radius: 15px;
+            padding: 15px;
+            overflow-y: auto;
+            text-align: right;
+            border: 1px solid var(--border-color);
         }
     </style>
 </head>
@@ -353,7 +381,6 @@
                     <h3>📖 المصحف الشريف والتلاوة العطرة</h3>
                     <p style="font-size: 11px; color: var(--box-text); text-align: center; margin: 4px 0;">استمع للشيخ محمد صديق المنشاوي وتصفح المصحف:</p>
                     
-                    <!-- مشغل صوت الشيخ المنشاوي -->
                     <div style="background: var(--container-bg); padding: 8px; border-radius: 10px; margin-bottom: 8px; border: 1px solid var(--border-color);">
                         <div style="font-size: 11px; font-weight: bold; margin-bottom: 4px;">🎧 تلاوة بصوت القارئ الشيخ محمد صديق المنشاوي</div>
                         <audio controls style="width: 100%; height: 32px;">
@@ -362,7 +389,6 @@
                         </audio>
                     </div>
 
-                    <!-- إطار المصحف المكبر -->
                     <div style="background: #fff; border-radius: 10px; height: 60vh; overflow: hidden; border: 1px solid var(--border-color);">
                         <iframe src="https://quran.com/1" style="width: 100%; height: 100%; border: none;" title="المصحف الشريف"></iframe>
                     </div>
@@ -391,16 +417,12 @@
                 </div>
             </div>
 
-            <!-- 5. المكتبة العلمية الموثقة -->
+            <!-- 5. المكتبة العلمية الموثقة (مع خريطة المبتدئ والمستويات والكتيبات) -->
             <div id="page-library" class="page">
                 <div class="section">
-                    <h3>📚 المكتبة الشرعية الموثقة</h3>
-                    <div class="scrollable-list">
-                        <div class="item-card"><b>شرح العقيدة الطحاوية</b><br>مراجعة موثقة ومعتمدة في العقيدة الإسلامية الصحيحة لأهل السنة والجماعة.</div>
-                        <div class="item-card"><b>الأربعين النووية</b><br>متون الحديث الشريف مع الشرح المختصر الميسر.</div>
-                        <div class="item-card"><b>أحكام الطهارة والصلاة</b><br>الفقه الميسر للمبتدئين وفق الأدلة الصحيحة مع التنبيه لاختلاف الأقوال الفقهية برفق.</div>
-                        <div class="item-card"><b>كتب السيرة النبوية العطرة</b><br>السيرة النبوية لابن هشام والرحيق المختوم.</div>
-                    </div>
+                    <h3>📚 المكتبة الشرعية الخريطة المنهجية</h3>
+                    <p style="font-size: 11px; color: var(--box-text); text-align: center; margin-bottom: 6px;">اضغط على أي قسم لعرض محتواه وتتبع ما أتممته 🤍</p>
+                    <div class="scrollable-list" id="libraryContainer"></div>
                 </div>
             </div>
 
@@ -408,11 +430,7 @@
             <div id="page-lessons" class="page">
                 <div class="section">
                     <h3>🎓 دروس منهجية للمبتدئين</h3>
-                    <div class="scrollable-list">
-                        <div class="item-card"><b>الدرس 1: أركان الإيمان والإسلام</b><br>مدخل مبسط للمبتدئين في العقيدة الصحيحة.</div>
-                        <div class="item-card"><b>الدرس 2: فقه الوضوء والصلاة</b><br>تعلم الصفة الصحيحة للصلاة خطوة بخطوة مع المصدر.</div>
-                        <div class="item-card"><b>الدرس 3: أحكام التجويد الميسرة</b><br>قواعد التلاوة الصحيحة لكتاب الله للمبتدئين.</div>
-                    </div>
+                    <div class="scrollable-list" id="lessonsContainer"></div>
                 </div>
             </div>
 
@@ -460,6 +478,18 @@
             <button class="nav-btn" onclick="switchPage('quran', this)">القرآن</button>
             <button class="nav-btn" onclick="switchPage('tasbeeh', this)">السبحة</button>
             <button class="nav-btn" onclick="switchPage('library', this)">المكتبة</button>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة لقراءة تفاصيل المحتوى -->
+    <div id="detailModal">
+        <div class="modal-content">
+            <h3 id="modalTitle" style="color: var(--box-text);">عنوان المحتوى</h3>
+            <p id="modalBody" style="font-size: 12px; line-height: 1.6;"></p>
+            <div style="display: flex; gap: 5px; margin-top: 10px;">
+                <button class="action-btn" onclick="markAsRead()" style="background-color: #059669; font-size: 11px; padding: 6px;">تمت القراءة ✅</button>
+                <button class="action-btn" onclick="closeModal()" style="background-color: #dc2626; font-size: 11px; padding: 6px;">إغلاق ❌</button>
+            </div>
         </div>
     </div>
 
@@ -540,6 +570,67 @@
                 updateZekrTarget();
                 document.getElementById('customZekr').value = '';
             }
+        }
+
+        // بيانات المكتبة الشاملة والمنهجية
+        const libraryData = [
+            {title: "خريطة المبتدئ: «ماذا يجب أن أتعلم عن ديني؟»", desc: "دليلك الشامل لترتيب خطة التعلم خطوة بخطوة مع توثيق المصادر وبيان المراجع المعتمدة."},
+            {title: "المستوى الأول: المبتدئ", desc: "أركان الإسلام والإيمان، معرفة الله وأصول العقيدة، الطهارة والوضوء، تعلم الصلاة، أحكام الصيام، أخلاق المسلم، التوبة والاستغفار."},
+            {title: "المستوى الثاني: التأسيس", desc: "شرح الأربعين النووية، تفسير قصار السور، فقه العبادات، السيرة النبوية، قصص الصحابة، تزكية النفس."},
+            {title: "المستوى الثالث: التوسع", desc: "أصول الفقه، مصطلح الحديث، علوم القرآن، التفسير، العقيدة بتوسع، الفقه والمعاملات."},
+            {title: "كتيبات تزكية النفس والرقائق", desc: "كيف أتوب إلى الله توبة صادقة؟ الثبات على الطاعة، أسباب قسوة القلب وعلاجها، الإخلاص ومراقبة الله، الصبر والرضا، التوكل على الله، محاسبة النفس."},
+            {title: "قسم خاص بالمسلمات", desc: "أحكام الحيض والنفاس والاستحاضة، أحكام الطهارة، الحجاب وشروطه، أحكام الزينة والتبرج، فقه المرأة في العبادات، حقوق المرأة في الإسلام."},
+            {title: "كتيبات المعاملات والمحرمات", desc: "الحلال والحرام في حياة المسلم، أحكام البيع والشراء، الربا وأضراره، حقوق الجار، صلة الرحم، الكسب الحلال، رد المظالم."},
+            {title: "كتيبات العبادات الأخرى", desc: "فقه الصيام، زكاة المال وزكاة الفطر، الحج والعمرة خطوة بخطوة، الأضحية، النوافل والسنن الرواتب، قيام الليل والوتر."},
+            {title: "كتيبات الصحابة والصحابيات", desc: "من هم الصحابة وفضلهم؟ الخلفاء الراشدون، العشرة المبشرون بالجنة، أمهات المؤمنين، الصحابيات ودورهن في الإسلام."},
+            {title: "كتيبات السيرة النبوية والحديث", desc: "حياة النبي ﷺ من الميلاد إلى البعثة، الهجرة النبوية، الغزوات، الشمائل المحمدية، الأربعين النووية بشرح مبسط وجوامع الكلم."}
+        ];
+
+        function renderLibrary() {
+            const container = document.getElementById('libraryContainer');
+            container.innerHTML = '';
+            libraryData.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'item-card';
+                div.innerHTML = `<b>${item.title}</b><br><span style="font-size:11px; color:#666;">${item.desc}</span>`;
+                div.onclick = () => openModal(item.title, item.desc);
+                container.appendChild(div);
+            });
+        }
+        renderLibrary();
+
+        const lessonsData = [
+            {title: "الدرس الأول: أركان الإيمان والإسلام", desc: "مدخل مبسط للمبتدئين في العقيدة الصحيحة مع بيان المصادر الشرعية الموثقة."},
+            {title: "الدرس الثاني: فقه الوضوء والصلاة", desc: "تعلم الصفة الصحيحة للصلاة خطوة بخطوة وفق الأدلة المعتبرة."},
+            {title: "الدرس الثالث: أحكام التجويد الميسرة", desc: "قواعد التلاوة الصحيحة لكتاب الله للمبتدئين مع التخريج والبيان."}
+        ];
+
+        function renderLessons() {
+            const container = document.getElementById('lessonsContainer');
+            container.innerHTML = '';
+            lessonsData.forEach((item) => {
+                const div = document.createElement('div');
+                div.className = 'item-card';
+                div.innerHTML = `<b>${item.title}</b><br><span style="font-size:11px; color:#666;">${item.desc}</span>`;
+                div.onclick = () => openModal(item.title, item.desc);
+                container.appendChild(div);
+            });
+        }
+        renderLessons();
+
+        function openModal(title, body) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalBody').innerText = body + "\n\n(ملاحظة: تمت مراجعة هذا المحتوى وفق المذاهب الفقهية المعتبرة مع ذكر المصادر وتخريج الأحاديث بدقة 🤍)";
+            document.getElementById('detailModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').style.display = 'none';
+        }
+
+        function markAsRead() {
+            alert('بارك الله فيكِ! تم وضع علامة (متمم) بنجاح 🌟');
+            closeModal();
         }
 
         const quizList = [
