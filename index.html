@@ -711,21 +711,10 @@
                 ]
             },
             {
-                title: "الأصول الثلاثة وأدلتها — الشيخ محمد بن عبد الوهاب",
-                author: "الإمام محمد بن عبد الوهاب رحمه الله",
-                type: "single",
-                text: `بسم الله الرحمن الرحيم
-اعلم رحمك الله أنه يجب علينا تعلم أربع مسائل:
-الأولى: العلم، وهو معرفة الله ومعرفة نبيه ومعرفة دين الإسلام بالأدلة.
-الثانية: العمل به.
-الثالثة: الدعوة إليه.
-الرابعة: الصبر على الأذى فيه.
-الدليل قوله تعالى: {والعصر إن الإنسان لفي خسر إلا الذين آمنوا وعملوا الصالحات وتواصوا بالحق وتواصوا بالصبر}.
-
-الأصول الثلاثة التي يجب على الإنسان معرفتها: معرفة العبد ربه، ودينه، ونبيه محمداً صلى الله عليه وسلم.
-فإذا قيل لك: من ربك؟ فقل: ربي الله الذي رباني وجميع العالمين بنعمه، وهو معبودي ليس لي معبود سواه.
-وإذا قيل لك: ما دينك؟ فقل: ديني الإسلام بالأدلة والتسليم لله بالتوحيد والانقياد له بالطاعة والبراءة من الشرك وأهله.
-وإذا قيل لك: من نبيك؟ فقل: نبينا محمد بن عبد الله بن عبد المطلب بن هاشم، وهو رسول الله إلى كافة الثقلين.`
+                title: "شرح ثلاثة الأصول — الشيخ محمد بن صالح العثيمين",
+                author: "شرح الشيخ محمد بن صالح العثيمين رحمه الله؛ إعداد فهد بن ناصر السليمان — نسخة مؤسسة الشيخ الرسمية",
+                type: "pdf",
+                fileUrl: "https://www.ibnuthaymeen.com/uploads/books/book_aeaa4f94-0802-4493-bca8-e181795a31ab.pdf"
             },
             {
                 title: "حصن المسلم من أذكار الكتاب والسنة — الشيخ سعيد القحطاني",
@@ -746,7 +735,7 @@
                 const div = document.createElement('div');
                 div.className = 'item-card';
                 const actionText = item.type === 'pdf'
-                    ? '📄 اضغط لفتح ملف الكتاب بصيغة PDF'
+                    ? '📄 قراءة الكتاب أو تحميل نسخة PDF'
                     : '📖 اضغط لفتح فهارس الكتاب وقراءته';
                 div.innerHTML = `<b>${item.title}</b><br><span style="font-size:10px; color:#b89753;">المؤلف: ${item.author}</span><br><span style="font-size:11px; color:#666;">${actionText}</span>`;
                 div.onclick = () => openBook(item);
@@ -761,13 +750,17 @@
             body.innerHTML = '';
 
             if (book.type === 'pdf') {
+                const safeUrl = book.fileUrl;
                 body.innerHTML = `
-                    <div style="text-align:center; padding:12px;">
-                        <p style="font-weight:bold; color:var(--box-text);">الأربعون النووية — نسخة PDF</p>
-                        <p style="font-size:12px; line-height:1.8;">يفتح الملف من مصدره مباشرة. قد يحتاج الاتصال بالإنترنت.</p>
-                        <a class="action-btn" href="${book.fileUrl}" target="_blank" rel="noopener" style="display:block; margin:10px auto;">فتح الكتاب PDF</a>
+                    <div style="text-align:center; padding:8px;">
+                        <p style="font-weight:bold; color:var(--box-text);">${book.title}</p>
+                        <p style="font-size:12px; line-height:1.8;">يمكنك قراءة الكتاب هنا أو فتحه وتحميله من مصدره. يلزم اتصال بالإنترنت لعرض الملف لأول مرة.</p>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <a class="action-btn" href="${safeUrl}" target="_blank" rel="noopener" style="flex:1; min-width:130px;">📖 فتح / قراءة PDF</a>
+                            <a class="action-btn" href="${safeUrl}" download style="flex:1; min-width:130px; background:#8b7355;">⬇ تحميل PDF</a>
+                        </div>
                     </div>
-                    <iframe src="${book.fileUrl}" title="الأربعون النووية PDF" style="width:100%; height:58vh; border:1px solid var(--border-color); border-radius:8px; background:#fff;"></iframe>
+                    <iframe src="${safeUrl}" title="${book.title}" style="width:100%; height:58vh; border:1px solid var(--border-color); border-radius:8px; background:#fff;"></iframe>
                 `;
             } else if (book.type === 'indexed') {
                 let indexHeader = document.createElement('div');
