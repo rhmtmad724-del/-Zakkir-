@@ -194,6 +194,7 @@
 
         .nav-bar {
             display: flex;
+            overflow-x: auto;
             justify-content: space-around;
             background-color: var(--box-bg);
             padding: 8px 4px;
@@ -210,7 +211,8 @@
             cursor: pointer;
             padding: 6px;
             border-radius: 8px;
-            flex: 1;
+            flex: 0 0 auto;
+            white-space: nowrap;
             font-weight: 500;
         }
 
@@ -383,11 +385,12 @@
             <div id="page-home" class="page active">
                 <div class="banner">
                     <div class="banner-top-row">
-                        <span id="hijriDate">26 رمضان 1447 هـ</span>
+                        <span id="hijriDate" title="التاريخ الهجري حسب تقويم الجهاز وقد يختلف يومًا عن الرؤية المحلية">التاريخ الهجري</span>
                         <span id="liveClock" style="font-weight: bold;">18:36</span>
                     </div>
                     <div style="font-size: 15px; font-weight: bold; margin-bottom: 2px;">مواقيت الصلاة اليومية</div>
-                    <div id="prayerLocationLabel" style="font-size:10px;opacity:.85;text-align:center;margin:3px 0;">يتم تحديد المواقيت حسب موقعك</div>
+                    <div id="prayerLocationLabel" style="font-size:10px;opacity:.85;text-align:center;margin:3px 0;">اختاري مدينتك أو حددي موقعك تلقائيًا</div>
+                    <div style="font-size:9px;opacity:.75;text-align:center;">التاريخ الهجري تقريبي حسب تقويم الجهاز وقد يختلف يومًا بحسب ثبوت الهلال.</div>
                     <div class="prayer-times-mini" id="prayerTimesMini">
                         <div class="prayer-mini-item">الفجر<b>--:--</b></div>
                         <div class="prayer-mini-item">الشروق<b>--:--</b></div>
@@ -396,7 +399,14 @@
                         <div class="prayer-mini-item">المغرب<b>--:--</b></div>
                         <div class="prayer-mini-item">العشاء<b>--:--</b></div>
                     </div>
-                    <button class="action-btn" onclick="requestPrayerLocation()" style="margin:6px auto 0;padding:5px 12px;width:auto;font-size:10px;">📍 تحديد موقعي لمواقيت الصلاة</button>
+                    <button class="action-btn" onclick="requestPrayerLocation()" style="margin:6px auto 0;padding:5px 12px;width:auto;font-size:10px;">📍 تحديد موقعي تلقائيًا</button>
+                    <div style="display:flex;gap:6px;align-items:center;margin-top:7px;">
+                        <select id="prayerCitySelect" class="form-control" style="margin:0;flex:1;padding:6px;font-size:11px;">
+                            <option value="" selected>اختاري مدينتك</option><option value="arish">العريش</option><option value="cairo">القاهرة</option><option value="alex">الإسكندرية</option><option value="ismailia">الإسماعيلية</option><option value="suez">السويس</option><option value="port_said">بورسعيد</option><option value="mansoura">المنصورة</option><option value="tanta">طنطا</option><option value="assiut">أسيوط</option><option value="aswan">أسوان</option>
+                        </select>
+                        <button class="small-btn" onclick="loadSelectedCity()" style="margin:0;white-space:nowrap;">ضبط المدينة</button>
+                    </div>
+                    <div style="font-size:9px;opacity:.8;margin-top:4px;">طريقة الحساب: الهيئة المصرية العامة للمساحة · يمكنك تغيير المدينة يدويًا</div>
                 </div>
 
                 <div class="grid-menu">
@@ -407,6 +417,10 @@
                     <div class="grid-card" onclick="switchPage('azkar')">
                         <span>📿</span>
                         <h4>الأذكار</h4>
+                    </div>
+                    <div class="grid-card" onclick="switchPage('duas')">
+                        <span>🤲</span>
+                        <h4>باب الأدعية</h4>
                     </div>
                     <div class="grid-card" onclick="switchPage('tasbeeh')">
                         <span>🕊️</span>
@@ -655,6 +669,20 @@
                 </div>
             </div>
 
+            <!-- باب الأدعية من القرآن والسنة والآثار الموثقة -->
+            <div id="page-duas" class="page">
+                <div class="section">
+                    <h3>🤲 باب الأدعية من الكتاب والسنة</h3>
+                    <p class="subtle-note">أدعية مرتبة حسب المناسبة والحاجة. أُثبت المصدر بجوار كل دعاء، وفُصلت الآثار عن الأحاديث المرفوعة.</p>
+                    <input id="duaSearch" class="form-control" placeholder="ابحثي عن دعاء أو مناسبة..." oninput="renderDuas()">
+                    <select id="duaCategory" class="form-control" onchange="renderDuas()">
+                        <option value="all">كل أبواب الأدعية</option>
+                        <option value="qadr">ليلة القدر</option><option value="arafah">يوم عرفة</option><option value="rain">المطر والاستسقاء</option><option value="wind">الرياح</option><option value="thunder">الرعد</option><option value="quran">أدعية من القرآن</option><option value="prophetic">جوامع الدعاء النبوي</option><option value="forgiveness">التوبة والاستغفار</option><option value="distress">الكرب والهم</option><option value="parents">الوالدان والأهل</option><option value="sick">المرض والشفاء</option><option value="travel">السفر</option><option value="prayer">بعد الصلاة</option><option value="salaf">من آثار الصحابة والسلف</option>
+                    </select>
+                    <div id="duasList" class="scrollable-list"></div>
+                </div>
+            </div>
+
             <!-- 7. المناسبات الإسلامية -->
             <div id="page-occasions" class="page">
                 <div class="section">
@@ -694,6 +722,7 @@
         <div class="nav-bar hide-on-full">
             <button class="nav-btn active" onclick="switchPage('home', this)">الرئيسية</button>
             <button class="nav-btn" onclick="switchPage('azkar', this)">الأذكار</button>
+            <button class="nav-btn" onclick="switchPage('duas', this)">الأدعية</button>
             <button class="nav-btn" onclick="switchPage('quran', this)">القرآن</button>
             <button class="nav-btn" onclick="switchPage('tasbeeh', this)">السبحة</button>
             <button class="nav-btn" onclick="switchPage('library', this)">المكتبة</button>
@@ -788,10 +817,11 @@
 
         function updateClock() {
             const now = new Date();
-            let h = now.getHours(), m = now.getMinutes();
-            document.getElementById('liveClock').innerText = (h < 10 ? '0':'') + h + ':' + (m < 10 ? '0':'') + m;
-            try { document.getElementById('hijriDate').innerText = new Intl.DateTimeFormat('ar-EG-u-ca-islamic', {day:'numeric',month:'long',year:'numeric'}).format(now) + ' هـ'; }
-            catch(e) { document.getElementById('hijriDate').innerText = 'ذَكِّر'; }
+            // عرض الساعة والتاريخ على توقيت مصر لتفادي اختلاف اليوم بسبب UTC.
+            const clock = new Intl.DateTimeFormat('ar-EG', {timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:false}).format(now);
+            document.getElementById('liveClock').innerText = clock;
+            try { document.getElementById('hijriDate').innerText = new Intl.DateTimeFormat('ar-EG-u-ca-islamic', {timeZone:'Africa/Cairo',day:'numeric',month:'long',year:'numeric'}).format(now) + ' هـ'; }
+            catch(e) { document.getElementById('hijriDate').innerText = new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',dateStyle:'medium'}).format(now); }
         }
         setInterval(updateClock, 1000);
         updateClock();
@@ -894,37 +924,56 @@
         updateLastReadingLabel();
         renderQuranBookmarks();
 
-        // مواقيت الصلاة من خدمة الحساب بعد موافقة المستخدم على الموقع
-        function formatPrayerTime(value) {
-            return (value || '--:--').split(' ')[0];
+        // مواقيت الصلاة: تحديد تلقائي أو اختيار مدينة مصرية يدويًا.
+        const prayerCities = {
+            arish:{name:'العريش',lat:31.1321,lon:33.8033}, cairo:{name:'القاهرة',lat:30.0444,lon:31.2357},
+            alex:{name:'الإسكندرية',lat:31.2001,lon:29.9187}, ismailia:{name:'الإسماعيلية',lat:30.5965,lon:32.2715},
+            suez:{name:'السويس',lat:29.9668,lon:32.5498}, port_said:{name:'بورسعيد',lat:31.2653,lon:32.3019},
+            mansoura:{name:'المنصورة',lat:31.0409,lon:31.3785}, tanta:{name:'طنطا',lat:30.7865,lon:31.0004},
+            assiut:{name:'أسيوط',lat:27.1809,lon:31.1837}, aswan:{name:'أسوان',lat:24.0889,lon:32.8998}
+        };
+        function getEgyptDateText(){
+            const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',day:'2-digit',month:'2-digit',year:'numeric'}).formatToParts(new Date());
+            const v={};parts.forEach(p=>{if(p.type!=='literal')v[p.type]=p.value;});return `${v.day}-${v.month}-${v.year}`;
         }
-        function showPrayerTimes(timings, placeLabel) {
-            const items = [['الفجر','Fajr'],['الشروق','Sunrise'],['الظهر','Dhuhr'],['العصر','Asr'],['المغرب','Maghrib'],['العشاء','Isha']];
-            document.getElementById('prayerTimesMini').innerHTML = items.map(([ar,key])=>`<div class="prayer-mini-item">${ar}<b>${formatPrayerTime(timings[key])}</b></div>`).join('');
-            document.getElementById('prayerLocationLabel').innerText = placeLabel || 'مواقيت الصلاة حسب موقعك';
+        function formatPrayerTime(value){return (value||'--:--').split(' ')[0];}
+        function showPrayerTimes(timings,placeLabel){
+            const items=[['الفجر','Fajr'],['الشروق','Sunrise'],['الظهر','Dhuhr'],['العصر','Asr'],['المغرب','Maghrib'],['العشاء','Isha']];
+            document.getElementById('prayerTimesMini').innerHTML=items.map(([ar,key])=>`<div class="prayer-mini-item">${ar}<b>${formatPrayerTime(timings[key])}</b></div>`).join('');
+            document.getElementById('prayerLocationLabel').innerText=placeLabel;
         }
-        async function loadPrayerTimes(lat, lon) {
-            const date = new Date();
-            const dateText = `${String(date.getDate()).padStart(2,'0')}-${String(date.getMonth()+1).padStart(2,'0')}-${date.getFullYear()}`;
-            const url = `https://api.aladhan.com/v1/timings/${dateText}?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&method=5`;
-            const response = await fetch(url);
-            if (!response.ok) throw new Error('تعذر جلب المواقيت');
-            const result = await response.json();
-            if (result.code !== 200 || !result.data?.timings) throw new Error('بيانات المواقيت غير متاحة');
-            showPrayerTimes(result.data.timings, 'مواقيت الصلاة حسب موقعك الحالي');
+        async function loadPrayerTimes(lat,lon,placeLabel){
+            const dateText=getEgyptDateText();
+            const url=`https://api.aladhan.com/v1/timings/${dateText}?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&method=5`;
+            const response=await fetch(url,{cache:'no-store'});
+            if(!response.ok)throw new Error('HTTP '+response.status);
+            const result=await response.json();
+            if(result.code!==200||!result.data?.timings)throw new Error('بيانات المواقيت غير متاحة');
+            showPrayerTimes(result.data.timings,`${placeLabel} · الهيئة المصرية العامة للمساحة`);
+            writeStore('zakkir-prayer-location',{lat,lon,label:placeLabel});
         }
-        function requestPrayerLocation() {
-            const label = document.getElementById('prayerLocationLabel');
-            if (!navigator.geolocation) { label.innerText = 'المتصفح لا يدعم تحديد الموقع'; return; }
-            label.innerText = 'جارٍ تحديد الموقع وجلب المواقيت...';
-            navigator.geolocation.getCurrentPosition(async position => {
-                try { await loadPrayerTimes(position.coords.latitude, position.coords.longitude); }
-                catch (error) { label.innerText = 'تعذر تحميل المواقيت؛ تحققي من اتصال الإنترنت'; }
-            }, error => {
-                label.innerText = error.code === 1 ? 'اسمحي للتطبيق بالوصول للموقع لعرض المواقيت' : 'تعذر تحديد الموقع؛ حاولي مرة أخرى';
-            }, {enableHighAccuracy:false, timeout:15000, maximumAge:600000});
+        async function loadSelectedCity(){
+            const key=document.getElementById('prayerCitySelect').value,city=prayerCities[key];
+            const label=document.getElementById('prayerLocationLabel');if(!city){label.innerText='اختاري مدينتك أولًا لعرض المواقيت الصحيحة.';return;}label.innerText='جارٍ تحميل مواقيت '+city.name+'...';
+            try{await loadPrayerTimes(city.lat,city.lon,city.name);}catch(e){label.innerText='تعذر الاتصال بخدمة المواقيت. تحققي من الإنترنت ثم حاولي مجددًا.';}
         }
-        // لا نطلب الموقع تلقائيًا؛ المستخدم يختار ذلك بنفسه.
+        function requestPrayerLocation(){
+            const label=document.getElementById('prayerLocationLabel');
+            if(!window.isSecureContext||!navigator.geolocation){label.innerText='التحديد التلقائي غير متاح في طريقة فتح الملف؛ اختاري مدينتك يدويًا بالأسفل.';return;}
+            label.innerText='جارٍ طلب إذن الموقع...';
+            navigator.geolocation.getCurrentPosition(async position=>{
+                try{await loadPrayerTimes(position.coords.latitude,position.coords.longitude,'موقعك الحالي');}
+                catch(error){label.innerText='تم تحديد الموقع لكن تعذر جلب المواقيت؛ اختاري مدينتك يدويًا.';}
+            },error=>{
+                label.innerText=error.code===1?'إذن الموقع مرفوض. اختاري مدينتك يدويًا أو فعّلي إذن الموقع.':'تعذر تحديد الموقع. اختاري مدينتك يدويًا.';
+            },{enableHighAccuracy:true,timeout:20000,maximumAge:300000});
+        }
+        // استعادة آخر موقع محفوظ، وإلا نبدأ بالعريش كاختيار قابل للتغيير وليس كتحديد جغرافي للمستخدم.
+        (function initPrayerLocation(){
+            const saved=readStore('zakkir-prayer-location',null);
+            if(saved?.lat&&saved?.lon){loadPrayerTimes(saved.lat,saved.lon,saved.label||'الموقع المحفوظ').catch(()=>{document.getElementById('prayerLocationLabel').innerText='تعذر تحديث المواقيت؛ اختاري المدينة يدويًا.';});}
+            else{document.getElementById('prayerCitySelect').value='';document.getElementById('prayerLocationLabel').innerText='اختاري مدينتك يدويًا أو حددي موقعك تلقائيًا.';}
+        })();
 
         // كل ذكر مستقل بعدد مرات واضح، ويختفي من القائمة عند إكماله.
         const azkarData = {
@@ -1404,6 +1453,49 @@
             const collection=document.getElementById('medalCollection');collection.innerHTML='';let any=false;items.forEach(c=>(c.awards||[]).forEach(day=>{any=true;const m=MEDAL_LEVELS.find(x=>x.days===day);const el=document.createElement('span');el.className='pill';el.textContent=m.icon+' '+m.name+' — '+c.name+' ('+day+' يوم)';collection.appendChild(el);}));if(!any)collection.innerHTML='<p class="subtle-note">ستظهر ميدالياتك هنا عند إكمال محطاتها. كل إنجاز صغير يستحق التقدير.</p>';
         }
         renderChallenges();
+
+        // نصوص الأدعية: الآيات موثقة بالسورة والآية، والأحاديث مع مصادرها، والآثار موسومة بوضوح.
+        const duaItems = [
+          {cat:'qadr',title:'دعاء ليلة القدر',text:'اللهم إنك عفو تحب العفو فاعف عني.',source:'حديث عائشة رضي الله عنها؛ سنن الترمذي (3513)، وابن ماجه (3850). قال الترمذي: حسن صحيح.',kind:'حديث صحيح/حسن صحيح'},
+          {cat:'arafah',title:'ذكر التهليل يوم عرفة',text:'لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير.',source:'ورد ضمن حديث «خير الدعاء دعاء يوم عرفة...» رواه الترمذي (3585). الحديث مختلف في تحسينه؛ حسنه بعض أهل العلم وضعفه آخرون، لذلك نذكر درجته المختلف فيها ولا نجزم بصحته.',kind:'حديث مختلف في تحسينه'},
+          {cat:'rain',title:'عند نزول المطر',text:'اللهم صَيِّبًا نافعًا.',source:'صحيح البخاري (1032)، من حديث عائشة رضي الله عنها.',kind:'حديث صحيح'},
+          {cat:'rain',title:'بعد نزول المطر',text:'مُطِرْنا بفضل الله ورحمته.',source:'صحيح البخاري (846)، وصحيح مسلم (71).',kind:'حديث صحيح'},
+          {cat:'rain',title:'طلب المطر والاستسقاء',text:'اللهم أغثنا، اللهم أغثنا، اللهم أغثنا.',source:'من دعاء النبي ﷺ في الاستسقاء؛ صحيح البخاري (1014) وصحيح مسلم (897).',kind:'حديث صحيح'},
+          {cat:'wind',title:'عند هبوب الرياح',text:'اللهم إني أسألك خيرها، وخير ما فيها، وخير ما أُرسلت به، وأعوذ بك من شرها، وشر ما فيها، وشر ما أُرسلت به.',source:'صحيح مسلم (899)، من حديث عائشة رضي الله عنها.',kind:'حديث صحيح'},
+          {cat:'thunder',title:'ما ورد عند سماع الرعد',text:'سُبْحَانَ الَّذِي يُسَبِّحُ الرَّعْدُ بِحَمْدِهِ وَالْمَلَائِكَةُ مِنْ خِيفَتِهِ.',source:'أثر عن عامر بن عبد الله بن الزبير، من فعل السلف، رواه مالك في الموطأ، كتاب الكلام، باب القول إذا سمعت الرعد (رقم 1576 بترقيم الموقع). ليس حديثًا مرفوعًا إلى النبي ﷺ. وأصل تسبيح الرعد ثابت في سورة الرعد: 13.',kind:'أثر من عمل السلف'},
+          {cat:'quran',title:'دعاء الخير في الدنيا والآخرة',text:'رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ.',source:'سورة البقرة، الآية 201.',kind:'من القرآن'},
+          {cat:'quran',title:'الثبات على الهداية',text:'رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ.',source:'سورة آل عمران، الآية 8.',kind:'من القرآن'},
+          {cat:'quran',title:'دعاء الوالدين',text:'رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا.',source:'سورة الإسراء، الآية 24.',kind:'من القرآن'},
+          {cat:'quran',title:'طلب العلم',text:'رَبِّ زِدْنِي عِلْمًا.',source:'سورة طه، الآية 114.',kind:'من القرآن'},
+          {cat:'prophetic',title:'طلب الهدى والتقوى والعفاف والغنى',text:'اللهم إني أسألك الهدى، والتقى، والعفاف، والغنى.',source:'صحيح مسلم (2721)، من حديث عبد الله بن مسعود رضي الله عنه.',kind:'حديث صحيح'},
+          {cat:'prophetic',title:'دعاء جامع لصلاح الدين والدنيا',text:'اللهم أصلح لي ديني الذي هو عصمة أمري، وأصلح لي دنياي التي فيها معاشي، وأصلح لي آخرتي التي فيها معادي، واجعل الحياة زيادة لي في كل خير، واجعل الموت راحة لي من كل شر.',source:'صحيح مسلم (2720)، من حديث أبي هريرة رضي الله عنه.',kind:'حديث صحيح'},
+          {cat:'forgiveness',title:'سيد الاستغفار',text:'اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليَّ، وأبوء بذنبي، فاغفر لي؛ فإنه لا يغفر الذنوب إلا أنت.',source:'صحيح البخاري (6306)، من قاله موقنًا به حين يمسي أو يصبح ثم مات دخل الجنة.',kind:'حديث صحيح'},
+          {cat:'forgiveness',title:'دعاء أبي بكر الصديق الذي علّمه النبي ﷺ',text:'اللهم إني ظلمت نفسي ظلمًا كثيرًا، ولا يغفر الذنوب إلا أنت، فاغفر لي مغفرةً من عندك، وارحمني، إنك أنت الغفور الرحيم.',source:'صحيح البخاري (834)، وصحيح مسلم (2705). قاله أبو بكر رضي الله عنه وعلّمه النبي ﷺ إياه.',kind:'حديث صحيح'},
+          {cat:'distress',title:'دعاء الكرب',text:'لا إله إلا الله العظيم الحليم، لا إله إلا الله رب العرش العظيم، لا إله إلا الله رب السماوات ورب الأرض ورب العرش الكريم.',source:'صحيح البخاري (6346)، وصحيح مسلم (2730).',kind:'حديث صحيح'},
+          {cat:'distress',title:'دعاء الهم والحزن',text:'اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والبخل والجبن، وضَلَع الدَّين وغلبة الرجال.',source:'صحيح البخاري (6369)، من دعاء النبي ﷺ.',kind:'حديث صحيح'},
+          {cat:'parents',title:'صلاح الأهل والذرية',text:'رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا.',source:'سورة الفرقان، الآية 74.',kind:'من القرآن'},
+          {cat:'sick',title:'دعاء للمريض',text:'أسأل الله العظيم رب العرش العظيم أن يشفيك.',source:'سنن أبي داود (3106)، وجاء الأمر بتكراره سبع مرات. حسنه الترمذي في رواية الباب.',kind:'حديث'},
+          {cat:'travel',title:'دعاء المسافر للمقيم',text:'أستودع الله دينك، وأمانتك، وخواتيم عملك.',source:'سنن أبي داود (2600)، وجامع الترمذي (3443).',kind:'حديث'},
+          {cat:'prayer',title:'الاستعانة على الذكر والعبادة',text:'اللهم أعني على ذكرك، وشكرك، وحسن عبادتك.',source:'سنن أبي داود (1522)، والنسائي (1303)، وصححه أهل العلم.',kind:'حديث صحيح'},
+          {cat:'salaf',title:'دعاء علّمه النبي ﷺ لأبي بكر الصديق',text:'اللهم إني ظلمت نفسي ظلمًا كثيرًا، ولا يغفر الذنوب إلا أنت، فاغفر لي مغفرةً من عندك، وارحمني، إنك أنت الغفور الرحيم.',source:'أبو بكر رضي الله عنه من كبار الصحابة؛ صحيح البخاري (834) وصحيح مسلم (2705). أُدرج هنا في باب ما نقل عن الصحابة، مع بيان أن النبي ﷺ هو الذي علّمه إياه.',kind:'من دعاء الصحابة الثابت'}
+        ];
+        const duaCategoryNames={qadr:'ليلة القدر',arafah:'يوم عرفة',rain:'المطر والاستسقاء',wind:'الرياح',thunder:'الرعد',quran:'أدعية من القرآن',prophetic:'جوامع الدعاء النبوي',forgiveness:'التوبة والاستغفار',distress:'الكرب والهم',parents:'الوالدان والأهل',sick:'المرض والشفاء',travel:'السفر',prayer:'بعد الصلاة',salaf:'من آثار الصحابة والسلف'};
+        function renderDuas(){
+            const list=document.getElementById('duasList');if(!list)return;
+            const category=document.getElementById('duaCategory').value,term=document.getElementById('duaSearch').value.trim().toLowerCase();
+            const filtered=duaItems.filter(d=>(category==='all'||d.cat===category)&&(!term||(d.title+' '+d.text+' '+d.source+' '+duaCategoryNames[d.cat]).toLowerCase().includes(term)));
+            list.innerHTML='';
+            if(!filtered.length){list.innerHTML='<p class="subtle-note">لا توجد أدعية مطابقة. جرّبي كلمة أخرى.</p>';return;}
+            filtered.forEach(d=>{const card=document.createElement('div');card.className='item-card';
+                const title=document.createElement('b');title.textContent=d.title;
+                const categoryLine=document.createElement('div');categoryLine.className='subtle-note';categoryLine.textContent=duaCategoryNames[d.cat]+' · '+d.kind;
+                const text=document.createElement('div');text.style.cssText='font-size:15px;line-height:2.1;margin:9px 0;text-align:center;';text.textContent=d.text;
+                const source=document.createElement('div');source.className='subtle-note';source.textContent='المصدر: '+d.source;
+                const copy=document.createElement('button');copy.className='small-btn';copy.textContent='نسخ الدعاء';copy.onclick=()=>{if(navigator.clipboard?.writeText)navigator.clipboard.writeText(d.text).then(()=>alert('تم نسخ الدعاء.')).catch(()=>alert('تعذر النسخ من هذا المتصفح.'));else alert('ميزة النسخ غير متاحة في طريقة فتح التطبيق.');};
+                card.append(title,categoryLine,text,source,copy);list.appendChild(card);
+            });
+        }
+        renderDuas();
 
     </script>
 </body>
