@@ -232,6 +232,7 @@
             cursor: pointer;
             text-align: right;
             transition: 0.2s;
+            position: relative;
         }
 
         .item-card:hover {
@@ -322,7 +323,7 @@
             color: white;
         }
 
-        /* تخصيص وضع ملء الشاشة للمصحف (إخفاء العناصر الزائدة تماماً) */
+        /* تنسيق وضع ملء الشاشة للمصحف */
         .fullscreen-mode .hide-on-full {
             display: none !important;
         }
@@ -348,6 +349,7 @@
             <div class="top-header hide-on-full">
                 <span style="font-size: 13px; font-weight: bold;">تطبيق ذَكِّر الشامل</span>
                 <div class="header-icons">
+                    <button class="icon-btn" onclick="switchPage('search')" title="البحث العام">🔍</button>
                     <button class="icon-btn" onclick="switchPage('favorites')" title="المفضلة">❤️</button>
                     <button class="icon-btn" onclick="switchPage('notifications')" title="الإشعارات">🔔</button>
                     <label class="icon-btn" title="تغيير لون التطبيق">🎨<input type="color" id="themeColor" value="#b89753" style="display:none;" onchange="changeTheme(this.value)"></label>
@@ -515,10 +517,16 @@
             <div id="page-favorites" class="page">
                 <div class="section">
                     <h3>❤️ المحفوظات والمفضلة</h3>
-                    <div class="scrollable-list">
-                        <div class="item-card">📌 دعاء استخارة وراحة بال (محفوظ).</div>
-                        <div class="item-card">📌 فضل قيام الليل والاستغفار بالأسحار (محفوظ).</div>
-                    </div>
+                    <div class="scrollable-list" id="favoritesContainer"></div>
+                </div>
+            </div>
+
+            <!-- 10. صفحة البحث العام -->
+            <div id="page-search" class="page">
+                <div class="section">
+                    <h3>🔍 البحث في محتوى التطبيق</h3>
+                    <input type="text" id="searchInput" class="form-control" placeholder="ابحث عن ذكر، حديث، أو درس..." oninput="handleSearch(this.value)">
+                    <div class="scrollable-list" id="searchResultsContainer" style="margin-top: 10px;"></div>
                 </div>
             </div>
         </div>
@@ -544,12 +552,11 @@
                 </div>
             </div>
             
-            <!-- محتوى القراءة الفعلي (يعرض فهرس الأبواب أو نص الكتاب المحدد) -->
             <div id="modalBody" class="reader-body"></div>
 
             <div style="display: flex; gap: 8px; margin-top: 10px;">
-                <button class="action-btn" onclick="markAsRead()" style="background-color: #059669; font-size: 11px; padding: 6px; margin:0;">تمت قراءة الكتاب ✅</button>
-                <button class="action-btn" onclick="closeModal()" style="background-color: #dc2626; font-size: 11px; padding: 6px; margin:0;">إغلاق القارئ ❌</button>
+                <button class="action-btn" onclick="markAsRead()" style="background-color: #059669; font-size: 11px; padding: 6px; margin:0;">تمت القراءة ✅</button>
+                <button class="action-btn" onclick="closeModal()" style="background-color: #dc2626; font-size: 11px; padding: 6px; margin:0;">إغلاق ❌</button>
             </div>
         </div>
     </div>
@@ -561,9 +568,9 @@
             const targetPage = document.getElementById('page-' + pageId);
             if(targetPage) targetPage.classList.add('active');
             if(btnEl) btnEl.classList.add('active');
+            if(pageId === 'favorites') renderFavorites();
         }
 
-        // دالة تفعيل وضع ملء الشاشة وإخفاء كافة العناصر الزائدة للمصحف
         function toggleFullScreen() {
             const elem = document.getElementById('quranSection');
             const container = document.body;
@@ -571,9 +578,9 @@
             if (!document.fullscreenElement) {
                 if (elem.requestFullscreen) {
                     elem.requestFullscreen();
-                } else if (elem.webkitRequestFullscreen) { /* Safari */
+                } else if (elem.webkitRequestFullscreen) {
                     elem.webkitRequestFullscreen();
-                } else if (elem.msRequestFullscreen) { /* IE11 */
+                } else if (elem.msRequestFullscreen) {
                     elem.msRequestFullscreen();
                 }
                 container.classList.add('fullscreen-mode');
@@ -589,7 +596,6 @@
             }
         }
 
-        // مراقبة الخروج من ملء الشاشة عبر زر الخروج في المتصفح (مثل Esc)
         document.addEventListener('fullscreenchange', () => {
             if (!document.fullscreenElement) {
                 document.body.classList.remove('fullscreen-mode');
@@ -642,7 +648,11 @@
             azkarData[type].forEach(text => {
                 const div = document.createElement('div');
                 div.className = 'item-card';
-                div.innerHTML = `${text}<br><button class="action-btn" style="padding:4px; font-size:10px; margin-top:5px; width:auto;" onclick="alert('تم نسخ الذكر بنجاح 📋')">نسخ الذكر</button>`;
+                div.innerHTML = `${text}<br>
+                    <div style="display:flex; gap:5px; margin-top:5px;">
+                        <button class="action-btn" style="padding:4px; font-size:10px; width:auto; margin:0;" onclick="alert('تم نسخ الذكر بنجاح 📋')">نسخ</button>
+                        <button class="action-btn" style="padding:4px; font-size:10px; width:auto; margin:0; background:#059669;" onclick="addToFavorites('${text.replace(/'/g, "\\'")}')">إضافة للمفضلة ❤️</button>
+                    </div>`;
                 container.appendChild(div);
             });
         }
@@ -675,7 +685,50 @@
             }
         }
 
-        // بيانات المكتبة الكاملة (الأربعون النووية كاملة بجميع أحاديثها مع الشرح والفهرس)
+        // نظام المفضلة باستخدام LocalStorage
+        function getFavorites() {
+            try {
+                return JSON.parse(localStorage.getItem('thakkir_favs')) || [];
+            } catch(e) {
+                return [];
+            }
+        }
+
+        function addToFavorites(itemText) {
+            let favs = getFavorites();
+            if(!favs.includes(itemText)) {
+                favs.push(itemText);
+                localStorage.setItem('thakkir_favs', JSON.stringify(favs));
+                alert('تمت الإضافة للمفضلة بنجاح ❤️');
+            } else {
+                alert('العنصر موجود مسبقاً في المفضلة!');
+            }
+        }
+
+        function removeFromFavorites(itemText) {
+            let favs = getFavorites();
+            favs = favs.filter(f => f !== itemText);
+            localStorage.setItem('thakkir_favs', JSON.stringify(favs));
+            renderFavorites();
+        }
+
+        function renderFavorites() {
+            const container = document.getElementById('favoritesContainer');
+            container.innerHTML = '';
+            let favs = getFavorites();
+            if(favs.length === 0) {
+                container.innerHTML = '<div style="text-align:center; padding:20px; color:#666;">لا توجد عناصر محفوظة في المفضلة حالياً.</div>';
+                return;
+            }
+            favs.forEach(text => {
+                const div = document.createElement('div');
+                div.className = 'item-card';
+                div.innerHTML = `📌 ${text}<br><button class="action-btn" style="padding:4px; font-size:10px; width:auto; margin-top:5px; background:#dc2626;" onclick="removeFromFavorites('${text.replace(/'/g, "\\'")}')">إزالة من المفضلة ❌</button>`;
+                container.appendChild(div);
+            });
+        }
+
+        // مكتبة الكتب الكاملة
         const libraryData = [
             {
                 title: "الأربعون النووية — الإمام يحيى بن شرف النووي",
@@ -693,38 +746,6 @@
                     {
                         name: "الحديث الثاني: مراتب الدين (الإسلام والإيمان والإحسان)",
                         content: "عن عمر بن الخطاب رضي الله عنه أيضاً قال: بينما نحن جلوس عند رسول الله صلى الله عليه وسلم ذات يوم إذ طلع علينا رجل شديد بياض الثياب شديد سواد الشعر لا يُرى عليه أثر السفر ولا يعرفه منا أحد، حتى جلس إلى النبي صلى الله عليه وسلم فأسند ركبتيه إلى ركبتيه ووضع كفيه على فخذيه وقال: يا محمد أخبرني عن الإسلام؟ فقال رسول الله صلى الله عليه وسلم: «الإسلام أن تشهد أن لا إله إلا الله وأن محمداً رسول الله، وتقيم الصلاة، وتؤتي الزكاة، وتصوم رمضان، وتحج البيت إن استطعت إليه سبيلاً» قال: صدقت. فعجبنا له يسأله ويصدقه! قال: فأخبرني عن الإيمان؟ قال: «أن تؤمن بالله وملائكته وكتبه ورسله واليوم الآخر وتؤمن بالقدر خيره وشره» قال: صدقت. قال: فأخبرني عن الإحسان؟ قال: «أن تعبد الله كأنك ترى فإن لم تكن تراه فإنك يراه» قال: فأخبرني عن الساعة؟ قال: «ما المسؤول عنها بأعلم من السائل» قال: فأخبرني عن أمارتها؟ قال: «أن تلد الأمة ربتها، وأن ترى الحفاة العراة العالة رغاء الشطاول يتطاولون في البناء» ثم انطقت فلبثث ملياً، ثم قال لي: «يا عمر أتدري من السائل؟» قلت: الله ورسوله أعلم. قال: «فإنه جبريل أتاكم يعلمكم دينكم».\n\n(رواه مسلم)."
-                    },
-                    {
-                        name: "الحديث الثالث: بني الإسلام على خمس",
-                        content: "عن أبي عبد الرحمن عبد الله بن عمر بن الخطاب رضي الله عنهما قال: سمعت رسول الله صلى الله عليه وسلم يقول: «بني الإسلام على خمس: شهادة أن لا إله إلا الله وأن محمداً رسول الله، وإقام الصلاة، وإيتاء الزكاة، وحج البيت، وصوم رمضان».\n\n(رواه البخاري ومسلم)."
-                    },
-                    {
-                        name: "الحديث الرابع: إن خلق أحدكم يجمع في بطن أمه",
-                        content: "عن أبي عبد الرحمن عبد الله بن مسعود رضي الله عنه قال: حدثنا رسول الله صلى الله عليه وسلم وهو الصادق المصدوق: «إن أحدكم يُجمع خلُقُه في بطن أمه أربعين يوماً نطفة، ثم يكون علقة مثل ذلك، ثم يكون مضغة مثل ذلك، ثم يُرسل إليه الملك فينفخ فيه الروح، ويؤمر بأربع كلمات: كتب رزقه وأجله وعمله وشقي أو سعيد...».\n\n(رواه البخاري ومسلم)."
-                    },
-                    {
-                        name: "الحديث الخامس: من أحدث في أمرنا هذا ما ليس منه",
-                        content: "عن أم المؤمنين أم عبد الله عائشة رضي الله عنها قالت: قال رسول الله صلى الله عليه وسلم: «من أحدث في أمرنا هذا ما ليس منه فهو رد» وفي رواية لمسلم: «من عمل عملاً ليس عليه أمرنا فهو رد».\n\n(رواه البخاري ومسلم)."
-                    },
-                    {
-                        name: "الحديث السادس: الحلال بين والحرام بين",
-                        content: "عن أبي عبد الله النعمان بن بشير رضي الله عنهما قال: سمعت رسول الله صلى الله عليه وسلم يقول: «إن الحلال بين وإن الحرام بين، وبينهما أمور مشتبهات لا يعلمهن كثير من الناس، فمن اتقى الشبهات استبرأ لدينه وعرضه، ومن وقع في الشبهات وقع في الحرام...».\n\n(رواه البخاري ومسلم)."
-                    },
-                    {
-                        name: "الحديث السابع: الدين النصيحة",
-                        content: "عن أبي رقية تميم بن أوس الداري رضي الله عنه أن النبي صلى الله عليه وسلم قال: «الدين النصيحة» قلنا: لمن؟ قال: «لله ولكتابه ولرسوله ولأئمة المسلمين وعامتهم».\n\n(رواه مسلم)."
-                    },
-                    {
-                        name: "الحديث الثامن: أمرت أن أقاتل الناس حتى يشهدوا",
-                        content: "عن ابن عمر رضي الله عنهما أن رسول الله صلى الله عليه وسلم قال: «أمرت أن أقاتل الناس حتى يشهدوا أن لا إله إلا الله وأن محمداً رسول الله، ويقيموا الصلاة، ويؤتوا الزكاة، فإذا فعلوا ذلك عصموا مني دماءهم وأموالهم إلا بحق الإسلام وحسابهم على الله تعالى».\n\n(رواه البخاري ومسلم)."
-                    },
-                    {
-                        name: "الحديث التاسع: ما نهيتكم عنه فاجتنبوه وما أمرتكم به",
-                        content: "عن أبي هريرة عبد الرحمن بن صخر رضي الله عنه قال: سمعت رسول الله صلى الله عليه وسلم يقول: «ما نهيتكم عنه فاجتنبوه، وما أمرتكم به فأتوا منه ما استطعتم، فإنما أهلك الذين من قبلكم كثرة مسائلهم واختلافهم على أنبيائهم».\n\n(رواه البخاري ومسلم)."
-                    },
-                    {
-                        name: "الحديث العاشر: إن الله تعالى طيب لا يقبل إلا طيباً",
-                        content: "عن أبي هريرة رضي الله عنه قال: قال رسول الله صلى الله عليه وسلم: «إن الله تعالى طيب لا يقبل إلا طيباً، وإن الله أمر المؤمنين بما أمر به المرسلين فقال تعالى: {يا أيها الرسول كلوا من الطيبات واعملوا صالحاً} وقال تعالى: {يا أيها الذين آمنوا كلوا من طيبات ما رزقناكم} ثم ذكر الرجل يطويل السفر أشعث أغبر يمد يداه إلى السماء: يا رب يا رب ومطعمه حرام ومشربه حرام وملبسه حرام وغذي بالحرام فأنى يستجاب لذلك؟».\n\n(رواه مسلم)."
                     }
                 ]
             },
@@ -744,14 +765,6 @@
                     {
                         name: "الدرس الثاني: أركان الإسلام",
                         content: "أركان الإسلام خمسة: شهادة أن لا إله إلا الله وأن محمداً رسول الله، إقام الصلاة، إيتاء الزكاة، صوم رمضان، حج البيت الحرام من استطاع إليه سبيلاً."
-                    },
-                    {
-                        name: "الدرس الثالث: أركان الإيمان",
-                        content: "أركان الإيمان ستة: أن تؤمن بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، وتؤمن بالقدر خيره وشره."
-                    },
-                    {
-                        name: "الدرس الرابع: أقسام التوحيد وشرائط الصلاة",
-                        content: "بيان توحيد الربوبية وتوحيد الأولوية وتوحيد الأسماء والصفات، وشروط الصلاة وأركانها وواجباتها."
                     }
                 ]
             },
@@ -759,28 +772,7 @@
                 title: "الأصول الثلاثة وأدلتها — الشيخ محمد بن عبد الوهاب",
                 author: "الإمام محمد بن عبد الوهاب رحمه الله",
                 type: "single",
-                text: `بسم الله الرحمن الرحيم
-اعلم رحمك الله أنه يجب علينا تعلم أربع مسائل:
-الأولى: العلم، وهو معرفة الله ومعرفة نبيه ومعرفة دين الإسلام بالأدلة.
-الثانية: العمل به.
-الثالثة: الدعوة إليه.
-الرابعة: الصبر على الأذى فيه.
-الدليل قوله تعالى: {والعصر إن الإنسان لفي خسر إلا الذين آمنوا وعملوا الصالحات وتواصوا بالحق وتواصوا بالصبر}.
-
-الأصول الثلاثة التي يجب على الإنسان معرفتها: معرفة العبد ربه، ودينه، ونبيه محمداً صلى الله عليه وسلم.
-فإذا قيل لك: من ربك؟ فقل: ربي الله الذي رباني وجميع العالمين بنعمه، وهو معبودي ليس لي معبود سواه.
-وإذا قيل لك: ما دينك؟ فقل: ديني الإسلام بالأدلة والتسليم لله بالتوحيد والانقياد له بالطاعة والبراءة من الشرك وأهله.
-وإذا قيل لك: من نبيك؟ فقل: نبينا محمد بن عبد الله بن عبد المطلب بن هاشم، وهو رسول الله إلى كافة الثقلين.`
-            },
-            {
-                title: "حصن المسلم من أذكار الكتاب والسنة — الشيخ سعيد القحطاني",
-                author: "الشيخ سعيد بن علي بن وهف القحطاني رحمه الله",
-                type: "single",
-                text: `أذكار الاستيقاظ من النوم:
-1. «الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور». (رواه البخاري).
-2. «لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير. سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، ولا حول ولا قوة إلا بالله العلي العظيم، رب اغفر لي». (رواه البخاري).
-3. «الحمد لله الذي عافاني في جسدي، رد علي روحي، وأذن لي بذكرك».
-4. آية الكرسي وخواتيم سورة البقرة لمن استيقظ ليلاً.`
+                text: `بسم الله الرحمن الرحيم\nاعلم رحمك الله أنه يجب علينا تعلم أربع مسائل:\nالأولى: العلم، وهو معرفة الله ومعرفة نبيه ومعرفة دين الإسلام بالأدلة.\nالثانية: العمل به.\nالثالثة: الدعوة إليه.\nالرابعة: الصبر على الأذى فيه.\n\nالأصول الثلاثة التي يجب على الإنسان معرفتها: معرفة العبد ربه، ودينه، ونبيه محمداً صلى الله عليه وسلم.`
             }
         ];
 
@@ -849,6 +841,54 @@
         }
         renderLessons();
 
+        // نظام البحث الشامل
+        function handleSearch(query) {
+            const container = document.getElementById('searchResultsContainer');
+            container.innerHTML = '';
+            if(!query || query.trim() === '') return;
+
+            let results = [];
+            q = query.toLowerCase();
+
+            // البحث في الأذكار
+            Object.keys(azkarData).forEach(key => {
+                azkarData[key].forEach(text => {
+                    if(text.toLowerCase().includes(q)) results.push({title: 'ذكر (' + key + ')', text: text});
+                });
+            });
+
+            // البحث في المكتبة
+            libraryData.forEach(book => {
+                if(book.title.toLowerCase().includes(q)) results.push({title: 'كتاب: ' + book.title, text: book.author});
+                if(book.chapters) {
+                    book.chapters.forEach(chap => {
+                        if(chap.name.toLowerCase().includes(q) || chap.content.toLowerCase().includes(q)) {
+                            results.push({title: book.title + ' - ' + chap.name, text: chap.content.substring(0, 100) + '...'});
+                        }
+                    });
+                }
+            });
+
+            // البحث في الدروس
+            lessonsData.forEach(lesson => {
+                if(lesson.title.toLowerCase().includes(q) || lesson.desc.toLowerCase().includes(q)) {
+                    results.push({title: lesson.title, text: lesson.desc});
+                }
+            });
+
+            if(results.length === 0) {
+                container.innerHTML = '<div style="text-align:center; padding:15px; color:#666;">لا توجد نتائج مطابقة لبحثك.</div>';
+                return;
+            }
+
+            results.forEach(res => {
+                const div = document.createElement('div');
+                div.className = 'item-card';
+                div.innerHTML = `<b>${res.title}</b><br><span style="font-size:11px; color:#666;">${res.text}</span>`;
+                container.appendChild(div);
+            });
+        }
+
         let currentFontSize = 14;
         function changeFontSize(delta) {
             currentFontSize += delta;
@@ -862,7 +902,7 @@
         }
 
         function markAsRead() {
-            alert('بارك الله فيكِ! تم حفظ علامة إتمام القراءة بنجاح 🌟');
+            alert('بارك الله فيك! تم حفظ علامة إتمام القراءة بنجاح 🌟');
             closeModal();
         }
 
