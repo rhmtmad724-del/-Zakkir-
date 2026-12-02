@@ -6,17 +6,17 @@
     <title>تطبيق ذَكِّر الشامل</title>
     <style>
         :root {
-            --bg-color: #0f0c1b;
-            --container-bg: #171328;
-            --text-color: #f3f0ff;
-            --box-bg: #221c3b;
-            --box-text: #d8b4fe;
-            --banner-grad: linear-gradient(135deg, #3b2863, #581c87);
-            --btn-bg: #7c3aed;
-            --btn-hover: #6d28d9;
+            --bg-color: #fcf9f2;
+            --container-bg: #ffffff;
+            --text-color: #4a3b32;
+            --box-bg: #f4eee6;
+            --box-text: #b89753;
+            --banner-grad: linear-gradient(135deg, #d4b886, #b89753);
+            --btn-bg: #b89753;
+            --btn-hover: #a18042;
             --whatsapp-bg: #25d366;
             --whatsapp-hover: #1ebe5d;
-            --border-color: #312653;
+            --border-color: #e6ded1;
         }
 
         body {
@@ -33,7 +33,7 @@
             background-color: var(--container-bg);
             padding: 20px;
             border-radius: 25px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 10px 30px rgba(184, 151, 83, 0.15);
             max-width: 420px;
             margin: auto;
             min-height: 85vh;
@@ -72,15 +72,13 @@
             border-radius: 50%;
         }
 
-        /* البانر العلوي تماماً مثل الصورة */
         .banner {
             background: var(--banner-grad);
             color: white;
             padding: 22px 15px;
             border-radius: 20px;
             margin-bottom: 15px;
-            box-shadow: 0 5px 15px rgba(124, 58, 237, 0.3);
-            position: relative;
+            box-shadow: 0 5px 15px rgba(184, 151, 83, 0.3);
         }
 
         .clock-display {
@@ -94,7 +92,7 @@
         .banner p {
             margin: 0;
             font-size: 13px;
-            opacity: 0.9;
+            opacity: 0.95;
         }
 
         .page {
@@ -121,7 +119,6 @@
             font-size: 16px;
         }
 
-        /* شبكة الأقسام الرئيسية (تشبه الصورة تماماً) */
         .grid-menu {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -183,7 +180,6 @@
             color: white;
         }
 
-        /* أزرار النسخ والمشاركة */
         .card-actions {
             display: flex;
             gap: 6px;
@@ -200,13 +196,11 @@
             font-size: 11px;
             cursor: pointer;
             font-weight: bold;
-            transition: 0.2s;
         }
 
         .tool-btn:hover {
             background: var(--btn-bg);
             color: white;
-            border-color: var(--btn-bg);
         }
 
         /* الأذكار الصحيحة */
@@ -271,47 +265,27 @@
         }
 
         .zekr-count-btn.done {
-            background: #4b5563;
+            background: #9ca3af;
             text-decoration: line-through;
         }
 
-        /* أسئلة السيرة */
-        .quiz-question {
-            font-size: 14px;
-            font-weight: bold;
-            margin-bottom: 10px;
-            color: var(--text-color);
-            text-align: center;
-        }
-
-        .quiz-options {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .quiz-option-btn {
-            background-color: var(--container-bg);
-            color: var(--text-color);
-            border: 1px solid var(--border-color);
-            padding: 9px;
-            border-radius: 10px;
-            cursor: pointer;
+        /* إشعارات الصلاة على النبي */
+        .notification-box {
+            background: var(--container-bg);
+            border: 1px dashed var(--btn-bg);
+            padding: 10px;
+            border-radius: 12px;
+            margin-bottom: 12px;
             font-size: 13px;
-            text-align: right;
-            transition: 0.2s;
-        }
-
-        .quiz-option-btn:hover {
-            background-color: var(--box-bg);
-            border-color: var(--btn-bg);
-        }
-
-        .quiz-result {
-            margin-top: 8px;
+            color: var(--box-text);
             font-weight: bold;
-            font-size: 13px;
-            text-align: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.9; }
+            50% { opacity: 1; }
+            100% { opacity: 0.9; }
         }
 
         /* شريط التنقل السفلي */
@@ -364,24 +338,7 @@
             font-size: 13px;
         }
 
-        /* أوقات الصلاة المصغرة في الرئيسية */
-        .prayer-preview {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
-            margin-top: 10px;
-        }
-
-        .prayer-mini-card {
-            background: var(--container-bg);
-            padding: 8px;
-            border-radius: 10px;
-            font-size: 11px;
-            text-align: center;
-            border: 1px solid var(--border-color);
-        }
-
-        /* أوقات الصلاة الكاملة */
+        /* مواقيت الصلاة */
         .prayer-times {
             font-size: 14px;
             background: var(--container-bg);
@@ -396,44 +353,39 @@
             padding: 6px 0;
             border-bottom: 1px solid var(--border-color);
         }
-
-        .box-content {
-            font-size: 16px;
-            margin: 10px 0;
-            color: var(--box-text);
-            min-height: 45px;
-            text-align: center;
-            line-height: 1.6;
-        }
     </style>
 </head>
 <body>
 
     <div class="container" id="mainContainer">
         <div>
-            <!-- شريط الإعدادات -->
+            <!-- شريط تخصيص الألوان -->
             <div class="settings-bar">
-                <span>🌙 الوضع الليلي / الألوان:</span>
+                <span>🎨 لون التطبيق (Beige/Gold):</span>
                 <label class="color-picker-wrapper">
-                    <span>اختر لوناً:</span>
-                    <input type="color" id="bgColorPicker" value="#7c3aed" onchange="setCustomTheme(this.value)">
+                    <span>اختر لوناً حر:</span>
+                    <input type="color" id="bgColorPicker" value="#b89753" onchange="setCustomTheme(this.value)">
                 </label>
             </div>
 
-            <!-- 1. الرئيسية (نفس ترتيب الصورة تماماً) -->
+            <!-- 1. الرئيسية -->
             <div id="page-home" class="page active">
-                <!-- البانر العلوي مع الساعة الحية -->
                 <div class="banner">
                     <div class="clock-display" id="liveClock">18:36</div>
                     <h1>تطبيق ذَكِّر 🌙</h1>
                     <p>رفيقك اليومي للذكر والقرآن والسيرة</p>
                 </div>
+
+                <!-- شريط الإشعارات العائمة (الصلاة على النبي) -->
+                <div class="notification-box" id="reminderAlert">
+                    ✨ صلِّ على النبي ﷺ: "اللهم صلِّ وسلم على نبينا محمد"
+                </div>
                 
-                <!-- شبكة الأقسام الرئيسية (تشبه الصورة) -->
+                <!-- شبكة الأقسام -->
                 <div class="grid-menu">
                     <div class="grid-card" onclick="switchPage('quran', document.querySelectorAll('.nav-btn')[2])">
                         <span>📖</span>
-                        <h4>القرآن الكريم</h4>
+                        <h4>المصحف الشامل</h4>
                     </div>
                     <div class="grid-card" onclick="switchPage('azkar', document.querySelectorAll('.nav-btn')[1])">
                         <span>📿</span>
@@ -449,154 +401,12 @@
                     </div>
                 </div>
 
-                <!-- قناة الواتساب -->
                 <div class="section" style="padding: 10px 15px;">
                     <a href="https://whatsapp.com/channel/0029VbCN7CA2f3EOO9zLi613" target="_blank" class="action-btn whatsapp-btn" style="margin-top:0;">انضم لقناة الواتساب الرسمية 💬</a>
                 </div>
 
-                <!-- سؤال السيرة النبوية -->
                 <div class="section">
                     <h3>📜 سؤال السيرة النبوية</h3>
                     <div class="quiz-question" id="quizQuestionText">جاري التحميل...</div>
                     <div class="quiz-options" id="quizOptionsContainer"></div>
-                    <div class="quiz-result" id="quizResultText"></div>
-                    <button class="action-btn" onclick="loadNewQuiz()" style="font-size: 12px; padding: 6px; margin-top: 8px;">سؤال آخر</button>
-                </div>
-            </div>
-
-            <!-- 2. الأذكار -->
-            <div id="page-azkar" class="page">
-                <div class="section">
-                    <h3>🌷 الأذكار الصحيحة</h3>
-                    <div class="azkar-tabs">
-                        <button class="azkar-tab-btn active" id="tab-sabah" onclick="showAzkarCategory('sabah')">☀️ الصباح</button>
-                        <button class="azkar-tab-btn" id="tab-masaa" onclick="showAzkarCategory('masaa')">🌙 المساء</button>
-                    </div>
-                    <div class="azkar-list" id="azkarContainer"></div>
-                </div>
-            </div>
-
-            <!-- 3. القرآن -->
-            <div id="page-quran" class="page">
-                <div class="section">
-                    <h3>📖 آية كريمة</h3>
-                    <div class="box-content" id="quranDisplay">
-                        "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ"
-                    </div>
-                    <button class="action-btn" onclick="changeQuran()">آية أخرى</button>
-                    <div class="card-actions" style="margin-top: 10px;">
-                        <button class="tool-btn" onclick="copyText(document.getElementById('quranDisplay').innerText)">📋 نسخ الآية</button>
-                        <button class="tool-btn" onclick="shareText(document.getElementById('quranDisplay').innerText)">📤 مشاركة الآية</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 4. مواقيت الصلاة -->
-            <div id="page-prayer" class="page">
-                <div class="section">
-                    <h3>🕌 مواقيت الصلاة حسب موقعك</h3>
-                    <p id="locationStatus" style="font-size: 11px; text-align: center; color: var(--box-text);">جاري تحديد موقعك الجغرافي (GPS)...</p>
-                    <div class="prayer-times" id="prayerTimesBox">
-                        <div class="prayer-row"><span>الفجر</span> <b id="p-fajr">--:--</b></div>
-                        <div class="prayer-row"><span>الشروق</span> <b id="p-sunrise">--:--</b></div>
-                        <div class="prayer-row"><span>الظهر</span> <b id="p-dhuhr">--:--</b></div>
-                        <div class="prayer-row"><span>العصر</span> <b id="p-asr">--:--</b></div>
-                        <div class="prayer-row"><span>المغرب</span> <b id="p-maghrib">--:--</b></div>
-                        <div class="prayer-row"><span>العشاء</span> <b id="p-isha">--:--</b></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 5. السبحة -->
-            <div id="page-tasbeeh" class="page">
-                <div class="section">
-                    <h3>📿 السبحة الإلكترونية</h3>
-                    
-                    <label style="font-size: 12px;">اختر الذكر:</label>
-                    <select id="tasbeehSelect" class="tasbeeh-select" onchange="updateSelectedZekr()">
-                        <option value="سبحان الله وبحمده، سبحان الله العظيم">سبحان الله وبحمده</option>
-                        <option value="استغفر الله العظيم واتوب إليه">استغفر الله</option>
-                        <option value="لا إله إلا الله">لا إله إلا الله</option>
-                    </select>
-
-                    <label style="font-size: 12px;">أو أضف ذكراً جديداً:</label>
-                    <input type="text" id="customZekrInput" class="tasbeeh-input" placeholder="اكتب ذكرك هنا...">
-                    <button class="action-btn" onclick="addNewZekr()" style="padding: 6px; font-size: 12px; margin-bottom: 8px;">إضافة الذكر للسبحة</button>
-
-                    <div style="text-align: center; font-size: 14px; color: var(--box-text);" id="currentActiveZekr">سبحان الله وبحمده</div>
-                    <div class="counter-number" id="counterValue">0</div>
-                    
-                    <div style="display: flex; gap: 5px;">
-                        <button class="action-btn" onclick="incrementCounter()">تسبيح</button>
-                        <button class="action-btn" onclick="resetCounter()" style="background-color: #dc2626;">تصفير</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- شريط التنقل السفلي -->
-        <div class="nav-bar">
-            <button class="nav-btn active" onclick="switchPage('home', this)">الرئيسية</button>
-            <button class="nav-btn" onclick="switchPage('azkar', this)">الأذكار</button>
-            <button class="nav-btn" onclick="switchPage('quran', this)">القرآن</button>
-            <button class="nav-btn" onclick="switchPage('prayer', this)">الصلاة</button>
-            <button class="nav-btn" onclick="switchPage('tasbeeh', this)">السبحة</button>
-        </div>
-    </div>
-
-    <script>
-        function copyText(text) {
-            navigator.clipboard.writeText(text).then(() => {
-                alert("تم نسخ النص بنجاح! 📋");
-            });
-        }
-
-        function shareText(text) {
-            if (navigator.share) {
-                navigator.share({ title: 'تطبيق ذَكِّر', text: text }).catch(() => {});
-            } else {
-                copyText(text);
-                alert("تم نسخ النص لعدم دعم المشاركة المباشرة.");
-            }
-        }
-
-        function updateClock() {
-            const now = new Date();
-            let hours = now.getHours();
-            let minutes = now.getMinutes();
-            minutes = minutes < 10 ? '0' + minutes : minutes;
-            document.getElementById('liveClock').innerText = hours + ':' + minutes;
-        }
-        setInterval(updateClock, 1000);
-        updateClock();
-
-        function switchPage(pageId, btnElement) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById('page-' + pageId).classList.add('active');
-            btnElement.classList.add('active');
-            
-            if(pageId === 'prayer') {
-                fetchPrayerTimes();
-            }
-        }
-
-        const sabahAzkarList = [
-            { text: "أصبحنا وأصبح الملك لله والحمد لله لا إله إلا الله وحده لا شريك له له الملك وله الحمد وهو على كل شيء قدير ، رب أسألك خير ما في هذا اليوم وخير ما بعده و أعوذ بك من شر ما في هذا اليوم وشر ما بعده.", count: 1 },
-            { text: "اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.", count: 1 },
-            { text: "اللهم أنت ربي لا إله إلا أنت خلقتني وأنا عبدك وأنا على عهدك ووعدك ما استطعت.", count: 1 },
-            { text: "اللهم عافني في بدني ، اللهم عافني في سمعي ، اللهم عافني في بصري لا إله إلا أنت.", count: 3 },
-            { text: "باسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.", count: 3 },
-            { text: "رضيت بالله ربا و بالإسلام دينا و بمحمد صلى الله عليه وسلم نبيا.", count: 1 },
-            { text: "سبحان الله وبحمده عدد خلقه ورضا نفسه وزنة عرشه ومداد كلماته.", count: 3 },
-            { text: "لا إله إلا الله وحده لا شريك له له الملك وله الحمد وهو على كل شيء قدير.", count: 100 },
-            { text: "أستغفر الله العظيم و أتوب إليه.", count: 100 }
-        ];
-
-        const masaaAzkarList = [
-            { text: "أمسينا وأمسى الملك لله والحمد لله لا إله إلا الله وحده لا شريك له له الملك وله الحمد.", count: 1 },
-            { text: "اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.", count: 1 },
-            { text: "اللهم أنت ربي لا إله إلا أنت خلقتني وأنا عبدك وأنا على عهدك ووعدك ما استطعت.", count: 1 },
-            { text: "باسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.", count: 3 },
-            { text: "رضيت بالله ربا و بالإسلام دينا و بمحمد صلى الله عليه وسلم نبيا.", count: 1 },
-            { text: "لا إله إلا الله وحده لا شريك له له الملك وله الحمد وهو على كل شيء قدير.",
+                    <div class="quiz-result" id="quiz
