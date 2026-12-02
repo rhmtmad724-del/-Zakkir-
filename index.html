@@ -271,7 +271,6 @@
             margin-bottom: 8px;
         }
 
-        /* نافذة القراءة المفهرسة والمنظمة */
         #detailModal {
             display: none;
             position: fixed;
@@ -323,7 +322,6 @@
             color: white;
         }
 
-        /* تنسيق وضع ملء الشاشة للمصحف */
         .fullscreen-mode .hide-on-full {
             display: none !important;
         }
@@ -685,7 +683,6 @@
             }
         }
 
-        // نظام المفضلة باستخدام LocalStorage
         function getFavorites() {
             try {
                 return JSON.parse(localStorage.getItem('thakkir_favs')) || [];
@@ -728,7 +725,6 @@
             });
         }
 
-        // مكتبة الكتب الكاملة
         const libraryData = [
             {
                 title: "الأربعون النووية — الإمام يحيى بن شرف النووي",
@@ -841,7 +837,6 @@
         }
         renderLessons();
 
-        // نظام البحث الشامل
         function handleSearch(query) {
             const container = document.getElementById('searchResultsContainer');
             container.innerHTML = '';
@@ -850,14 +845,12 @@
             let results = [];
             q = query.toLowerCase();
 
-            // البحث في الأذكار
             Object.keys(azkarData).forEach(key => {
                 azkarData[key].forEach(text => {
                     if(text.toLowerCase().includes(q)) results.push({title: 'ذكر (' + key + ')', text: text});
                 });
             });
 
-            // البحث في المكتبة
             libraryData.forEach(book => {
                 if(book.title.toLowerCase().includes(q)) results.push({title: 'كتاب: ' + book.title, text: book.author});
                 if(book.chapters) {
@@ -869,7 +862,6 @@
                 }
             });
 
-            // البحث في الدروس
             lessonsData.forEach(lesson => {
                 if(lesson.title.toLowerCase().includes(q) || lesson.desc.toLowerCase().includes(q)) {
                     results.push({title: lesson.title, text: lesson.desc});
