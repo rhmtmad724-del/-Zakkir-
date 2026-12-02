@@ -20,29 +20,29 @@
 
         body {
             font-family: Tahoma, sans-serif;
-            background-color: var(--bg-color);
+            background-color: var(--container-bg);
             text-align: center;
-            padding: 10px;
+            padding: 0;
             color: var(--text-color);
             margin: 0;
+            width: 100vw;
+            overflow-x: hidden;
         }
 
         .container {
-    background-color: var(--container-bg);
-    padding: 15px;
-    border-radius: 0px;
-    box-shadow: none;
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    border: none;
-    box-sizing: border-box;
-}
-
+            background-color: var(--container-bg);
+            padding: 10px;
+            border-radius: 0px;
+            box-shadow: none;
+            width: 100vw;
+            max-width: 100vw;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: none;
+            box-sizing: border-box;
         }
 
         .top-header {
@@ -195,7 +195,7 @@
             display: flex;
             justify-content: space-around;
             background-color: var(--box-bg);
-            padding: 6px 4px;
+            padding: 8px 4px;
             border-radius: 12px;
             margin-top: 10px;
             border: 1px solid var(--border-color);
@@ -207,7 +207,7 @@
             color: var(--text-color);
             font-size: 11px;
             cursor: pointer;
-            padding: 5px;
+            padding: 6px;
             border-radius: 8px;
             flex: 1;
             font-weight: 500;
@@ -226,7 +226,7 @@
             margin-bottom: 8px;
             border-right: 3px solid var(--btn-bg);
             font-size: 12px;
-            line-height: 1.5;
+            line-height: 1.6;
             border: 1px solid var(--border-color);
         }
 
@@ -251,7 +251,7 @@
         }
 
         .scrollable-list {
-            max-height: 46vh;
+            max-height: 52vh;
             overflow-y: auto;
             padding-left: 4px;
         }
@@ -267,7 +267,7 @@
 
     <div class="container">
         <div>
-            <!-- الشريط العلوي وأيقونات المفضلة والإشعارات -->
+            <!-- الشريط العلوي -->
             <div class="top-header">
                 <span style="font-size: 13px; font-weight: bold;">تطبيق ذَكِّر الشامل</span>
                 <div class="header-icons">
@@ -347,15 +347,25 @@
                 </div>
             </div>
 
-            <!-- 3. القرآن الكريم (صفحات حقيقية بالرسم العثماني) -->
+            <!-- 3. القرآن الكريم وصوت المنشاوي (شاشة مكبرة) -->
             <div id="page-quran" class="page">
                 <div class="section">
-                    <h3>📖 القرآن الكريم والمصحف الشريف</h3>
-                    <p style="font-size: 11px; color: var(--box-text); text-align: center; margin: 4px 0;">تصفح واقرأ صفحات المصحف العثماني تماماً كالمصحف الورقي:</p>
-                    <div style="background: #fff; border-radius: 10px; height: 48vh; overflow: hidden; border: 1px solid var(--border-color);">
-                        <iframe src="https://quran.com/562" style="width: 100%; height: 100%; border: none;" title="المصحف الشريف"></iframe>
+                    <h3>📖 المصحف الشريف والتلاوة العطرة</h3>
+                    <p style="font-size: 11px; color: var(--box-text); text-align: center; margin: 4px 0;">استمع للشيخ محمد صديق المنشاوي وتصفح المصحف:</p>
+                    
+                    <!-- مشغل صوت الشيخ المنشاوي -->
+                    <div style="background: var(--container-bg); padding: 8px; border-radius: 10px; margin-bottom: 8px; border: 1px solid var(--border-color);">
+                        <div style="font-size: 11px; font-weight: bold; margin-bottom: 4px;">🎧 تلاوة بصوت القارئ الشيخ محمد صديق المنشاوي</div>
+                        <audio controls style="width: 100%; height: 32px;">
+                            <source src="https://server11.mp3quran.net/minsh/SURA001.mp3" type="audio/mpeg">
+                            متصفحك لا يدعم تشغيل الصوت
+                        </audio>
                     </div>
-                    <a href="https://quran.com/" target="_blank" class="action-btn" style="font-size: 11px; padding: 6px; margin-top: 6px;">فتح المصحف كاملاً بالشاشة الكاملة ↗</a>
+
+                    <!-- إطار المصحف المكبر -->
+                    <div style="background: #fff; border-radius: 10px; height: 60vh; overflow: hidden; border: 1px solid var(--border-color);">
+                        <iframe src="https://quran.com/1" style="width: 100%; height: 100%; border: none;" title="المصحف الشريف"></iframe>
+                    </div>
                 </div>
             </div>
 
@@ -472,18 +482,24 @@
 
         const azkarData = {
             sabah: [
-                "أصبحنا وأصبح الملك لله والحمد لله لا إله إلا الله وحده لا شريك له...",
-                "اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور...",
-                "سيد الاستغفار: اللهم أنت ربي لا إله إلا أنت خلقتني وأنا عبدك..."
+                "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.",
+                "اللهم بك أصبحنا، وبك أمسينا، وبك نحيا وبك نموت، وإليك النشور.",
+                "سيد الاستغفار: اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت...",
+                "اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت.",
+                "رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً (ثلاث مرات)."
             ],
             masaa: [
-                "أمسينا وأمسى الملك لله والحمد لله رب العالمين...",
-                "اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير...",
-                "أعوذ بكلمات الله التامات من شر ما خلق..."
+                "أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.",
+                "اللهم بك أمسينا، وبك أصبحنا، وبك نحيا وبك نموت، وإليك المصير.",
+                "أعوذ بكلمات الله التامات من شر ما خلق (ثلاث مرات).",
+                "اللهم إنك خلقت نفسي وأنت توفاها، لك مماتها ومحياها.",
+                "باسمك ربي وضعت جنبي وبك أرفعه، إن أمسكت نفسي فارحمةا وإن أرسلتها فاحفظها بما تحفظ به عبادك الصالحين."
             ],
             sleep: [
-                "باسمك ربي وضعت جنبي وبك أرفعه...",
-                "قراءة آية الكرسي وسورة الإخلاص والمعوذات ثلاثاً قبل النوم."
+                "باسمك اللهم أموت وأحيا.",
+                "قراءة آية الكرسي: (اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...).",
+                "قراءة سورة الإخلاص والمعوذات ثلاثاً والنفث على الجسد.",
+                "سورة الملك تنجي من عذاب القبر."
             ]
         };
 
