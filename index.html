@@ -269,6 +269,45 @@
             text-decoration: line-through;
         }
 
+        /* أسئلة السيرة */
+        .quiz-question {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--text-color);
+            text-align: center;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .quiz-option-btn {
+            background-color: var(--container-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 9px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            text-align: right;
+            transition: 0.2s;
+        }
+
+        .quiz-option-btn:hover {
+            background-color: var(--box-bg);
+            border-color: var(--btn-bg);
+        }
+
+        .quiz-result {
+            margin-top: 8px;
+            font-weight: bold;
+            font-size: 13px;
+            text-align: center;
+        }
+
         /* إشعارات الصلاة على النبي */
         .notification-box {
             background: var(--container-bg);
@@ -399,7 +438,7 @@
                 </div>
 
                 <div class="section">
-                    <h3>📜 بنك أسئلة السيرة والدين</h3>
+                    <h3>📜 بنك أسئلة السيرة والدين الشامل</h3>
                     <div class="quiz-question" id="quizQuestionText">جاري التحميل...</div>
                     <div class="quiz-options" id="quizOptionsContainer"></div>
                     <div class="quiz-result" id="quizResultText"></div>
@@ -413,320 +452,4 @@
                     <h3>🌷 الأذكار الصحيحة الكاملة</h3>
                     <div class="azkar-tabs">
                         <button class="azkar-tab-btn active" id="tab-sabah" onclick="showAzkarCategory('sabah')">☀️ الصباح</button>
-                        <button class="azkar-tab-btn" id="tab-masaa" onclick="showAzkarCategory('masaa')">🌙 المساء</button>
-                    </div>
-                    <div class="azkar-list" id="azkarContainer"></div>
-                </div>
-            </div>
-
-            <!-- 3. المصحف الحقيقي (عارض صفحات المصحف الشريف) -->
-            <div id="page-quran" class="page">
-                <div class="section">
-                    <h3>📖 المصحف الشريف الحقيقي</h3>
-                    <p style="font-size: 11px; text-align: center; color: var(--box-text);">تصفح المصحف المكتوب بالرسم العثماني الكامل:</p>
-                    <div style="background: white; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-color); height: 50vh;">
-                        <iframe src="https://quran.com/" style="width: 100%; height: 100%; border: none;" title="المصحف الشريف"></iframe>
-                    </div>
-                    <a href="https://quran.com/" target="_blank" class="action-btn" style="margin-top: 8px; font-size: 12px;">فتح المصحف في صفحة مستقلة ↗</a>
-                </div>
-            </div>
-
-            <!-- 4. مواقيت الصلاة -->
-            <div id="page-prayer" class="page">
-                <div class="section">
-                    <h3>🕌 مواقيت الصلاة حسب موقعك</h3>
-                    <p id="locationStatus" style="font-size: 11px; text-align: center; color: var(--box-text);">جاري تحديد موقعك الجغرافي (GPS)...</p>
-                    <div class="prayer-times" id="prayerTimesBox">
-                        <div class="prayer-row"><span>الفجر</span> <b id="p-fajr">--:--</b></div>
-                        <div class="prayer-row"><span>الشروق</span> <b id="p-sunrise">--:--</b></div>
-                        <div class="prayer-row"><span>الظهر</span> <b id="p-dhuhr">--:--</b></div>
-                        <div class="prayer-row"><span>العصر</span> <b id="p-asr">--:--</b></div>
-                        <div class="prayer-row"><span>المغرب</span> <b id="p-maghrib">--:--</b></div>
-                        <div class="prayer-row"><span>العشاء</span> <b id="p-isha">--:--</b></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 5. السبحة -->
-            <div id="page-tasbeeh" class="page">
-                <div class="section">
-                    <h3>📿 السبحة الإلكترونية</h3>
-                    
-                    <label style="font-size: 12px;">اختر الذكر:</label>
-                    <select id="tasbeehSelect" class="tasbeeh-select" onchange="updateSelectedZekr()">
-                        <option value="سبحان الله وبحمده، سبحان الله العظيم">سبحان الله وبحمده</option>
-                        <option value="استغفر الله العظيم واتوب إليه">استغفر الله</option>
-                        <option value="لا إله إلا الله">لا إله إلا الله</option>
-                    </select>
-
-                    <label style="font-size: 12px;">أو أضف ذكراً جديداً:</label>
-                    <input type="text" id="customZekrInput" class="tasbeeh-input" placeholder="اكتب ذكرك هنا...">
-                    <button class="action-btn" onclick="addNewZekr()" style="padding: 6px; font-size: 12px; margin-bottom: 8px;">إضافة الذكر للسبحة</button>
-
-                    <div style="text-align: center; font-size: 14px; color: var(--box-text);" id="currentActiveZekr">سبحان الله وبحمده</div>
-                    <div class="counter-number" id="counterValue">0</div>
-                    
-                    <div style="display: flex; gap: 5px;">
-                        <button class="action-btn" onclick="incrementCounter()">تسبيح</button>
-                        <button class="action-btn" onclick="resetCounter()" style="background-color: #dc2626;">تصفير</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- شريط التنقل السفلي -->
-        <div class="nav-bar">
-            <button class="nav-btn active" onclick="switchPage('home', this)">الرئيسية</button>
-            <button class="nav-btn" onclick="switchPage('azkar', this)">الأذكار</button>
-            <button class="nav-btn" onclick="switchPage('quran', this)">المصحف</button>
-            <button class="nav-btn" onclick="switchPage('prayer', this)">الصلاة</button>
-            <button class="nav-btn" onclick="switchPage('tasbeeh', this)">السبحة</button>
-        </div>
-    </div>
-
-    <script>
-        function copyText(text) {
-            navigator.clipboard.writeText(text).then(() => {
-                alert("تم نسخ النص بنجاح! 📋");
-            });
-        }
-
-        function shareText(text) {
-            if (navigator.share) {
-                navigator.share({ title: 'تطبيق ذَكِّر', text: text }).catch(() => {});
-            } else {
-                copyText(text);
-                alert("تم نسخ النص لعدم دعم المشاركة المباشرة.");
-            }
-        }
-
-        function updateClock() {
-            const now = new Date();
-            let hours = now.getHours();
-            let minutes = now.getMinutes();
-            minutes = minutes < 10 ? '0' + minutes : minutes;
-            document.getElementById('liveClock').innerText = hours + ':' + minutes;
-        }
-        setInterval(updateClock, 1000);
-        updateClock();
-
-        const reminders = [
-            "✨ صلِّ على النبي ﷺ: اللهم صلِّ وسلم على نبينا محمد",
-            "🌿 ذكرني: سبحان الله وبحمده سبحان الله العظيم",
-            "💎 استغفر الله العظيم واتوب إليه",
-            "🌸 لا حول ولا قوة إلا بالله العلي العظيم"
-        ];
-        setInterval(() => {
-            const randomRem = reminders[Math.floor(Math.random() * reminders.length)];
-            document.getElementById("reminderAlert").innerText = randomRem;
-        }, 15000);
-
-        function switchPage(pageId, btnElement) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            document.getElementById('page-' + pageId).classList.add('active');
-            btnElement.classList.add('active');
-            
-            if(pageId === 'prayer') {
-                fetchPrayerTimes();
-            }
-        }
-
-        // أذكار الصباح الكاملة
-        const sabahAzkarList = [
-            { text: "أصبحنا وأصبح الملك لله والحمد لله لا إله إلا الله وحده لا شريك له له الملك وله الحمد وهو على كل شيء قدير ، رب أسألك خير ما في هذا اليوم وخير ما بعده و أعوذ بك من شر ما في هذا اليوم وشر ما بعده.", count: 1 },
-            { text: "اللهم بك أصبحنا وبك أمسينا وبك نحيا وبك نموت وإليك النشور.", count: 1 },
-            { text: "اللهم أنت ربي لا إله إلا أنت خلقتني وأنا عبدك وأنا على عهدك ووعدك ما استطعت.", count: 1 },
-            { text: "اللهم عافني في بدني ، اللهم عافني في سمعي ، اللهم عافني في بصري لا إله إلا أنت.", count: 3 },
-            { text: "باسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.", count: 3 },
-            { text: "رضيت بالله ربا و بالإسلام دينا و بمحمد صلى الله عليه وسلم نبيا.", count: 1 },
-            { text: "سبحان الله وبحمده عدد خلقه ورضا نفسه وزنة عرشه ومداد كلماته.", count: 3 },
-            { text: "لا إله إلا الله وحده لا شريك له له الملك وله الحمد وهو على كل شيء قدير.", count: 100 },
-            { text: "أستغفر الله العظيم و أتوب إليه.", count: 100 }
-        ];
-
-        // أذكار المساء الكاملة
-        const masaaAzkarList = [
-            { text: "أمسينا وأمسى الملك لله والحمد لله لا إله إلا الله وحده لا شريك له له الملك وله الحمد وهو على كل شيء قدير.", count: 1 },
-            { text: "اللهم بك أمسينا وبك أصبحنا وبك نحيا وبك نموت وإليك المصير.", count: 1 },
-            { text: "اللهم أنت ربي لا إله إلا أنت خلقتني وأنا عبدك وأنا على عهدك ووعدك ما استطعت.", count: 1 },
-            { text: "باسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.", count: 3 },
-            { text: "رضيت بالله ربا و بالإسلام دينا و بمحمد صلى الله عليه وسلم نبيا.", count: 1 },
-            { text: "لا إله إلا الله وحده لا شريك له له الملك وله الحمد وهو على كل شيء قدير.", count: 100 }
-        ];
-
-        function showAzkarCategory(category) {
-            document.getElementById("tab-sabah").classList.remove("active");
-            document.getElementById("tab-masaa").classList.remove("active");
-            document.getElementById("tab-" + category).classList.add("active");
-
-            const list = category === 'sabah' ? sabahAzkarList : masaaAzkarList;
-            const container = document.getElementById("azkarContainer");
-            container.innerHTML = "";
-
-            list.forEach(item => {
-                const card = document.createElement("div");
-                card.className = "zekr-card";
-                
-                const textP = document.createElement("div");
-                textP.style.whiteSpace = "pre-line";
-                textP.innerText = item.text;
-                
-                let remaining = item.count;
-                const footer = document.createElement("div");
-                footer.className = "zekr-footer";
-
-                const countBtn = document.createElement("button");
-                countBtn.className = "zekr-count-btn";
-                countBtn.innerText = `التكرار: ${remaining}`;
-                
-                countBtn.onclick = function() {
-                    if (remaining > 1) {
-                        remaining--;
-                        countBtn.innerText = `التكرار: ${remaining}`;
-                    } else if (remaining === 1) {
-                        remaining = 0;
-                        countBtn.innerText = "تم ✓";
-                        countBtn.classList.add("done");
-                    }
-                };
-
-                const actionDiv = document.createElement("div");
-                actionDiv.style.display = "flex";
-                actionDiv.style.gap = "4px";
-
-                const copyBtn = document.createElement("button");
-                copyBtn.className = "tool-btn";
-                copyBtn.innerText = "📋 نسخ";
-                copyBtn.onclick = () => copyText(item.text);
-
-                const shareBtn = document.createElement("button");
-                shareBtn.className = "tool-btn";
-                shareBtn.innerText = "📤 مشاركة";
-                shareBtn.onclick = () => shareText(item.text);
-
-                actionDiv.appendChild(copyBtn);
-                actionDiv.appendChild(shareBtn);
-
-                footer.appendChild(countBtn);
-                footer.appendChild(actionDiv);
-
-                card.appendChild(textP);
-                card.appendChild(footer);
-                container.appendChild(card);
-            });
-        }
-        showAzkarCategory('sabah');
-
-        // بنك أسئلة دينية وسيرة ضخم وكبير
-        const selaQuiz = [
-            { question: "ما هو اسم غار حراء الذي كان النبي ﷺ يتحنث فيه قبل البعثة؟", options: ["غار الثور", "غار حراء", "غار أُحد"], correct: 1 },
-            { question: "من هي أول زوجات النبي محمد صلى الله عليه وسلم؟", options: ["عائشة بنت أبي بكر", "حفصة بنت عمر", "خديجة بنت خويلد"], correct: 2 },
-            { question: "في أي عام هجري وقعت غزوة بدر الكبرى؟", options: ["السنة الأولى", "السنة الثانية", "السنة الثالثة"], correct: 1 },
-            { question: "من هو الصحابي الجليل الذي لُقب بـ (سيف الله المسلول)؟", options: ["خالد بن الوليد", "حمزة بن عبد المطلب", "علي بن أبي طالب"], correct: 0 },
-            { question: "ما هي السورة التي تسمى (قلب القرآن)؟", options: ["سورة الملك", "سورة يس", "سورة الواقعة"], correct: 1 },
-            { question: "من هو أول من أسلم من الصبيان؟", options: ["علي بن أبي طالب", "زيد بن حارثة", "بلال بن رباح"], correct: 0 },
-            { question: "كم عدد سور القرآن الكريم؟", options: ["112 سورة", "114 سورة", "120 سورة"], correct: 1 }
-        ];
-
-        function loadNewQuiz() {
-            const q = selaQuiz[Math.floor(Math.random() * selaQuiz.length)];
-            document.getElementById("quizQuestionText").innerText = q.question;
-            document.getElementById("quizResultText").innerText = "";
-            const optContainer = document.getElementById("quizOptionsContainer");
-            optContainer.innerHTML = "";
-            q.options.forEach((opt, index) => {
-                const btn = document.createElement("button");
-                btn.className = "quiz-option-btn";
-                btn.innerText = opt;
-                btn.onclick = () => {
-                    if(index === q.correct) {
-                        document.getElementById("quizResultText").style.color = "#059669";
-                        document.getElementById("quizResultText").innerText = "إجابة صحيحة! أحسنتِ 🌟";
-                    } else {
-                        document.getElementById("quizResultText").style.color = "#dc2626";
-                        document.getElementById("quizResultText").innerText = "إجابة خاطئة، حاولي مجدداً! ❌";
-                    }
-                };
-                optContainer.appendChild(btn);
-            });
-        }
-        loadNewQuiz();
-
-        let count = 0;
-        function updateSelectedZekr() {
-            const select = document.getElementById("tasbeehSelect");
-            document.getElementById("currentActiveZekr").innerText = select.value;
-            resetCounter();
-        }
-
-        function addNewZekr() {
-            const input = document.getElementById("customZekrInput");
-            const val = input.value.trim();
-            if(val !== "") {
-                const select = document.getElementById("tasbeehSelect");
-                const opt = document.createElement("option");
-                opt.value = val;
-                opt.innerText = val;
-                select.appendChild(opt);
-                select.value = val;
-                document.getElementById("currentActiveZekr").innerText = val;
-                input.value = "";
-                resetCounter();
-            }
-        }
-
-        function incrementCounter() {
-            count++;
-            document.getElementById("counterValue").innerText = count;
-        }
-
-        function resetCounter() {
-            count = 0;
-            document.getElementById("counterValue").innerText = count;
-        }
-
-        function fetchPrayerTimes() {
-            const statusEl = document.getElementById("locationStatus");
-            if (navigator.geolocation) {
-                statusEl.innerText = "جاري جلب أوقات الصلاة لموقعك الحالي...";
-                navigator.geolocation.getCurrentPosition(position => {
-                    const lat = position.coords.latitude;
-                    const lon = position.coords.longitude;
-                    const date = new Date();
-                    const timestamp = Math.floor(date.getTime() / 1000);
-                    
-                    fetch(`https://api.aladhan.com/v1/timings/${timestamp}?latitude=${lat}&longitude=${lon}&method=5`)
-                        .then(res => res.json())
-                        .then(data => {
-                            if(data.code === 200) {
-                                const t = data.data.timings;
-                                document.getElementById("p-fajr").innerText = t.Fajr;
-                                document.getElementById("p-sunrise").innerText = t.Sunrise;
-                                document.getElementById("p-dhuhr").innerText = t.Dhuhr;
-                                document.getElementById("p-asr").innerText = t.Asr;
-                                document.getElementById("p-maghrib").innerText = t.Maghrib;
-                                document.getElementById("p-isha").innerText = t.Isha;
-                                statusEl.innerText = "تم تحديث الأوقات حسب موقعك الجغرافي ✓";
-                            }
-                        })
-                        .catch(() => {
-                            statusEl.innerText = "تعذر جلب الأوقات، تأكد من الاتصال بالإنترنت.";
-                        });
-                }, () => {
-                    statusEl.innerText = "يرجى السماح بتحديد الموقع (GPS) لعرض مواقيت مدينتك.";
-                });
-            } else {
-                statusEl.innerText = "متصفحك لا يدعم تحديد الموقع.";
-            }
-        }
-
-        function setCustomTheme(colorHex) {
-            document.documentElement.style.setProperty('--btn-bg', colorHex);
-            document.documentElement.style.setProperty('--box-text', colorHex);
-            document.querySelector('.banner').style.background = `linear-gradient(135deg, #d4b886, ${colorHex})`;
-        }
-    </script>
-
-</body>
-</html>
+                        <button class="azkar-tab-btn" id="tab-masaa" onclick="showAzkarCategory('
