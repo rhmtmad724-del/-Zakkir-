@@ -321,6 +321,23 @@
             background: var(--btn-bg);
             color: white;
         }
+
+        /* تخصيص وضع ملء الشاشة للمصحف */
+        .fullscreen-mode .hide-on-full {
+            display: none !important;
+        }
+        .fullscreen-mode #quranFrameContainer {
+            height: 96vh !important;
+            margin: 0 !important;
+            border: none !important;
+            border-radius: 0 !important;
+        }
+        .fullscreen-mode .section {
+            background: transparent !important;
+            border: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
     </style>
 </head>
 <body>
@@ -411,12 +428,12 @@
             <div id="page-quran" class="page">
                 <div class="section" id="quranSection" style="transition: all 0.3s ease;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
-                        <h3 style="margin: 0; font-size: 14px;">📖 المصحف الشريف والتلاوة العطرة</h3>
+                        <h3 class="hide-on-full" style="margin: 0; font-size: 14px;">📖 المصحف الشريف والتلاوة العطرة</h3>
                         <button class="action-btn" onclick="toggleFullScreen()" style="width: auto; padding: 4px 10px; font-size: 11px; margin-top: 0;">⛶ ملء الشاشة</button>
                     </div>
-                    <p style="font-size: 11px; color: var(--box-text); text-align: center; margin: 4px 0;">استمع للشيخ محمد صديق المنشاوي وتصفح المصحف:</p>
+                    <p class="hide-on-full" style="font-size: 11px; color: var(--box-text); text-align: center; margin: 4px 0;">استمع للشيخ محمد صديق المنشاوي وتصفح المصحف:</p>
                     
-                    <div style="background: var(--container-bg); padding: 8px; border-radius: 10px; margin-bottom: 8px; border: 1px solid var(--border-color);">
+                    <div class="hide-on-full" style="background: var(--container-bg); padding: 8px; border-radius: 10px; margin-bottom: 8px; border: 1px solid var(--border-color);">
                         <div style="font-size: 11px; font-weight: bold; margin-bottom: 4px;">🎧 تلاوة بصوت القارئ الشيخ محمد صديق المنشاوي</div>
                         <audio controls style="width: 100%; height: 32px;">
                             <source src="https://server11.mp3quran.net/minsh/SURA001.mp3" type="audio/mpeg">
@@ -507,7 +524,7 @@
         </div>
 
         <!-- شريط التنقل السفلي -->
-        <div class="nav-bar">
+        <div class="nav-bar hide-on-full">
             <button class="nav-btn active" onclick="switchPage('home', this)">الرئيسية</button>
             <button class="nav-btn" onclick="switchPage('azkar', this)">الأذكار</button>
             <button class="nav-btn" onclick="switchPage('quran', this)">القرآن</button>
@@ -546,9 +563,11 @@
             if(btnEl) btnEl.classList.add('active');
         }
 
-        // دالة تفعيل وضع ملء الشاشة لقسم القرآن الكريم
+        // دالة تفعيل وضع ملء الشاشة وإخفاء العناصر الأخرى
         function toggleFullScreen() {
             const elem = document.getElementById('quranSection');
+            const container = document.body;
+            
             if (!document.fullscreenElement) {
                 if (elem.requestFullscreen) {
                     elem.requestFullscreen();
@@ -557,7 +576,7 @@
                 } else if (elem.msRequestFullscreen) { /* IE11 */
                     elem.msRequestFullscreen();
                 }
-                document.getElementById('quranFrameContainer').style.height = '85vh';
+                container.classList.add('fullscreen-mode');
             } else {
                 if (document.exitFullscreen) {
                     document.exitFullscreen();
@@ -566,9 +585,16 @@
                 } else if (document.msExitFullscreen) {
                     document.msExitFullscreen();
                 }
-                document.getElementById('quranFrameContainer').style.height = '75vh';
+                container.classList.remove('fullscreen-mode');
             }
         }
+
+        // مراقبة الخروج من ملء الشاشة عبر زر الخروج في المتصفح (مثل Esc)
+        document.addEventListener('fullscreenchange', () => {
+            if (!document.fullscreenElement) {
+                document.body.classList.remove('fullscreen-mode');
+            }
+        });
 
         function updateClock() {
             const now = new Date();
