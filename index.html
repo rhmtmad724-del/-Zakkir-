@@ -363,6 +363,12 @@
         .quiz-option.correct{border-color:#198754;background:rgba(25,135,84,.12)}.quiz-option.wrong{border-color:#dc3545;background:rgba(220,53,69,.10)}
         .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.stat-box{background:var(--container-bg);border:1px solid var(--border-color);border-radius:10px;padding:9px 4px;text-align:center}.stat-box strong{display:block;font-size:18px;color:var(--box-text)}.stat-box small{font-size:10px}
         .section-subtitle{font-size:12px;color:var(--box-text);font-weight:bold;margin:12px 0 6px}
+        .tasbeeh-tap{width:100%;min-height:112px;border:0;border-radius:18px;background:var(--banner-grad);color:#fff;font-family:inherit;font-size:22px;font-weight:bold;box-shadow:0 5px 14px rgba(0,0,0,.14);touch-action:manipulation}
+        .tasbeeh-target{padding:7px 10px;border:1px solid var(--border-color);border-radius:9px;background:var(--container-bg);color:var(--text-color);font-family:inherit;font-size:11px}
+        .energy-saving body,.energy-saving *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+        .energy-saving .banner{box-shadow:none!important}
+        .energy-saving .tasbeeh-tap{box-shadow:none!important}
+        .energy-status{font-size:10px;color:var(--box-text);text-align:center;margin-top:7px}
 
     </style>
 </head>
@@ -377,6 +383,7 @@
                     <button class="icon-btn" onclick="switchPage('favorites')" title="المفضلة">❤️</button>
                     <button class="icon-btn" onclick="switchPage('notifications')" title="الإشعارات">🔔</button>
                     <button class="icon-btn" id="nightModeBtn" onclick="toggleNightMode()" title="الوضع الليلي">🌙</button>
+                    <button class="icon-btn" id="energyModeBtn" onclick="toggleEnergySaver()" title="الوضع الموفر للطاقة">🔋</button>
                     <label class="icon-btn" title="تغيير لون التطبيق">🎨<input type="color" id="themeColor" value="#b89753" style="display:none;" onchange="changeTheme(this.value)"></label>
                 </div>
             </div>
@@ -539,25 +546,40 @@
                 </div>
             </div>
 
-            <!-- 4. السبحة والاستغفار -->
+            <!-- 4. السبحة والاستغفار المطورة -->
             <div id="page-tasbeeh" class="page">
                 <div class="section">
                     <h3>📿 السبحة الإلكترونية</h3>
+                    <p class="subtle-note">اختاري الذكر والهدف، واضغطي على زر التسبيح الكبير. يُحفظ تقدمك تلقائيًا على هذا الجهاز.</p>
+                    <label class="section-subtitle" for="tasbeehSelect">الذكر</label>
                     <select id="tasbeehSelect" class="form-control" onchange="updateZekrTarget()">
-                        <option value="سبحان الله وبحمده، سبحان الله العظيم">سبحان الله وبحمده</option>
-                        <option value="استغفر الله العظيم واتوب إليه">استغفر الله</option>
-                        <option value="لا إله إلا الله وحد لا شريك له">لا إله إلا الله</option>
+                        <option value="سبحان الله وبحمده، سبحان الله العظيم">سبحان الله وبحمده، سبحان الله العظيم</option>
+                        <option value="أستغفر الله العظيم وأتوب إليه">أستغفر الله العظيم وأتوب إليه</option>
+                        <option value="لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير">لا إله إلا الله وحده لا شريك له...</option>
+                        <option value="سبحان الله">سبحان الله</option><option value="الحمد لله">الحمد لله</option><option value="الله أكبر">الله أكبر</option>
+                        <option value="لا حول ولا قوة إلا بالله">لا حول ولا قوة إلا بالله</option><option value="اللهم صل وسلم على نبينا محمد">الصلاة على النبي ﷺ</option>
                     </select>
-                    <input type="text" id="customZekr" class="form-control" placeholder="أضف ذكراً خاصاً بك...">
-                    <button class="action-btn" onclick="addCustomZekr()" style="padding: 5px; font-size: 11px; margin-bottom: 6px;">حفظ الذكر الخاص</button>
-
-                    <div id="activeZekrLabel" style="font-size: 13px; font-weight: bold; color: var(--box-text); text-align: center;">سبحان الله وبحمده</div>
-                    <div class="counter-number" id="counterVal">0</div>
-                    
-                    <div style="display: flex; gap: 5px;">
-                        <button class="action-btn" onclick="countUp()" style="margin:0;">تسبيح (+1)</button>
-                        <button class="action-btn" onclick="resetCounter()" style="margin:0; background-color: #dc2626;">تصفير</button>
+                    <div class="section-subtitle">هدف التسبيح</div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
+                        <button class="tasbeeh-target" onclick="setTasbeehTarget(33)">٣٣</button><button class="tasbeeh-target" onclick="setTasbeehTarget(100)">١٠٠</button><button class="tasbeeh-target" onclick="setTasbeehTarget(1000)">١٠٠٠</button>
+                        <input id="customTasbeehTarget" type="number" min="1" max="100000" class="form-control" style="width:105px;margin:0" placeholder="هدف مخصص">
+                        <button class="tasbeeh-target" onclick="applyCustomTasbeehTarget()">تطبيق</button>
                     </div>
+                    <div id="activeZekrLabel" style="font-size:13px;font-weight:bold;color:var(--box-text);text-align:center;margin:12px 0 4px;"></div>
+                    <div class="counter-number" id="counterVal">0</div>
+                    <div style="text-align:center;font-size:11px;">من <b id="tasbeehTargetLabel">33</b></div>
+                    <div class="progress-track"><div id="tasbeehProgress" class="progress-fill"></div></div>
+                    <button class="tasbeeh-tap" onclick="countUp()" aria-label="تسبيح">سَبِّحِي<br><span style="font-size:12px;font-weight:normal">اضغطي هنا للعدّ (+١)</span></button>
+                    <div style="display:flex;gap:7px;margin-top:9px;">
+                        <button class="action-btn" onclick="undoTasbeeh()" style="margin:0;background:#64748b">↶ تراجع</button>
+                        <button class="action-btn" onclick="resetCounter()" style="margin:0;background:#dc2626">تصفير الذكر</button>
+                    </div>
+                    <div class="section-subtitle">إضافة ذكر خاص</div>
+                    <input type="text" id="customZekr" class="form-control" maxlength="180" placeholder="اكتبي الذكر الذي تريدين إضافته...">
+                    <button class="action-btn" onclick="addCustomZekr()">＋ حفظ الذكر في قائمتي</button>
+                    <div class="section-subtitle">إحصائياتي</div>
+                    <div class="stat-grid"><div class="stat-box"><strong id="tasbeehToday">0</strong><small>تسبيحات اليوم</small></div><div class="stat-box"><strong id="tasbeehAllTime">0</strong><small>إجمالي التسبيحات</small></div><div class="stat-box"><strong id="tasbeehSessions">0</strong><small>أهداف مكتملة</small></div></div>
+                    <p id="tasbeehFeedback" class="energy-status" aria-live="polite"></p>
                 </div>
             </div>
 
@@ -759,6 +781,8 @@
             const targetPage = document.getElementById('page-' + pageId);
             if(targetPage) targetPage.classList.add('active');
             if(btnEl) btnEl.classList.add('active');
+            if(pageId==='duas' && typeof renderDuas==='function') renderDuas();
+            if(pageId==='tasbeeh' && typeof renderTasbeeh==='function') renderTasbeeh();
         }
 
         function readStore(key, fallback) {
@@ -823,7 +847,16 @@
             try { document.getElementById('hijriDate').innerText = new Intl.DateTimeFormat('ar-EG-u-ca-islamic', {timeZone:'Africa/Cairo',day:'numeric',month:'long',year:'numeric'}).format(now) + ' هـ'; }
             catch(e) { document.getElementById('hijriDate').innerText = new Intl.DateTimeFormat('ar-EG',{timeZone:'Africa/Cairo',dateStyle:'medium'}).format(now); }
         }
-        setInterval(updateClock, 1000);
+        let energySaverTimer=null;
+        function applyEnergySaver(enabled){
+            document.documentElement.classList.toggle('energy-saving',enabled);
+            localStorage.setItem('zakkir-energy-saver',enabled?'1':'0');
+            const btn=document.getElementById('energyModeBtn');if(btn){btn.textContent=enabled?'🔋':'⚡';btn.title=enabled?'الوضع الموفر للطاقة مُفعّل':'تفعيل الوضع الموفر للطاقة';}
+            if(energySaverTimer)clearInterval(energySaverTimer);
+            energySaverTimer=setInterval(updateClock,enabled?60000:15000);
+        }
+        function toggleEnergySaver(){const enabled=localStorage.getItem('zakkir-energy-saver')!=='1';applyEnergySaver(enabled);}
+        applyEnergySaver(localStorage.getItem('zakkir-energy-saver')==='1');
         updateClock();
 
         // فهرس سور القرآن والتنقل بينها
@@ -1072,46 +1105,38 @@
         }
         renderAzkar('sabah');
 
-        let count = Number(localStorage.getItem('zakkir-tasbeeh-count') || 0);
-        document.getElementById('counterVal').innerText = count;
-        function countUp() {
-            count++;
-            document.getElementById('counterVal').innerText = count;
-            localStorage.setItem('zakkir-tasbeeh-count', String(count));
+        const tasbeehState = readStore('zakkir-tasbeeh-state', {counts:{},targets:{},today:{},total:0,sessions:0,lastDate:''});
+        const todayTasbeehKey = () => new Date().toLocaleDateString('en-CA');
+        function currentTasbeeh(){return document.getElementById('tasbeehSelect').value;}
+        function currentTasbeehCount(){return Number(tasbeehState.counts[currentTasbeeh()]||0);}
+        function currentTasbeehTarget(){return Number(tasbeehState.targets[currentTasbeeh()]||33);}
+        function saveTasbeehState(){writeStore('zakkir-tasbeeh-state',tasbeehState);}
+        function renderTasbeeh(){
+            const name=currentTasbeeh(),count=currentTasbeehCount(),target=currentTasbeehTarget();
+            document.getElementById('activeZekrLabel').textContent=name;
+            document.getElementById('counterVal').textContent=count;
+            document.getElementById('tasbeehTargetLabel').textContent=target;
+            document.getElementById('tasbeehProgress').style.width=Math.min(100,count/target*100)+'%';
+            document.getElementById('tasbeehToday').textContent=Number(tasbeehState.today[todayTasbeehKey()]||0);
+            document.getElementById('tasbeehAllTime').textContent=Number(tasbeehState.total||0);
+            document.getElementById('tasbeehSessions').textContent=Number(tasbeehState.sessions||0);
         }
-        function resetCounter() {
-            count = 0;
-            document.getElementById('counterVal').innerText = count;
-            localStorage.setItem('zakkir-tasbeeh-count', '0');
+        function countUp(){
+            const name=currentTasbeeh(),before=currentTasbeehCount(),target=currentTasbeehTarget();
+            tasbeehState.counts[name]=before+1;tasbeehState.total=(tasbeehState.total||0)+1;
+            const day=todayTasbeehKey();tasbeehState.today[day]=(tasbeehState.today[day]||0)+1;
+            if(before<target && before+1>=target){tasbeehState.sessions=(tasbeehState.sessions||0)+1;document.getElementById('tasbeehFeedback').textContent='أحسنتِ! أتممتِ الهدف، تقبّل الله منكِ.';}
+            saveTasbeehState();renderTasbeeh();
         }
-        function updateZekrTarget() {
-            const sel = document.getElementById('tasbeehSelect').value;
-            document.getElementById('activeZekrLabel').innerText = sel;
-            resetCounter();
-        }
-        function addCustomZekr() {
-            const val = document.getElementById('customZekr').value.trim();
-            if(val) {
-                const sel = document.getElementById('tasbeehSelect');
-                const opt = document.createElement('option');
-                opt.value = val; opt.innerText = val;
-                sel.appendChild(opt);
-                sel.value = val;
-                const custom = readStore('zakkir-custom-adhkar', []);
-                if (!custom.includes(val)) { custom.push(val); writeStore('zakkir-custom-adhkar', custom); }
-                localStorage.setItem('zakkir-selected-zekr', val);
-                updateZekrTarget();
-                document.getElementById('customZekr').value = '';
-            }
-        }
-        readStore('zakkir-custom-adhkar', []).forEach(value => {
-            const opt=document.createElement('option'); opt.value=value; opt.textContent=value;
-            document.getElementById('tasbeehSelect').appendChild(opt);
-        });
-        const savedTasbeeh = localStorage.getItem('zakkir-selected-zekr');
-        if (savedTasbeeh && [...document.getElementById('tasbeehSelect').options].some(o=>o.value===savedTasbeeh)) document.getElementById('tasbeehSelect').value=savedTasbeeh;
-        document.getElementById('activeZekrLabel').innerText=document.getElementById('tasbeehSelect').value;
-        document.getElementById('tasbeehSelect').addEventListener('change',()=>localStorage.setItem('zakkir-selected-zekr',document.getElementById('tasbeehSelect').value));
+        function undoTasbeeh(){const name=currentTasbeeh(),n=currentTasbeehCount();if(!n)return;tasbeehState.counts[name]=n-1;tasbeehState.total=Math.max(0,(tasbeehState.total||0)-1);const day=todayTasbeehKey();tasbeehState.today[day]=Math.max(0,(tasbeehState.today[day]||0)-1);saveTasbeehState();renderTasbeeh();}
+        function resetCounter(){const name=currentTasbeeh();if(!currentTasbeehCount())return;if(!confirm('تصفير عدّاد هذا الذكر؟ لن يتغير إجمالي التسبيحات.'))return;tasbeehState.counts[name]=0;saveTasbeehState();renderTasbeeh();}
+        function setTasbeehTarget(n){tasbeehState.targets[currentTasbeeh()]=n;saveTasbeehState();renderTasbeeh();}
+        function applyCustomTasbeehTarget(){const n=Number(document.getElementById('customTasbeehTarget').value);if(!Number.isInteger(n)||n<1||n>100000){alert('اكتبي هدفًا صحيحًا من 1 إلى 100000.');return;}setTasbeehTarget(n);document.getElementById('customTasbeehTarget').value='';}
+        function updateZekrTarget(){localStorage.setItem('zakkir-selected-zekr',currentTasbeeh());document.getElementById('tasbeehFeedback').textContent='';renderTasbeeh();}
+        function addCustomZekr(){const val=document.getElementById('customZekr').value.trim();if(!val)return;const sel=document.getElementById('tasbeehSelect');if(![...sel.options].some(o=>o.value===val)){const opt=document.createElement('option');opt.value=val;opt.textContent=val;sel.appendChild(opt);}const custom=readStore('zakkir-custom-adhkar',[]);if(!custom.includes(val)){custom.push(val);writeStore('zakkir-custom-adhkar',custom);}sel.value=val;document.getElementById('customZekr').value='';updateZekrTarget();}
+        readStore('zakkir-custom-adhkar',[]).forEach(value=>{const opt=document.createElement('option');opt.value=value;opt.textContent=value;document.getElementById('tasbeehSelect').appendChild(opt);});
+        const savedTasbeeh=localStorage.getItem('zakkir-selected-zekr');if(savedTasbeeh&&[...document.getElementById('tasbeehSelect').options].some(o=>o.value===savedTasbeeh))document.getElementById('tasbeehSelect').value=savedTasbeeh;
+        renderTasbeeh();
 
         // بيانات المكتبة الكاملة (الأربعون النووية كاملة بجميع أحاديثها مع الشرح والفهرس)
         const libraryData = [
@@ -1128,23 +1153,23 @@
                 chapters: [
                     {
                         name: "مقدمة المصنف",
-                        content: "بسم الله الرحمن الرحيم\nالحمد لله رب العالمين، والصلاة والسلام على نبينا محمد وعلى آله وصحبه أجمعين. أما بعد فهذه كلمات موجزة في بيان أهم ما يجب على عامة الأمة معرفته."
+                        content: "بسم الله الرحمن الرحيم\n\nهذا الكتاب يجمع مسائل يحتاج إليها المسلم في أصل دينه وعبادته. والمقصود أن يتعلم المسلم ما تصح به عقيدته وعبادته، وأن يعمل بما علم، ويسأل أهل العلم فيما أشكل عليه.\n\nتنبيه: ما يأتي في هذه الشاشة تلخيص تعليمي ميسّر لمعاني أبواب الكتاب، وليس نقلًا حرفيًا كاملًا عن المؤلف."
                     },
                     {
                         name: "الدرس الأول: سورة الفاتحة وقصار السور",
-                        content: "يجب على المسلم حفظ سورة الفاتحة وقصار السور من سورة الزلزلة إلى سورة الناس، وقراءتها في الصلاة وتدبرها."
+                        content: "المقصود بهذا الدرس العناية بسورة الفاتحة؛ فهي ركن في الصلاة لا تصح الصلاة بدونها، مع تعلم معانيها العظيمة: الثناء على الله، وإفراده بالعبادة والاستعانة، وسؤاله الهداية إلى الصراط المستقيم.\n\nويُعان المسلم على قراءة ما تيسر من قصار السور، مع تصحيح النطق، وفهم المعنى الإجمالي، والتدرج في الحفظ والمراجعة. لا يُطلب من المبتدئ أن يتقن كل شيء دفعة واحدة، بل يتعلم بالتدرج.\n\nتطبيق عملي: قراءة الفاتحة يوميًا بتأنٍّ، ثم حفظ سورة قصيرة ومراجعتها، وسؤال معلّم متقن عن مواضع النطق التي يصعب ضبطها."
                     },
                     {
                         name: "الدرس الثاني: أركان الإسلام",
-                        content: "أركان الإسلام خمسة: شهادة أن لا إله إلا الله وأن محمداً رسول الله، إقام الصلاة، إيتاء الزكاة، صوم رمضان، حج البيت الحرام من استطاع إليه سبيلاً."
+                        content: "أركان الإسلام خمسة كما في حديث ابن عمر رضي الله عنهما: الشهادتان، وإقام الصلاة، وإيتاء الزكاة، وصوم رمضان، وحج البيت لمن استطاع إليه سبيلًا.\n\n١- الشهادتان: اعتقاد معناهما والعمل بمقتضاهما؛ فلا يُعبد إلا الله، وتكون متابعة الرسول ﷺ.\n٢- الصلاة: المحافظة على الصلوات الخمس في أوقاتها مع تعلم شروطها وأركانها.\n٣- الزكاة: حق واجب في أموال مخصوصة إذا بلغت النصاب وحال عليها الحول حيث يشترط.\n٤- صوم رمضان: الإمساك عن المفطرات من طلوع الفجر إلى غروب الشمس بنية العبادة.\n٥- الحج: واجب مرة في العمر على المسلم المستطيع.\n\nالدليل: حديث «بني الإسلام على خمس» متفق عليه."
                     },
                     {
                         name: "الدرس الثالث: أركان الإيمان",
-                        content: "أركان الإيمان ستة: أن تؤمن بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، وتؤمن بالقدر خيره وشره."
+                        content: "أركان الإيمان ستة، جمعها حديث جبريل عليه السلام في صحيح مسلم: الإيمان بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، والقدر خيره وشره.\n\nالإيمان بالله يتضمن الإيمان بوجوده وربوبيته وألوهيته وأسمائه وصفاته على الوجه اللائق به. والإيمان بالملائكة والكتب والرسل يكون إجمالًا فيما لم نعلم تفصيله، وتفصيلًا فيما ثبت لنا. ونؤمن بالبعث والحساب والجنة والنار، وبأن كل شيء بقضاء الله وقدره مع إثبات اختيار العبد ومسؤوليته عن عمله.\n\nتطبيق عملي: تعلم أصل كل ركن من القرآن والسنة، وعدم الخوض في المسائل المشكلة بغير علم."
                     },
                     {
                         name: "الدرس الرابع: أقسام التوحيد وشرائط الصلاة",
-                        content: "بيان توحيد الربوبية وتوحيد الألوهية وتوحيد الأسماء والصفات، وشروط الصلاة وأركانها وواجباتها."
+                        content: "أقسام التوحيد المشهورة في كتب أهل العلم ثلاثة: توحيد الربوبية، وهو إفراد الله بأفعاله كالخلق والرزق والتدبير؛ وتوحيد الألوهية، وهو إفراده بالعبادة؛ وتوحيد الأسماء والصفات، بإثبات ما أثبته الله لنفسه وما أثبته له رسوله ﷺ من غير تحريف ولا تمثيل.\n\nومن شروط الصلاة: الإسلام، والعقل، والتمييز، ورفع الحدث، وإزالة النجاسة، وستر العورة، ودخول الوقت، واستقبال القبلة، والنية. ومن أركانها: القيام مع القدرة، وتكبيرة الإحرام، وقراءة الفاتحة، والركوع، والرفع منه، والسجود، والجلوس بين السجدتين، والطمأنينة، والتشهد الأخير والجلوس له، والتسليم، والترتيب.\n\nتنبيه فقهي: توجد تفاصيل واختلافات بين المذاهب في عدّ بعض الشروط والأركان والواجبات؛ فيُرجع في التطبيق إلى المذهب أو العالم الموثوق الذي يتعلم منه المسلم."
                     }
                 ]
             },
@@ -1492,6 +1517,7 @@
             });
         }
         renderDuas();
+        document.addEventListener('DOMContentLoaded',()=>{renderDuas();renderTasbeeh();});
 
     </script>
 </body>
