@@ -118,6 +118,12 @@
             padding: 15px;
             border-radius: 10px;
             margin-bottom: 15px;
+            text-align: right;
+        }
+
+        .section h3 {
+            text-align: center;
+            margin-top: 0;
         }
 
         .box-content {
@@ -125,6 +131,7 @@
             margin: 15px 0;
             color: var(--box-text);
             min-height: 50px;
+            text-align: center;
         }
 
         .action-btn {
@@ -138,6 +145,9 @@
             margin-top: 5px;
             text-decoration: none;
             display: inline-block;
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
         }
 
         .whatsapp-btn {
@@ -150,12 +160,13 @@
             background-color: var(--whatsapp-hover);
         }
 
-        /* تنسيق خيارات أسئلة السيرة */
+        /* أسئلة السيرة */
         .quiz-question {
-            font-size: 16px;
+            font-size: 15px;
             font-weight: bold;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
             color: var(--text-color);
+            text-align: center;
         }
 
         .quiz-options {
@@ -172,18 +183,14 @@
             border-radius: 8px;
             cursor: pointer;
             font-size: 14px;
-            transition: 0.2s;
-        }
-
-        .quiz-option-btn:hover {
-            background-color: var(--box-text);
-            color: white;
+            text-align: right;
         }
 
         .quiz-result {
             margin-top: 10px;
             font-weight: bold;
             font-size: 14px;
+            text-align: center;
         }
 
         /* شريط التنقل السفلي */
@@ -200,7 +207,7 @@
             background: none;
             border: none;
             color: var(--text-color);
-            font-size: 13px;
+            font-size: 12px;
             cursor: pointer;
             padding: 5px;
             border-radius: 5px;
@@ -213,23 +220,28 @@
             font-weight: bold;
         }
 
-        /* السبحة */
+        /* السبحة المخصصة */
         .counter-number {
             font-size: 45px;
             font-weight: bold;
             color: var(--box-text);
-            margin: 10px 0;
+            margin: 5px 0;
+            text-align: center;
         }
 
-        .tasbeeh-btns {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
+        .tasbeeh-select, .tasbeeh-input {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid var(--border-color);
+            background: var(--container-bg);
+            color: var(--text-color);
+            margin-bottom: 8px;
+            box-sizing: border-box;
         }
 
-        /* الصلاة */
+        /* أوقات الصلاة */
         .prayer-times {
-            text-align: right;
             font-size: 15px;
             background: var(--container-bg);
             padding: 10px;
@@ -258,205 +270,32 @@
                 </div>
             </div>
 
-            <!-- 1. الصفحة الرئيسية (تتضمن سؤال السيرة وقناة الواتساب) -->
+            <!-- 1. الرئيسية -->
             <div id="page-home" class="page active">
                 <div class="banner">
                     <h1>تطبيق ذَكِّر 🌙</h1>
                     <p>رفيقك اليومي للذكر والقرآن والسيرة</p>
                 </div>
                 
-                <!-- قناة الواتساب -->
                 <div class="section">
-                    <h3>📢 قناة الواتساب الرسمية</h3>
-                    <p style="font-size: 13px; margin: 8px 0; color: var(--text-color);">انضم لقناتنا على الواتساب ليصلك كل جديد يومياً:</p>
+                    <h3>📢 قناة الواتساب</h3>
                     <a href="https://whatsapp.com/channel/0029VbCN7CA2f3EOO9zLi613" target="_blank" class="action-btn whatsapp-btn">انضم لقناة الواتساب 💬</a>
                 </div>
 
-                <!-- سؤال السيرة النبوية -->
                 <div class="section">
                     <h3>📜 سؤال السيرة النبوية</h3>
-                    <div class="quiz-question" id="quizQuestionText">جاري تحميل السؤال...</div>
+                    <div class="quiz-question" id="quizQuestionText">جاري التحميل...</div>
                     <div class="quiz-options" id="quizOptionsContainer"></div>
                     <div class="quiz-result" id="quizResultText"></div>
-                    <button class="action-btn" onclick="loadNewQuiz()" style="font-size: 12px; padding: 6px 12px; margin-top: 12px;">سؤال آخر</button>
+                    <button class="action-btn" onclick="loadNewQuiz()" style="font-size: 12px; padding: 6px; margin-top: 10px;">سؤال آخر</button>
                 </div>
             </div>
 
-            <!-- 2. صفحة الأذكار -->
+            <!-- 2. الأذكار -->
             <div id="page-azkar" class="page">
                 <div class="section">
                     <h3>📿 الأذكار اليومية</h3>
                     <div class="box-content" id="zekrDisplay">
                         سبحان الله وبحمده، سبحان الله العظيم
                     </div>
-                    <button class="action-btn" onclick="changeZekr()">ذكر آخر</button>
-                </div>
-            </div>
-
-            <!-- 3. صفحة القرآن -->
-            <div id="page-quran" class="page">
-                <div class="section">
-                    <h3>📖 آية كريمة</h3>
-                    <div class="box-content" id="quranDisplay">
-                        "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ"
-                    </div>
-                    <button class="action-btn" onclick="changeQuran()">آية أخرى</button>
-                </div>
-            </div>
-
-            <!-- 4. صفحة الصلاة -->
-            <div id="page-prayer" class="page">
-                <div class="section">
-                    <h3>🕌 مواقيت الصلاة</h3>
-                    <div class="prayer-times">
-                        <div class="prayer-row"><span>الفجر</span> <b>05:00 ص</b></div>
-                        <div class="prayer-row"><span>الشروق</span> <b>06:30 ص</b></div>
-                        <div class="prayer-row"><span>الظهر</span> <b>11:54 ص</b></div>
-                        <div class="prayer-row"><span>العصر</span> <b>02:45 م</b></div>
-                        <div class="prayer-row"><span>المغرب</span> <b>05:10 م</b></div>
-                        <div class="prayer-row"><span>العشاء</span> <b>06:30 م</b></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 5. صفحة السبحة الإلكترونية -->
-            <div id="page-tasbeeh" class="page">
-                <div class="section">
-                    <h3>📿 السبحة الإلكترونية</h3>
-                    <div class="counter-number" id="counterValue">0</div>
-                    <div class="tasbeeh-btns">
-                        <button class="action-btn" onclick="incrementCounter()">تسبيح</button>
-                        <button class="action-btn" onclick="resetCounter()" style="background-color: #dc2626;">إعادة ضبط</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- شريط التنقل السفلي -->
-        <div class="nav-bar">
-            <button class="nav-btn active" onclick="switchPage('home', this)">الرئيسية</button>
-            <button class="nav-btn" onclick="switchPage('azkar', this)">الأذكار</button>
-            <button class="nav-btn" onclick="switchPage('quran', this)">القرآن</button>
-            <button class="nav-btn" onclick="switchPage('prayer', this)">الصلاة</button>
-            <button class="nav-btn" onclick="switchPage('tasbeeh', this)">السبحة</button>
-        </div>
-    </div>
-
-    <script>
-        // تنقل الصفحات
-        function switchPage(pageId, btnElement) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-            
-            document.getElementById('page-' + pageId).classList.add('active');
-            btnElement.classList.add('active');
-        }
-
-        // قاعدة بيانات أسئلة السيرة النبوية (اختيار من متعدد)
-        const selaQuiz = [
-            {
-                question: "ما هو اسم غار حراء الذي كان النبي ﷺ يتحنث فيه؟",
-                options: ["غار الثور", "غار حراء", "غار أُحد"],
-                correct: 1
-            },
-            {
-                question: "من هي أول زوجات النبي ﷺ؟",
-                options: ["عائشة بنت أبي بكر", "حفصة بنت عمر", "خديجة بنت خويلد"],
-                correct: 2
-            },
-            {
-                question: "في أي عام هجري كانت غزوة بدر الكبرى؟",
-                options: ["السنة الأولى للهجرة", "السنة الثانية للهجرة", "السنة الثالثة للهجرة"],
-                correct: 1
-            },
-            {
-                question: "من هو الصحابي الذي لُقب بـ (سيف الله المسلول)؟",
-                options: ["خالد بن الوليد", "حمزة بن عبد المطلب", "علي بن أبي طالب"],
-                correct: 0
-            },
-            {
-                question: "ما اسم المرضعة التي أُرضع النبي ﷺ في بني سعد عندها؟",
-                options: ["حليمة السعدية", "ثويبة الأسلمية", "شيماء بنت الحارث"],
-                correct: 0
-            }
-        ];
-
-        function loadNewQuiz() {
-            const randomIndex = Math.floor(Math.random() * selaQuiz.length);
-            const q = selaQuiz[randomIndex];
-            
-            document.getElementById("quizQuestionText").innerText = q.question;
-            document.getElementById("quizResultText").innerText = "";
-            
-            const optionsContainer = document.getElementById("quizOptionsContainer");
-            optionsContainer.innerHTML = "";
-            
-            q.options.forEach((opt, index) => {
-                const btn = document.createElement("button");
-                btn.className = "quiz-option-btn";
-                btn.innerText = opt;
-                btn.onclick = function() {
-                    checkAnswer(index, q.correct);
-                };
-                optionsContainer.appendChild(btn);
-            });
-        }
-
-        function checkAnswer(selectedIndex, correctIndex) {
-            const resultText = document.getElementById("quizResultText");
-            if (selectedIndex === correctIndex) {
-                resultText.style.color = "#34d399";
-                resultText.innerText = "إجابة صحيحة! أحسنتِ 🌟";
-            } else {
-                resultText.style.color = "#f87171";
-                resultText.innerText = "إجابة خاطئة، حاولي مرة أخرى! ❌";
-            }
-        }
-
-        // تشغيل أول سؤال فور فتح التطبيق
-        loadNewQuiz();
-
-        // الأذكار
-        const azkar = [
-            "سبحان الله وبحمده، سبحان الله العظيم",
-            "لا إله إلا أنت سبحانك إني كنت من الظالمين",
-            "استغفر الله العظيم واتوب إليه",
-            "اللهم صل وسلم على نبينا محمد",
-            "لا حول ولا قوة إلا بالله العلي العظيم"
-        ];
-        function changeZekr() {
-            const randomIndex = Math.floor(Math.random() * azkar.length);
-            document.getElementById("zekrDisplay").innerText = azkar[randomIndex];
-        }
-
-        // القرآن
-        const quranVerses = [
-            "\"أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ\"",
-            "\"فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ\"",
-            "\"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ\"",
-            "\"وَتَوَكَّلْ عَلَى الْحَيِّ الَّذِي لَا يَمُوتُ\""
-        ];
-        function changeQuran() {
-            const randomIndex = Math.floor(Math.random() * quranVerses.length);
-            document.getElementById("quranDisplay").innerText = quranVerses[randomIndex];
-        }
-
-        // السبحة
-        let count = 0;
-        function incrementCounter() {
-            count++;
-            document.getElementById("counterValue").innerText = count;
-        }
-        function resetCounter() {
-            count = 0;
-            document.getElementById("counterValue").innerText = count;
-        }
-
-        // الثيمات
-        function setTheme(themeName) {
-            document.body.setAttribute('data-theme', themeName);
-        }
-    </script>
-
-</body>
-</html>
+                    <button class="action-
