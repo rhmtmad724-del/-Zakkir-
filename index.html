@@ -4,22 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>تطبيق ذَكِّر الشامل</title>
-    <meta name="theme-color" content="#b89753">
+    <meta name="theme-color" content="#65764b">
     <style>
         :root {
-            --bg-color: #fcf9f2;
+            --bg-color: #f7f8f1;
             --container-bg: #ffffff;
-            --text-color: #4a3b32;
-            --box-bg: #f4eee6;
-            --box-text: #b89753;
-            --banner-grad: linear-gradient(135deg, #d4b886, #b89753);
-            --btn-bg: #b89753;
-            --btn-hover: #a18042;
+            --text-color: #35402d;
+            --box-bg: #eef1e7;
+            --box-text: #65764b;
+            --banner-grad: linear-gradient(135deg, #87966b, #596b43);
+            --btn-bg: #65764b;
+            --btn-hover: #4d5e39;
             --whatsapp-bg: #25d366;
-            --border-color: #e6ded1;
+            --border-color: #dce2d2;
             --reader-font-size: 14px;
             --app-font-family: Tahoma, sans-serif;
-            --app-font-size: 14px;
+            --app-font-size: 16px;
         }
 
         body {
@@ -213,13 +213,44 @@
             color: var(--text-color);
             font-size: 11px;
             cursor: pointer;
-            padding: 6px;
+            padding: 10px 12px;
             border-radius: 8px;
             flex: 0 0 auto;
+            width:100%;
+            text-align:right;
             white-space: nowrap;
             font-weight: 500;
         }
 
+        .azkar-accordion{display:flex;flex-direction:column;gap:7px;margin:10px 0}
+        .azkar-accordion-item{border:1px solid var(--border-color);border-radius:11px;overflow:hidden;background:var(--container-bg)}
+        .azkar-accordion-head{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:right;padding:13px 12px;border:0;background:transparent;color:var(--text-color);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+        .azkar-accordion-head .chevron{font-size:13px;opacity:.7;transition:transform .15s}
+        .azkar-accordion-item.open .chevron{transform:rotate(180deg)}
+        .azkar-accordion-item.open .azkar-accordion-head{background:var(--box-bg)}
+        .nav-bar{position:relative;display:flex;flex-direction:column;align-items:stretch;min-height:48px;padding:8px 42px 8px 8px;gap:2px}
+        .nav-primary{display:flex;flex:1;flex-direction:column;justify-content:flex-start;gap:3px;overflow:visible;width:100%}
+        .nav-more-btn{position:absolute;left:5px;top:8px;transform:none;width:34px;height:34px;border:0;border-radius:9px;background:var(--container-bg);color:var(--text-color);font-size:21px;cursor:pointer}
+        .nav-more-menu{display:none;position:absolute;left:5px;bottom:calc(100% + 7px);z-index:1001;min-width:155px;padding:6px;background:var(--box-bg);border:1px solid var(--border-color);border-radius:12px;box-shadow:0 6px 20px #0002}
+        .nav-more-menu.open{display:flex;flex-direction:column;gap:3px}
+        .nav-more-menu .nav-btn{text-align:right;width:100%;padding:9px}
+        .tasbeeh-device{width:min(100%,360px);min-height:330px;margin:12px auto;padding:22px 18px;border-radius:34px;border:1px solid var(--border-color);background:linear-gradient(160deg,var(--container-bg),var(--box-bg));box-shadow:0 8px 24px rgba(0,0,0,.09);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+        .tasbeeh-device .device-ring{width:220px;height:220px;border-radius:50%;border:12px solid #a6b49b;box-shadow:inset 0 0 0 5px rgba(255,255,255,.5),0 4px 14px #0002;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 25%,#fff9,var(--container-bg) 65%);position:relative}
+        .tasbeeh-device .device-screen{font-size:48px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--text-color)}
+        .tasbeeh-device .device-tap{position:absolute;inset:0;border:0;border-radius:50%;background:transparent;cursor:pointer;touch-action:manipulation}
+        .tasbeeh-device .device-label{font-size:13px;font-weight:700;color:var(--box-text);text-align:center}
+        .tasbeeh-device .device-hint{font-size:10px;color:var(--box-text);opacity:.8}
+        #page-tasbeeh.tasbeeh-power-mode .section > *:not(#tasbeehDevice){display:none!important}
+        #page-tasbeeh.tasbeeh-power-mode .section{background:#050505!important;border:0!important;box-shadow:none!important;min-height:78vh;display:flex;align-items:center;justify-content:center}
+        #page-tasbeeh.tasbeeh-power-mode #tasbeehDevice{width:100%;min-height:78vh;margin:0;padding:0;border:0;border-radius:0}
+        .tasbeeh-device.power-save{background:#050505;border-color:#222;box-shadow:none;color:#9ba68d}
+        .tasbeeh-device.power-save .device-ring{width:245px;height:245px;border:0;box-shadow:none;background:#050505}
+        .tasbeeh-device.power-save .device-screen{font-size:64px;color:#9ba68d;font-weight:400}
+        .tasbeeh-device.power-save .device-label{color:#9ba68d}
+        .tasbeeh-device.power-save .device-hint{display:none}
+        .tasbeeh-device.power-save .device-tap{border-radius:50%}
+        .tasbeeh-float{width:112px;height:112px;border-radius:50%;border:5px solid #a6b49b}
+        .tasbeeh-float strong{font-size:27px}.tasbeeh-float small{font-size:10px}
         .nav-btn.active {
             background-color: var(--btn-bg);
             color: white;
@@ -361,12 +392,12 @@
         .settings-panel.open{display:block}
         .settings-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:9px 0;font-size:12px}
         .settings-row select{flex:1;min-width:0;max-width:62%;padding:7px;border:1px solid var(--border-color);border-radius:8px;background:var(--box-bg);color:var(--text-color)}
-        .settings-row input[type=range]{flex:1;max-width:62%;accent-color:var(--btn-bg)}
+        .settings-row input[type=range]{display:block;width:46%;flex:0 1 46%;max-width:46%;min-width:110px;accent-color:var(--btn-bg);padding:0;margin:0}
         .settings-row input[type=color]{width:42px;height:32px;border:0;background:transparent;padding:0}
         .feature-link{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--container-bg);border:1px solid var(--border-color);border-radius:11px;padding:10px;margin:7px 0;text-align:right;cursor:pointer;color:var(--text-color);width:100%;font-family:inherit}
         .feature-link b{font-size:12px}.feature-link small{display:block;font-size:10px;opacity:.75;margin-top:3px}
         .pill{display:inline-block;border-radius:20px;padding:4px 9px;background:var(--box-bg);border:1px solid var(--border-color);font-size:10px;margin:2px}
-        .challenge-card,.task-card,.quiz-card{background:var(--container-bg);border:1px solid var(--border-color);border-radius:12px;padding:11px;margin:8px 0;text-align:right}
+        .challenge-card,.task-card,.quiz-card{background:var(--container-bg);border:1px solid var(--border-color);border-radius:12px;padding:12px;margin:8px 0;text-align:right}.task-card{display:flex;flex-direction:column;align-items:stretch;gap:9px}.task-card input[type=checkbox]{align-self:flex-start;width:21px;height:21px;accent-color:var(--btn-bg)}.task-card span{display:block;width:100%;font-size:var(--app-font-size);line-height:1.8}.task-card button{align-self:flex-start}
         .challenge-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.challenge-title{font-weight:bold;font-size:13px}
         .medal-row{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}.medal{flex:1;min-width:58px;text-align:center;border:1px solid var(--border-color);border-radius:9px;padding:7px 3px;background:var(--box-bg);font-size:10px;opacity:.48}.medal.earned{opacity:1;border-color:var(--btn-bg);box-shadow:0 0 0 1px var(--btn-bg) inset}
         .task-card{display:flex;align-items:center;gap:8px}.task-card input{width:19px;height:19px;accent-color:var(--btn-bg)}.task-card span{flex:1;font-size:12px}
@@ -380,6 +411,27 @@
         .energy-saving .banner{box-shadow:none!important}
         .energy-saving .tasbeeh-tap{box-shadow:none!important}
         .energy-status{font-size:10px;color:var(--box-text);text-align:center;margin-top:7px}
+        /* يوم المسلم: بطاقات رأسية داكنة بلمسات زيتية */
+        #page-tracker .section{background:#090b09;color:#f1f2ed;border:1px solid #252b22;border-radius:16px}
+        #page-tracker .section h3{color:#dce5d2}
+        #page-tracker .subtle-note,#page-tracker #trackerDate{color:#b8c0b0!important}
+        #page-tracker .stat-box{background:#171b16;border:1px solid #30382b;color:#edf0e9}
+        #page-tracker .stat-box small{color:#b9c2b0}
+        #page-tracker .progress-track{background:#242a21}
+        #page-tracker .progress-fill{background:#7d9160}
+        .worship-list{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+        .worship-card{display:flex;flex-direction:column;gap:9px;padding:13px;border-radius:13px;background:#171b16;border:1px solid #30382b;color:#f0f2ec}
+        .worship-card-head{display:flex;align-items:center;gap:10px;min-height:34px}
+        .worship-card-title{flex:1;font-size:15px;font-weight:700;text-align:right}
+        .worship-check{width:23px;height:23px;accent-color:#879c67;flex:0 0 auto}
+        .worship-drag{border:0;background:transparent;color:#aab49e;font-size:20px;padding:3px 7px;cursor:grab;touch-action:none}
+        .worship-subtasks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+        .worship-subtask{display:flex;align-items:center;gap:7px;padding:8px 9px;border-radius:9px;background:#22281f;color:#e4e9de;font-size:13px}
+        .worship-subtask input{width:18px;height:18px;accent-color:#879c67;flex:0 0 auto}
+        .worship-subtask.done span,.worship-card.done .worship-card-title{text-decoration:line-through;opacity:.65}
+        .worship-card.dragging{opacity:.45;border-style:dashed}
+        #page-tracker .form-control{background:#171b16;color:#f1f2ed;border-color:#394331}
+        #page-tracker .action-btn{background:#687c4d;color:#fff}
         .tasbeeh-glass{background:linear-gradient(145deg,rgba(255,255,255,.66),rgba(190,220,230,.22));border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 24px rgba(40,55,70,.16),inset 0 1px 8px rgba(255,255,255,.65);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);color:var(--text-color)}
         .tasbeeh-float{position:fixed;z-index:9998;left:14px;bottom:88px;width:76px;height:76px;border-radius:25px;display:none;align-items:center;justify-content:center;flex-direction:column;gap:2px;touch-action:none;user-select:none;cursor:grab}
         .tasbeeh-float.show{display:flex}.tasbeeh-float strong{font-size:21px;line-height:1.1}.tasbeeh-float small{font-size:9px}.tasbeeh-float button{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer}
@@ -388,6 +440,14 @@
         .name-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.name-card{background:var(--box-bg);border:1px solid var(--border-color);border-radius:10px;padding:9px;text-align:center}.name-card b{display:block;color:var(--box-text);font-size:16px}.name-card span{font-size:11px;line-height:1.7}
         .ruqya-text{white-space:pre-line;line-height:2.2;text-align:center;background:var(--box-bg);border:1px solid var(--border-color);border-radius:11px;padding:12px;margin:8px 0;font-size:15px}
 
+
+        body{font-size:var(--app-font-size)}
+        .section p,.section li,.section-subtitle,.subtle-note,.item-card,.feature-link,.task-card,.challenge-card,.quiz-card,.azkar-accordion-head,.reader-body{font-size:var(--app-font-size)}
+        .section p,.subtle-note,.item-card,.task-card,.challenge-card{line-height:1.85}
+        .top-header{font-size:var(--app-font-size)}
+        .back-page-btn{visibility:hidden;border:1px solid var(--border-color);background:var(--box-bg);color:var(--text-color);border-radius:50%;width:34px;height:34px;font-size:21px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+        .nav-primary .nav-btn{border-bottom:1px solid var(--border-color);font-size:var(--app-font-size)}
+        .nav-bar{margin-bottom:8px}
     </style>
 </head>
 <body>
@@ -396,7 +456,7 @@
         <div>
             <!-- الشريط العلوي -->
             <div class="top-header">
-                <span style="font-size: 13px; font-weight: bold;">تطبيق ذَكِّر الشامل</span>
+                <div style="display:flex;align-items:center;gap:8px;"><button class="back-page-btn" id="backPageBtn" onclick="goBackPage()" aria-label="رجوع" title="رجوع">→</button><span style="font-size: 13px; font-weight: bold;">تطبيق ذَكِّر الشامل</span></div>
                 <div class="header-icons">
                     <button class="icon-btn" onclick="switchPage('favorites')" title="المفضلة">❤️</button>
                     <button class="icon-btn" onclick="switchPage('notifications')" title="الإشعارات">🔔</button>
@@ -411,20 +471,16 @@
                 <div class="settings-row">
                     <label for="appFontSelect">نوع الخط</label>
                     <select id="appFontSelect" onchange="setAppFont(this.value)">
-                        <option value="Tahoma, sans-serif">Tahoma</option>
-                        <option value="Arial, sans-serif">Arial</option>
-                        <option value="'Noto Naskh Arabic', serif">Noto Naskh Arabic</option>
-                        <option value="'Noto Sans Arabic', sans-serif">Noto Sans Arabic</option>
-                        <option value="serif">نسخي (Serif)</option>
-                        <option value="Georgia, serif">Georgia</option>
-                        <option value="'Traditional Arabic', serif">Traditional Arabic</option>
-                        <option value="'Courier New', monospace">Monospace</option>
-                        <option value="sans-serif">واضح (Sans-serif)</option>
+                        <option value="system-ui, sans-serif">خط النظام الواضح</option>
+                        <option value="sans-serif">خط عربي بسيط</option>
+                        <option value="serif">خط نسخي</option>
+                        <option value="monospace">خط ثابت الحروف</option>
+                        <option value="cursive">خط مزخرف (حسب دعم الجهاز)</option>
                     </select>
                 </div>
                 <div class="settings-row">
-                    <label for="appFontSize">حجم الخط <span id="appFontSizeLabel">14</span></label>
-                    <input id="appFontSize" type="range" min="12" max="20" step="1" value="14" oninput="setAppFontSize(this.value)">
+                    <label for="appFontSize">حجم الخط <span id="appFontSizeLabel">16</span></label>
+                    <input id="appFontSize" type="range" min="14" max="24" step="1" value="16" oninput="setAppFontSize(this.value)">
                 </div>
                 <div class="settings-row">
                     <label for="themeColor">لون التطبيق</label>
@@ -535,11 +591,8 @@
             <div id="page-azkar" class="page">
                 <div class="section">
                     <h3>🌷 حصن المسلم والأذكار اليومية</h3>
-                    <div class="azkar-tabs">
-                        <button class="action-btn" style="margin:0; padding:5px; font-size:11px;" onclick="renderAzkar('sabah')">أذكار الصباح</button>
-                        <button class="action-btn" style="margin:0; padding:5px; font-size:11px;" onclick="renderAzkar('masaa')">أذكار المساء</button>
-                        <button class="action-btn" style="margin:0; padding:5px; font-size:11px;" onclick="renderAzkar('sleep')">أذكار النوم</button>
-                    </div>
+                    <p class="subtle-note">اختاري عنوانًا من القائمة لعرض أذكاره. الأقسام مرتبة رأسيًا، ولا يظهر نص الذكر إلا عند فتح القسم.</p>
+                    <div id="azkarAccordion" class="azkar-accordion"></div>
                     <div class="scrollable-list" id="azkarContainer"></div>
                 </div>
             </div>
@@ -657,10 +710,14 @@
                         <button class="tasbeeh-target" onclick="applyCustomTasbeehTarget()">تطبيق</button>
                     </div>
                     <div id="activeZekrLabel" style="font-size:13px;font-weight:bold;color:var(--box-text);text-align:center;margin:12px 0 4px;"></div>
-                    <div class="counter-number" id="counterVal">0</div>
-                    <div style="text-align:center;font-size:11px;">من <b id="tasbeehTargetLabel">33</b></div>
+                    <div id="tasbeehDevice" class="tasbeeh-device">
+                        <div class="device-label">عداد التسبيح</div>
+                        <div class="device-ring"><div class="device-screen" id="counterVal">0</div><button class="device-tap" onclick="countUp()" aria-label="اضغطي في أي مكان داخل دائرة السبحة للتسبيح"></button></div>
+                        <div class="device-hint">اضغطي على الدائرة كلها للتسبيح</div>
+                        <div style="font-size:11px;color:var(--box-text)">من <b id="tasbeehTargetLabel">33</b></div>
+                    </div>
                     <div class="progress-track"><div id="tasbeehProgress" class="progress-fill"></div></div>
-                    <button class="tasbeeh-tap" onclick="countUp()" aria-label="تسبيح">سَبِّحِي<br><span style="font-size:12px;font-weight:normal">اضغطي هنا للعدّ (+١)</span></button>
+                    <div style="display:flex;justify-content:center;gap:7px;flex-wrap:wrap"><button class="tasbeeh-target" type="button" onclick="toggleTasbeehPowerMode()">🌙 وضع توفير طاقة السبحة</button></div>
                     <div style="display:flex;gap:7px;margin-top:9px;">
                         <button class="action-btn" onclick="resetCounter()" style="margin:0;background:#dc2626">تصفير الذكر</button>
                     </div>
@@ -676,8 +733,8 @@
             <!-- متابعة العبادات والمهام اليومية -->
             <div id="page-tracker" class="page">
                 <div class="section">
-                    <h3>📝 قائمة عباداتي ومهامي</h3>
-                    <p class="subtle-note">اعملي قائمتك الخاصة، أضيفي أي عبادة أو عادة نافعة، وحددي ما أنجزتِه كل يوم. القائمة محفوظة على جهازك.</p>
+                    <h3>🌙 يوم المسلم</h3>
+                    <p class="subtle-note">متابعة يومية هادئة للعبادات والأعمال الصالحة. ضعي علامة الإنجاز، ويمكنك ترتيب البطاقات بالسحب من مقبض الترتيب.</p>
                     <div id="trackerDate" style="text-align:center;font-size:11px;color:var(--box-text);"></div>
                     <div class="stat-grid" style="margin-top:9px;">
                         <div class="stat-box"><strong id="trackerDoneCount">0</strong><small>تم إنجازه</small></div>
@@ -685,10 +742,10 @@
                         <div class="stat-box"><strong id="trackerPercent">0%</strong><small>نسبة اليوم</small></div>
                     </div>
                     <div class="progress-track"><div id="trackerProgressBar" class="progress-fill"></div></div>
-                    <div class="section-subtitle">مهامي اليوم</div>
+                    <div class="section-subtitle">عباداتي ومهامي اليومية</div>
                     <div id="trackerList"></div>
                     <div class="section-subtitle">إضافة مهمة جديدة</div>
-                    <input id="newTaskInput" class="form-control" maxlength="70" placeholder="مثال: صلاة الضحى، قراءة صفحتين...">
+                    <input id="newTaskInput" class="form-control" maxlength="70" placeholder="مثال: قراءة سورة الكهف، صدقة...">
                     <button class="action-btn" onclick="addDailyTask()">＋ إضافة إلى قائمتي</button>
                     <button class="small-btn" onclick="resetDailyTracker()" style="width:100%;margin-top:8px;">إلغاء علامات إنجاز اليوم فقط</button>
                 </div>
@@ -832,14 +889,22 @@
 
         <!-- شريط التنقل السفلي -->
         <div class="nav-bar hide-on-full">
-            <button class="nav-btn active" onclick="switchPage('home', this)">الرئيسية</button>
-            <button class="nav-btn" onclick="switchPage('azkar', this)">الأذكار</button>
-            <button class="nav-btn" onclick="switchPage('duas', this)">الأدعية</button>
-            <button class="nav-btn" onclick="switchPage('quran', this)">القرآن</button>
-            <button class="nav-btn" onclick="switchPage('tasbeeh', this)">السبحة</button>
-            <button class="nav-btn" onclick="switchPage('library', this)">المكتبة</button>
-            <button class="nav-btn" onclick="switchPage('tracker', this)">مهامي</button>
-            <button class="nav-btn" onclick="switchPage('challenges', this)">تحديات</button>
+            <div class="nav-primary">
+                <button class="nav-btn active" onclick="switchPage('home', this)">الرئيسية</button>
+                <button class="nav-btn" onclick="switchPage('azkar', this)">الأذكار</button>
+                <button class="nav-btn" onclick="switchPage('quran', this)">القرآن</button>
+                <button class="nav-btn" onclick="switchPage('tasbeeh', this)">السبحة</button>
+            </div>
+            <button class="nav-more-btn" type="button" aria-label="بقية الأقسام" onclick="toggleNavMore(event)">⋮</button>
+            <div class="nav-more-menu" id="navMoreMenu">
+                <button class="nav-btn" onclick="navMoreGo('duas',this)">الأدعية</button>
+                <button class="nav-btn" onclick="navMoreGo('library',this)">المكتبة</button>
+                <button class="nav-btn" onclick="navMoreGo('tracker',this)">مهامي</button>
+                <button class="nav-btn" onclick="navMoreGo('challenges',this)">التحديات</button>
+                <button class="nav-btn" onclick="navMoreGo('names',this)">أسماء الله الحسنى</button>
+                <button class="nav-btn" onclick="navMoreGo('ruqya',this)">الرقية الشرعية</button>
+                <button class="nav-btn" onclick="navMoreGo('radio',this)">إذاعة القرآن</button>
+            </div>
         </div>
     </div>
 
@@ -847,7 +912,7 @@
         <button type="button" onclick="toggleFloatingTasbeeh()">إخفاء</button>
         <button type="button" onclick="switchPage('tasbeeh')">فتح السبحة</button>
     </div>
-    <div id="floatingTasbeeh" class="tasbeeh-float tasbeeh-glass" role="button" aria-label="السبحة العائمة" onclick="countUp()">
+    <div id="floatingTasbeeh" class="tasbeeh-float tasbeeh-glass" role="button" aria-label="السبحة العائمة">
         <strong id="floatingTasbeehCount">0</strong><small>اضغطي للتسبيح</small>
         <button type="button" aria-label="إعدادات السبحة" onclick="event.stopPropagation();document.getElementById('floatTasbeehTools').classList.toggle('show')">⋮</button>
     </div>
@@ -874,7 +939,15 @@
     </div>
 
     <script>
-        function switchPage(pageId, btnEl) {
+        let pageHistory=['home'];
+        function goBackPage(){if(pageHistory.length>1){pageHistory.pop();const prev=pageHistory[pageHistory.length-1];switchPage(prev,null,true);}else switchPage('home',null,true);}
+        function toggleNavMore(event){if(event)event.stopPropagation();document.getElementById('navMoreMenu')?.classList.toggle('open');}
+        function navMoreGo(pageId,btn){document.getElementById('navMoreMenu')?.classList.remove('open');switchPage(pageId,btn);}
+        document.addEventListener('click',e=>{if(!e.target.closest('.nav-bar'))document.getElementById('navMoreMenu')?.classList.remove('open');});
+        function switchPage(pageId, btnEl, fromBack=false) {
+            const current=document.querySelector('.page.active')?.id?.replace('page-','')||'home';
+            if(!fromBack && current!==pageId){pageHistory.push(pageId);if(pageHistory.length>30)pageHistory.shift();}
+            const back=document.getElementById('backPageBtn');if(back)back.style.visibility=pageId==='home'?'hidden':'visible';
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
             const targetPage = document.getElementById('page-' + pageId);
@@ -904,21 +977,22 @@
             localStorage.setItem('zakkir-app-font',font);
         }
         function setAppFontSize(value){
-            const size=Math.max(12,Math.min(20,Number(value)||14));
+            const size=Math.max(14,Math.min(24,Number(value)||16));
             document.documentElement.style.setProperty('--app-font-size',size+'px');
             const label=document.getElementById('appFontSizeLabel');
             if(label) label.textContent=String(size);
             localStorage.setItem('zakkir-app-font-size',String(size));
         }
         function initAppearanceSettings(){
-            const font=localStorage.getItem('zakkir-app-font')||'Tahoma, sans-serif';
-            const size=Number(localStorage.getItem('zakkir-app-font-size')||14);
-            const color=localStorage.getItem('zakkir-accent-color')||'#b89753';
+            const font=localStorage.getItem('zakkir-app-font')||'system-ui, sans-serif';
+            const size=Number(localStorage.getItem('zakkir-app-font-size')||16);
+            const storedColor=localStorage.getItem('zakkir-accent-color');
+            const color=(!storedColor || storedColor==='#b89753')?'#65764b':storedColor;
             document.documentElement.style.setProperty('--app-font-family',font);
-            document.documentElement.style.setProperty('--app-font-size',Math.max(12,Math.min(20,size))+'px');
+            document.documentElement.style.setProperty('--app-font-size',Math.max(14,Math.min(24,size))+'px');
             document.getElementById('appFontSelect').value=font;
-            document.getElementById('appFontSize').value=String(Math.max(12,Math.min(20,size)));
-            document.getElementById('appFontSizeLabel').textContent=String(Math.max(12,Math.min(20,size)));
+            document.getElementById('appFontSize').value=String(Math.max(14,Math.min(24,size)));
+            document.getElementById('appFontSizeLabel').textContent=String(Math.max(14,Math.min(24,size)));
             document.getElementById('themeColor').value=color;
             changeTheme(color);
         }
@@ -926,12 +1000,12 @@
             localStorage.removeItem('zakkir-app-font');
             localStorage.removeItem('zakkir-app-font-size');
             localStorage.removeItem('zakkir-accent-color');
-            document.getElementById('appFontSelect').value='Tahoma, sans-serif';
-            document.getElementById('appFontSize').value='14';
-            document.getElementById('appFontSizeLabel').textContent='14';
-            document.getElementById('themeColor').value='#b89753';
-            setAppFont('Tahoma, sans-serif');
-            setAppFontSize(14);
+            document.getElementById('appFontSelect').value='system-ui, sans-serif';
+            document.getElementById('appFontSize').value='16';
+            document.getElementById('appFontSizeLabel').textContent='16';
+            document.getElementById('themeColor').value='#65764b';
+            setAppFont('system-ui, sans-serif');
+            setAppFontSize(16);
             changeTheme('#b89753');
         }
 
@@ -1211,6 +1285,86 @@
         };
 
         let activeAzkar = [];
+        // أذكار المناسبات اليومية الأخرى، مع ذكر المصدر المختصر بجوار كل نص.
+        Object.assign(azkarData, {
+          awakening:[
+            {text:'الحمد لله الذي أحيانا بعدما أماتنا وإليه النشور.',count:1,source:'صحيح البخاري (6312).'}
+          ],
+          toiletEnter:[
+            {text:'بسم الله، اللهم إني أعوذ بك من الخبث والخبائث.',count:1,source:'صحيح البخاري (142)، وصحيح مسلم (375).'}
+          ],
+          toiletExit:[
+            {text:'غفرانك.',count:1,source:'سنن أبي داود (30)، والترمذي (7)، وصححه جمع من أهل العلم.'}
+          ],
+          wudu:[
+            {text:'بسم الله.',count:1,source:'ورد في أحاديث التسمية للوضوء، وفي أسانيدها كلام؛ يعمل به كثير من أهل العلم.'},
+            {text:'أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمدًا عبده ورسوله.',count:1,source:'صحيح مسلم (234).'},
+            {text:'اللهم اجعلني من التوابين، واجعلني من المتطهرين.',count:1,source:'سنن الترمذي (55)، وصححه بعض أهل العلم.'}
+          ],
+          mosqueEnter:[
+            {text:'اللهم افتح لي أبواب رحمتك.',count:1,source:'صحيح مسلم (713).'}
+          ],
+          mosqueExit:[
+            {text:'اللهم إني أسألك من فضلك.',count:1,source:'صحيح مسلم (713).'}
+          ],
+          homeEnter:[
+            {text:'بسم الله ولجنا، وبسم الله خرجنا، وعلى الله ربنا توكلنا.',count:1,source:'سنن أبي داود (5096)، وحسنه بعض أهل العلم.'}
+          ],
+          food:[
+            {text:'بسم الله.',count:1,source:'صحيح البخاري (5376)، وصحيح مسلم (2022).'},
+            {text:'الحمد لله الذي أطعمني هذا ورزقنيه من غير حول مني ولا قوة.',count:1,source:'سنن أبي داود (4023)، والترمذي (3458)، وحسنه بعض أهل العلم.'}
+          ],
+          sneeze:[
+            {text:'إذا عطس أحدكم فليقل: الحمد لله. ويقال له: يرحمك الله. فيرد: يهديكم الله ويصلح بالكم.',count:1,source:'صحيح البخاري (6224).'}
+          ],
+          distress:[
+            {text:'لا إله إلا أنت سبحانك إني كنت من الظالمين.',count:1,source:'القرآن الكريم، سورة الأنبياء: 87.'},
+            {text:'حسبنا الله ونعم الوكيل.',count:1,source:'القرآن الكريم، آل عمران: 173.'}
+          ],
+          illness:[
+            {text:'أسأل الله العظيم رب العرش العظيم أن يشفيك.',count:7,source:'سنن أبي داود (3106)، والترمذي (2083).'}
+          ],
+          rain:[
+            {text:'اللهم صيِّبًا نافعًا.',count:1,source:'صحيح البخاري (1032).'},
+            {text:'مُطِرنا بفضل الله ورحمته.',count:1,source:'صحيح البخاري (846)، وصحيح مسلم (71).'}
+          ],
+          afterPrayer:[
+            {text:'أستغفر الله، أستغفر الله، أستغفر الله. اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام.',count:1,source:'صحيح مسلم (591).'},
+            {text:'سبحان الله 33 مرة، والحمد لله 33 مرة، والله أكبر 33 مرة، وتُختم المائة بقول: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.',count:1,source:'صحيح مسلم (597).'}
+          ],
+          travel:[
+            {text:'سبحان الذي سخر لنا هذا وما كنا له مقرنين وإنا إلى ربنا لمنقلبون.',count:1,source:'القرآن الكريم، سورة الزخرف: 13-14.'},
+            {text:'اللهم إنا نسألك في سفرنا هذا البر والتقوى، ومن العمل ما ترضى.',count:1,source:'صحيح مسلم (1342).'}
+          ],
+          homeExit:[
+            {text:'بسم الله، توكلت على الله، ولا حول ولا قوة إلا بالله.',count:1,source:'سنن أبي داود (5095)، والترمذي (3426).'}
+          ],
+          clothes:[
+            {text:'الحمد لله الذي كساني هذا الثوب ورزقنيه من غير حول مني ولا قوة.',count:1,source:'سنن أبي داود (4023)، والترمذي (3458)، وحسنه أهل علم.'}
+          ],
+          newClothes:[
+            {text:'تُبلي ويُخلف الله تعالى.',count:1,source:'سنن أبي داود (4020)، وحسنه أهل العلم.'}
+          ],
+          anger:[
+            {text:'أعوذ بالله من الشيطان الرجيم.',count:1,source:'صحيح البخاري (3282)، وصحيح مسلم (2610).'}
+          ],
+          wind:[
+            {text:'اللهم إني أسألك خيرها، وأعوذ بك من شرها.',count:1,source:'صحيح مسلم (899).'}
+          ],
+          thunder:[
+            {text:'سبحان الذي يسبح الرعد بحمده والملائكة من خيفته.',count:1,source:'أثر عن عبد الله بن الزبير رضي الله عنهما، رواه مالك في الموطأ؛ وليس حديثًا مرفوعًا.'}
+          ],
+          iftar:[
+            {text:'ذهب الظمأ، وابتلت العروق، وثبت الأجر إن شاء الله.',count:1,source:'سنن أبي داود (2357)، وحسنه بعض أهل العلم.'}
+          ]
+        });
+        const azkarCategoryList=[
+          ['awakening','أذكار الاستيقاظ من النوم'],['sabah','أذكار الصباح'],['masaa','أذكار المساء'],['toiletEnter','دعاء دخول الخلاء'],['toiletExit','دعاء الخروج من الخلاء'],['wudu','أذكار الوضوء'],['mosqueEnter','دعاء دخول المسجد'],['mosqueExit','دعاء الخروج من المسجد'],['homeEnter','ذكر دخول المنزل'],['homeExit','ذكر الخروج من المنزل'],['clothes','دعاء لبس الثوب'],['newClothes','دعاء الثوب الجديد'],['food','أذكار الطعام والشراب'],['sneeze','أذكار العطاس'],['afterPrayer','أذكار دبر الصلاة'],['sleep','أذكار النوم'],['travel','أذكار السفر والركوب'],['anger','ذكر الغضب'],['wind','دعاء الرياح'],['thunder','ذكر الرعد'],['iftar','دعاء الإفطار'],['distress','أذكار الكرب والهم'],['illness','دعاء للمريض والشفاء'],['rain','أذكار المطر'],
+        ];
+        function renderAzkarAccordion(){
+          const root=document.getElementById('azkarAccordion');if(!root)return;root.innerHTML='';
+          azkarCategoryList.forEach(([key,title])=>{const item=document.createElement('div');item.className='azkar-accordion-item';item.dataset.key=key;const head=document.createElement('button');head.type='button';head.className='azkar-accordion-head';head.innerHTML=`<span>${title}</span><span class="chevron">⌄</span>`;head.onclick=()=>{const was=item.classList.contains('open');root.querySelectorAll('.azkar-accordion-item').forEach(x=>x.classList.remove('open'));document.getElementById('azkarContainer').innerHTML='';if(!was){item.classList.add('open');renderAzkar(key);}};item.appendChild(head);root.appendChild(item);});
+        }
         let activeAzkarType = 'sabah';
         function renderAzkar(type) {
             activeAzkarType = type;
@@ -1234,7 +1388,7 @@
                 div.className = 'item-card';
                 div.style.marginBottom = '9px';
                 const remainingText = item.remaining > 1 ? `المتبقي: ${item.remaining} من ${item.count}` : 'هذه آخر مرة';
-                div.innerHTML = `<div style="line-height:2; font-size:13px;">${item.text}</div>${item.note ? `<div style="font-size:10px; color:var(--box-text); margin-top:5px;">تنبيه: ${item.note}</div>` : ''}<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:9px;"><span style="font-size:11px; color:var(--box-text);">${remainingText}</span><button class="action-btn" onclick="completeZekr(${index})" style="width:auto; margin:0; padding:6px 12px; font-size:11px;">${item.remaining > 1 ? 'تم الترديد' : 'إتمام الذكر ✓'}</button></div>`;
+                div.innerHTML = `<div style="line-height:2; font-size:13px;">${item.text}</div>${item.note ? `<div style="font-size:10px; color:var(--box-text); margin-top:5px;">تنبيه: ${item.note}</div>` : ''}${item.source ? `<div style="font-size:10px;color:var(--box-text);margin-top:5px;">المصدر: ${item.source}</div>` : ''}<div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:9px;"><span style="font-size:11px; color:var(--box-text);">${remainingText}</span><button class="action-btn" onclick="completeZekr(${index})" style="width:auto; margin:0; padding:6px 12px; font-size:11px;">${item.remaining > 1 ? 'تم الترديد' : 'إتمام الذكر ✓'}</button></div>`;
                 container.appendChild(div);
             });
             writeStore(`zakkir-azkar-${new Date().toLocaleDateString('en-CA')}-${activeAzkarType}`, activeAzkar);
@@ -1245,7 +1399,7 @@
             if (activeAzkar[index].remaining <= 0) activeAzkar.splice(index, 1);
             drawAzkar();
         }
-        renderAzkar('sabah');
+        renderAzkarAccordion();
 
         const tasbeehState = readStore('zakkir-tasbeeh-state', {counts:{},targets:{},today:{},total:0,sessions:0,lastDate:''});
         const todayTasbeehKey = () => new Date().toLocaleDateString('en-CA');
@@ -1271,6 +1425,8 @@
             if(before<target && before+1>=target){tasbeehState.sessions=(tasbeehState.sessions||0)+1;document.getElementById('tasbeehFeedback').textContent='أحسنتِ! أتممتِ الهدف، تقبّل الله منكِ.';}
             saveTasbeehState();renderTasbeeh();
         }
+        function toggleTasbeehPowerMode(){const el=document.getElementById('tasbeehDevice');const page=document.getElementById('page-tasbeeh');const on=!el.classList.contains('power-save');el.classList.toggle('power-save',on);page.classList.toggle('tasbeeh-power-mode',on);localStorage.setItem('zakkir-tasbeeh-power',on?'1':'0');}
+        (function initTasbeehPowerMode(){const el=document.getElementById('tasbeehDevice');if(el&&localStorage.getItem('zakkir-tasbeeh-power')==='1'){el.classList.add('power-save');document.getElementById('page-tasbeeh').classList.add('tasbeeh-power-mode');}})();
         function resetCounter(){const name=currentTasbeeh();if(!currentTasbeehCount())return;if(!confirm('تصفير عدّاد هذا الذكر؟ لن يتغير إجمالي التسبيحات.'))return;tasbeehState.counts[name]=0;saveTasbeehState();renderTasbeeh();}
         function setTasbeehTarget(n){tasbeehState.targets[currentTasbeeh()]=n;saveTasbeehState();renderTasbeeh();}
         function applyCustomTasbeehTarget(){const n=Number(document.getElementById('customTasbeehTarget').value);if(!Number.isInteger(n)||n<1||n>100000){alert('اكتبي هدفًا صحيحًا من 1 إلى 100000.');return;}setTasbeehTarget(n);document.getElementById('customTasbeehTarget').value='';}
@@ -1280,7 +1436,7 @@
         const savedTasbeeh=localStorage.getItem('zakkir-selected-zekr');if(savedTasbeeh&&[...document.getElementById('tasbeehSelect').options].some(o=>o.value===savedTasbeeh))document.getElementById('tasbeehSelect').value=savedTasbeeh;
         renderTasbeeh();
 
-        // السبحة الزجاجية العائمة داخل التطبيق
+        // مسبحة إلكترونية عائمة داخل التطبيق
         function toggleFloatingTasbeeh(){
             const el=document.getElementById('floatingTasbeeh');
             const tools=document.getElementById('floatTasbeehTools');
@@ -1301,6 +1457,7 @@
             el.addEventListener('pointerdown',e=>{if(e.target.tagName==='BUTTON')return;dragging=true;moved=false;sx=e.clientX;sy=e.clientY;const r=el.getBoundingClientRect();left=r.left;top=r.top;el.setPointerCapture(e.pointerId);});
             el.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>5)moved=true;if(moved){el.style.left=Math.max(0,Math.min(innerWidth-el.offsetWidth,left+dx))+'px';el.style.top=Math.max(0,Math.min(innerHeight-el.offsetHeight,top+dy))+'px';el.style.bottom='auto';}});
             el.addEventListener('pointerup',()=>{dragging=false;});
+            el.addEventListener('click',e=>{if(e.target.tagName==='BUTTON')return;if(!moved)countUp();moved=false;});
         })();
 
         // أسماء الله الحسنى: معانٍ موجزة للتقريب، مع مراعاة اختلاف أهل العلم في تعيين بعض الأسماء
@@ -1367,12 +1524,6 @@
                 type: "pdf",
                 fileUrl: "https://islamcontent.com/storage/contents/1218/ar-The-Foundations-of-Faith.pdf"
             },
-            {
-                title: "شرح ثلاثة الأصول — الشيخ محمد بن صالح العثيمين (نسخة إضافية للقراءة)",
-                author: "الشيخ محمد بن صالح العثيمين رحمه الله",
-                type: "pdf",
-                fileUrl: "https://www.ibnuthaymeen.com/uploads/books/book_aeaa4f94-0802-4493-bca8-e181795a31ab.pdf"
-            }
         ];
 
         function renderLibrary(query='') {
@@ -1615,31 +1766,56 @@
             document.documentElement.style.setProperty('--banner-grad', `linear-gradient(135deg, ${hex}, ${hex}cc)`);
             localStorage.setItem('zakkir-accent-color', hex);
         }
-        const savedAccent = localStorage.getItem('zakkir-accent-color');
+        const savedAccent = (localStorage.getItem('zakkir-accent-color')===' #b89753') ? '#65764b' : (localStorage.getItem('zakkir-accent-color') || '#65764b');
         if (savedAccent) { document.getElementById('themeColor').value=savedAccent; changeTheme(savedAccent); }
         initAppearanceSettings();
 
-        // مهام يومية قابلة للتخصيص، مع حفظ منفصل لكل يوم.
-        const DEFAULT_TASKS=['المحافظة على الصلوات الخمس','أذكار الصباح','أذكار المساء','ورد من القرآن الكريم','أذكار النوم','ورد الاستغفار','الصلاة على النبي ﷺ','صلة الرحم أو الإحسان إلى أحد'];
-        function getTasks(){let tasks=readStore('zakkir-custom-daily-tasks',null);if(!Array.isArray(tasks)){tasks=DEFAULT_TASKS.map((name,i)=>({id:'d'+i,name,default:true}));writeStore('zakkir-custom-daily-tasks',tasks);}return tasks;}
+        // يوم المسلم: بطاقات عبادات مرتبة رأسيًا، مع حفظ الإنجاز لكل يوم.
+        const WORSHIP_CARDS=[
+            {id:'prayers',title:'الصلوات الخمس',items:[['fajr','الفجر'],['dhuhr','الظهر'],['asr','العصر'],['maghrib','المغرب'],['isha','العشاء']]},
+            {id:'fasting',title:'الصيام'},
+            {id:'charity',title:'الصدقة'},
+            {id:'quran',title:'ورد القرآن'},
+            {id:'dhikr',title:'ورد الذكر'},
+            {id:'morning-evening',title:'أذكار الصباح والمساء',items:[['morning','أذكار الصباح'],['evening','أذكار المساء']]},
+            {id:'rawatib',title:'سنن الصلاة الرواتب',items:[['rawatib-fajr','ركعتا الفجر'],['rawatib-dhuhr-before','الظهر: أربع قبلية'],['rawatib-dhuhr-after','الظهر: ركعتان بعدية'],['rawatib-maghrib','ركعتان بعد المغرب'],['rawatib-isha','ركعتان بعد العشاء']]},
+            {id:'family',title:'صلة الرحم'},
+            {id:'sick',title:'زيارة المريض'}
+        ];
+        function trackerStateKey(){return 'zakkir-daily-tracker-'+todayKey();}
+        function trackerOrder(){const saved=readStore('zakkir-worship-order',null);if(Array.isArray(saved)){const valid=saved.filter(id=>WORSHIP_CARDS.some(c=>c.id===id));WORSHIP_CARDS.forEach(c=>{if(!valid.includes(c.id))valid.push(c.id)});return valid;}return WORSHIP_CARDS.map(c=>c.id);}
+        function saveTrackerOrder(ids){writeStore('zakkir-worship-order',ids);}
         function renderDailyTracker(){
-            const key='zakkir-daily-tracker-'+todayKey(),state=readStore(key,{}),tasks=getTasks();
+            const key=trackerStateKey(),state=readStore(key,{});
             document.getElementById('trackerDate').textContent=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
-            const list=document.getElementById('trackerList');list.innerHTML='';
-            tasks.forEach(task=>{
-                const row=document.createElement('div');row.className='task-card';
-                const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!state[task.id];
-                cb.addEventListener('change',()=>{const latest=readStore(key,{});latest[task.id]=cb.checked;writeStore(key,latest);renderDailyTracker();});
-                const txt=document.createElement('span');txt.textContent=task.name; if(state[task.id])txt.style.textDecoration='line-through';
-                row.append(cb,txt);
-                if(!task.default){const del=document.createElement('button');del.className='small-btn';del.textContent='حذف';del.onclick=()=>{if(confirm('حذف هذه المهمة من قائمتك؟')){writeStore('zakkir-custom-daily-tasks',getTasks().filter(x=>x.id!==task.id));renderDailyTracker();}};row.appendChild(del);}
+            const list=document.getElementById('trackerList');list.innerHTML='';list.className='worship-list';
+            const cardsById=new Map(WORSHIP_CARDS.map(c=>[c.id,c]));
+            trackerOrder().forEach(cardId=>{const card=cardsById.get(cardId);if(!card)return;
+                const row=document.createElement('div');row.className='worship-card';row.draggable=true;row.dataset.cardId=card.id;
+                const head=document.createElement('div');head.className='worship-card-head';
+                const title=document.createElement('span');title.className='worship-card-title';title.textContent=card.title;
+                const master=document.createElement('input');master.type='checkbox';master.className='worship-check';master.setAttribute('aria-label','إنجاز '+card.title);
+                const keys=card.items?card.items.map(x=>x[0]):[card.id];
+                master.checked=keys.every(k=>!!state[k]);
+                master.addEventListener('change',()=>{const latest=readStore(key,{});keys.forEach(k=>latest[k]=master.checked);writeStore(key,latest);renderDailyTracker();});
+                const drag=document.createElement('button');drag.type='button';drag.className='worship-drag';drag.textContent='☷↕';drag.title='اسحبي لترتيب البطاقة';drag.setAttribute('aria-label','مقبض ترتيب البطاقة');
+                head.append(title,master,drag);row.appendChild(head);
+                if(card.items){const subs=document.createElement('div');subs.className='worship-subtasks';card.items.forEach(([id,label])=>{const item=document.createElement('label');item.className='worship-subtask'+(state[id]?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!state[id];cb.addEventListener('change',()=>{const latest=readStore(key,{});latest[id]=cb.checked;writeStore(key,latest);renderDailyTracker();});const text=document.createElement('span');text.textContent=label;item.append(cb,text);subs.appendChild(item);});row.appendChild(subs);}
+                row.addEventListener('dragstart',e=>{row.classList.add('dragging');e.dataTransfer.setData('text/plain',card.id);e.dataTransfer.effectAllowed='move';});
+                row.addEventListener('dragend',()=>row.classList.remove('dragging'));
+                row.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='move';});
+                row.addEventListener('drop',e=>{e.preventDefault();const from=e.dataTransfer.getData('text/plain'),to=card.id;if(!from||from===to)return;const ids=trackerOrder(),a=ids.indexOf(from),b=ids.indexOf(to);if(a<0||b<0)return;ids.splice(a,1);ids.splice(b,0,from);saveTrackerOrder(ids);renderDailyTracker();});
                 list.appendChild(row);
             });
-            const done=tasks.filter(t=>state[t.id]).length,total=tasks.length,pct=total?Math.round(done/total*100):0;
+            const custom=getTasks().filter(t=>!t.default);
+            custom.forEach(task=>{const row=document.createElement('div');row.className='worship-card';const head=document.createElement('div');head.className='worship-card-head';const title=document.createElement('span');title.className='worship-card-title';title.textContent=task.name;const cb=document.createElement('input');cb.type='checkbox';cb.className='worship-check';cb.checked=!!state[task.id];cb.addEventListener('change',()=>{const latest=readStore(key,{});latest[task.id]=cb.checked;writeStore(key,latest);renderDailyTracker();});head.append(title,cb);const del=document.createElement('button');del.className='small-btn';del.textContent='حذف';del.onclick=()=>{if(confirm('حذف هذه المهمة من قائمتك؟')){writeStore('zakkir-custom-daily-tasks',getTasks().filter(x=>x.id!==task.id));renderDailyTracker();}};head.appendChild(del);row.appendChild(head);list.appendChild(row);});
+            const allKeys=[];WORSHIP_CARDS.forEach(c=>(c.items?c.items.map(x=>x[0]):[c.id]).forEach(k=>allKeys.push(k)));custom.forEach(t=>allKeys.push(t.id));
+            const done=allKeys.filter(k=>state[k]).length,total=allKeys.length,pct=total?Math.round(done/total*100):0;
             document.getElementById('trackerDoneCount').textContent=done;document.getElementById('trackerTotalCount').textContent=total;document.getElementById('trackerPercent').textContent=pct+'%';document.getElementById('trackerProgressBar').style.width=pct+'%';
         }
+        function getTasks(){let tasks=readStore('zakkir-custom-daily-tasks',[]);return Array.isArray(tasks)?tasks:[];}
         function addDailyTask(){const input=document.getElementById('newTaskInput'),name=input.value.trim();if(!name){alert('اكتبي اسم المهمة أولًا.');return;}const tasks=getTasks();if(tasks.some(t=>t.name.toLowerCase()===name.toLowerCase())){alert('المهمة موجودة بالفعل في قائمتك.');return;}tasks.push({id:'custom-'+Date.now(),name,default:false});writeStore('zakkir-custom-daily-tasks',tasks);input.value='';renderDailyTracker();}
-        function resetDailyTracker(){if(!confirm('هل تريدين إلغاء علامات إنجاز اليوم فقط؟ لن تُحذف مهامك أو إنجازات الأيام السابقة.'))return;localStorage.removeItem('zakkir-daily-tracker-'+todayKey());renderDailyTracker();}
+        function resetDailyTracker(){if(!confirm('هل تريدين إلغاء علامات إنجاز اليوم فقط؟ لن تُحذف مهامك أو إنجازات الأيام السابقة.'))return;localStorage.removeItem(trackerStateKey());renderDailyTracker();}
         renderDailyTracker();
 
         // تحديات الاستمرار: تسجيل يومي يدوي، وميداليات عند بلوغ المحطات المحددة.
