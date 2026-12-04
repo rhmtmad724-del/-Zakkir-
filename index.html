@@ -565,6 +565,15 @@
         body.dark-mode .home-hero{background:linear-gradient(110deg,#55432e,#3c342a 55%,#4b3b2a);color:#f4eadb}
         body.dark-mode .home-hero-copy h2,body.dark-mode .home-hero-copy p{color:#f4eadb}
 
+    
+        .home-all-sections{margin:14px 0 12px;padding:12px;border:1px solid var(--border-color);border-radius:17px;background:var(--box-bg);text-align:right}
+        .home-all-sections-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 10px;color:var(--text-color)}
+        .home-all-sections-heading strong{font-size:14px}.home-all-sections-heading span{font-size:10px;opacity:.72}
+        .home-all-sections .grid-menu{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0}
+        .home-all-sections .grid-card{padding:9px 4px;border-radius:12px;background:var(--container-bg)}
+        .home-all-sections .grid-card span{font-size:18px;margin-bottom:3px}
+        .home-all-sections .grid-card h4{font-size:11px}
+
     </style>
 </head>
 <body>
@@ -596,7 +605,7 @@
                     </div>
                 </div>
                 <div class="home-prayer-strip">
-                    <div class="home-prayer-head"><strong>مواقيت الصلاة</strong><span id="hijriDate">التاريخ الهجري</span></div>
+                    <div class="home-prayer-head"><strong>مواقيت الصلاة</strong><span style="display:flex;gap:10px;align-items:center"><span id="hijriDate">التاريخ الهجري</span><b id="liveClock" style="font-variant-numeric:tabular-nums">--:--</b></span></div>
                     <div id="prayerLocationLabel" class="home-prayer-location">اختر مدينتك أو حدّد موقعك تلقائيًا</div>
                     <div class="prayer-times-mini" id="prayerTimesMini">
                         <div class="prayer-mini-item">الفجر<b>--:--</b></div><div class="prayer-mini-item">الشروق<b>--:--</b></div><div class="prayer-mini-item">الظهر<b>--:--</b></div><div class="prayer-mini-item">العصر<b>--:--</b></div><div class="prayer-mini-item">المغرب<b>--:--</b></div><div class="prayer-mini-item">العشاء<b>--:--</b></div>
@@ -619,6 +628,22 @@
                     <div class="home-azkar-card"><div class="home-card-heading"><strong>أذكاري اليومية</strong><span>☼</span></div><div class="home-azkar-pill">أذكار الصباح</div><small>ابدأ وردك اليومي من الأذكار</small><button onclick="switchPage('azkar')">عرض الأذكار</button></div>
                     <div class="home-quote-card"><span class="home-quote-heart">♡</span><p>ألا بذكر الله تطمئن القلوب</p><small>الرعد: ٢٨</small><div class="home-quote-dots">● ○ ○</div></div>
                 </div>
+                <section class="home-all-sections" aria-label="كل أقسام التطبيق">
+                    <div class="home-all-sections-heading"><strong>كل أقسام ذَكِّر</strong><span>اختر القسم الذي تريد فتحه</span></div>
+                    <div class="grid-menu">
+                        <div class="grid-card" onclick="switchPage('duas')"><span>🤲</span><h4>باب الأدعية</h4></div>
+                        <div class="grid-card" onclick="switchPage('lessons')"><span>🎓</span><h4>دروس المبتدئين</h4></div>
+                        <div class="grid-card" onclick="switchPage('occasions')"><span>🌙</span><h4>المناسبات</h4></div>
+                        <div class="grid-card" onclick="switchPage('tracker')"><span>📝</span><h4>وردي اليومي</h4></div>
+                        <div class="grid-card" onclick="switchPage('challenges')"><span>🏅</span><h4>التحديات</h4></div>
+                        <div class="grid-card" onclick="switchPage('quiz')"><span>❔</span><h4>بنك الأسئلة</h4></div>
+                        <div class="grid-card" onclick="switchPage('names')"><span>أسماء</span><h4>أسماء الله الحسنى</h4></div>
+                        <div class="grid-card" onclick="switchPage('ruqya')"><span>📖</span><h4>الرقية الشرعية</h4></div>
+                        <div class="grid-card" onclick="switchPage('radio')"><span>📻</span><h4>إذاعة القرآن</h4></div>
+                        <div class="grid-card" onclick="switchPage('favorites')"><span>❤️</span><h4>المفضلة</h4></div>
+                        <div class="grid-card" onclick="switchPage('notifications')"><span>🔔</span><h4>الإشعارات</h4></div>
+                    </div>
+                </section>
                 <div class="home-daily-content">
                     <div class="home-daily-heading">زاد اليوم: آية وحديث</div>
                     <div class="home-daily-columns"><div><b>آية اليوم</b><div id="dailyAyahText"></div><small id="dailyAyahMeaning"></small><small id="dailyAyahSource"></small></div><div><b>حديث اليوم</b><div id="dailyHadithText"></div><small id="dailyHadithSource"></small></div></div>
