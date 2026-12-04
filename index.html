@@ -165,7 +165,7 @@
 
         .grid-card:hover {
             border-color: var(--btn-bg);
-            background: #ede4d8;
+            background: var(--container-bg);
         }
 
         .grid-card span {
@@ -229,10 +229,9 @@
         }
 
 
-        .channel-join-fixed{position:fixed;z-index:10010;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(310px,calc(100vw - 86px));min-height:42px;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 14px;box-sizing:border-box;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#78618f,#a17c9f);border:1px solid rgba(255,255,255,.35);box-shadow:0 5px 18px rgba(67,45,80,.28);font-size:13px;font-weight:700}
+        .channel-join-fixed{position:relative;z-index:1;margin:14px auto 18px;width:min(310px,calc(100% - 24px));min-height:42px;display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 14px;box-sizing:border-box;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#78618f,#a17c9f);border:1px solid rgba(255,255,255,.35);box-shadow:0 5px 18px rgba(67,45,80,.28);font-size:13px;font-weight:700}
         .channel-join-mark{font-family:serif;font-size:15px;color:#fff1d8;letter-spacing:.4px}
         .channel-join-arrow{font-size:15px;color:#f8dfb5}
-        .container > div:first-child{padding-bottom:66px!important}
         #page-azkar,#page-duas{scroll-margin-top:8px}
         .azkar-accordion-head .chevron{font-size:11px;white-space:nowrap}
 
@@ -242,13 +241,15 @@
         .azkar-accordion-head .chevron{font-size:13px;opacity:.7;transition:transform .15s}
         .azkar-accordion-item.open .chevron{transform:rotate(180deg)}
         .azkar-accordion-item.open .azkar-accordion-head{background:var(--box-bg)}
-        .side-nav{position:fixed;left:9px;top:50%;transform:translateY(-50%);z-index:10020}
+        .side-nav{position:fixed;left:9px;top:max(10px,env(safe-area-inset-top));transform:none;z-index:10020}
         .nav-more-btn{width:42px;height:48px;border:1px solid var(--border-color);border-radius:15px;background:var(--container-bg);color:var(--text-color);font-size:25px;line-height:1;cursor:pointer;box-shadow:0 4px 16px #0002}
-        .nav-more-menu{display:none;position:absolute;left:50px;top:50%;transform:translateY(-50%);z-index:10021;width:min(210px,70vw);max-height:72dvh;overflow:auto;padding:7px;background:var(--container-bg);border:1px solid var(--border-color);border-radius:15px;box-shadow:0 8px 26px #0003}
+        .nav-more-menu{display:none;position:absolute;left:50px;top:0;transform:none;z-index:10021;width:min(250px,calc(100vw - 76px));max-height:82dvh;overflow:auto;padding:7px;background:var(--container-bg);border:1px solid var(--border-color);border-radius:15px;box-shadow:0 8px 26px #0003}
         .nav-more-menu.open{display:flex;flex-direction:column;gap:4px}
         .nav-more-menu .nav-btn{text-align:right;width:100%;padding:10px;border-radius:9px;background:transparent;color:var(--text-color);border:0;font:inherit;font-size:14px}
         .nav-more-menu .nav-btn:active,.nav-more-menu .nav-btn:hover{background:var(--box-bg)}
         .nav-more-menu .nav-btn.active{background:var(--btn-bg);color:white}
+        .nav-more-menu .settings-panel{width:100%;box-sizing:border-box;margin:6px 0 2px;padding:10px;max-height:56dvh;overflow:auto}
+        .nav-more-menu .settings-panel b{display:block;margin-bottom:6px}
         .nav-scrim{display:none;position:fixed;inset:0;background:transparent;z-index:10019}.nav-scrim.open{display:block}
         .theme-palette{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
         .theme-swatch{width:32px;height:32px;border-radius:50%;border:2px solid #ffffff;background:var(--swatch);box-shadow:0 0 0 1px #7775;cursor:pointer}
@@ -492,6 +493,78 @@
         .quran-input{min-width:0;width:100%;padding:9px;border:1px solid var(--border-color);border-radius:9px;background:var(--container-bg);color:var(--text-color);font:inherit}
         body.dark-mode .quran-reader{--quran-paper:#171b17;--quran-ink:#eee9dc;--quran-edge:#414a3d;--quran-accent:#b6c49c}
 
+
+        /* مظهر ذَكِّر الجديد: خلفيات متمايزة وهادئة لكل قسم */
+        body{background:var(--bg-color)}
+        .container{background:transparent}
+        .top-header{min-height:54px;position:relative;justify-content:center;padding-inline:58px}
+        .top-header>div:first-child{justify-content:center;gap:0!important}
+        .top-header>div:first-child span{font-family:'Amiri','Noto Naskh Arabic',serif!important;font-size:25px!important;letter-spacing:.5px}
+        .top-header .header-icons{position:absolute;right:8px;top:50%;transform:translateY(-50%)}
+        .banner{background:linear-gradient(115deg,rgba(105,76,48,.94),rgba(173,139,99,.88)),radial-gradient(circle at 15% 20%,#fff7 0 2px,transparent 3px);border:1px solid #ffffff55;box-shadow:0 8px 22px rgba(88,64,42,.16);padding:16px 13px}
+        .grid-menu{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+        .grid-card{background:color-mix(in srgb,var(--container-bg) 86%,transparent);border-radius:17px;min-width:0;padding:12px 3px;box-shadow:0 3px 12px rgba(80,60,40,.045)}
+        .grid-card span{font-size:23px}
+        .grid-card h4{font-size:10px;line-height:1.5}
+        .section{box-shadow:0 3px 14px rgba(70,55,40,.035)}
+        .page{position:relative;isolation:isolate;padding:5px;border-radius:20px;min-height:65vh;overflow:hidden}
+        .page:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.58;pointer-events:none;background:radial-gradient(circle at 8% 12%,rgba(194,163,125,.16),transparent 28%),radial-gradient(circle at 94% 86%,rgba(150,126,102,.12),transparent 30%)}
+        #page-home:before{background:radial-gradient(circle at 4% 5%,rgba(192,158,115,.19),transparent 28%),radial-gradient(circle at 96% 88%,rgba(135,155,126,.13),transparent 31%)}
+        #page-quran:before{background:radial-gradient(circle at 90% 8%,rgba(105,139,168,.15),transparent 30%),radial-gradient(circle at 8% 90%,rgba(191,169,132,.15),transparent 32%)}
+        #page-azkar:before{background:radial-gradient(circle at 8% 8%,rgba(130,168,144,.19),transparent 30%),radial-gradient(circle at 95% 88%,rgba(188,204,176,.22),transparent 32%)}
+        #page-duas:before{background:radial-gradient(circle at 90% 10%,rgba(167,139,181,.17),transparent 30%),radial-gradient(circle at 8% 88%,rgba(218,185,194,.2),transparent 32%)}
+        #page-tasbeeh:before{background:radial-gradient(circle at 90% 8%,rgba(113,157,157,.18),transparent 30%),radial-gradient(circle at 8% 90%,rgba(167,190,176,.2),transparent 32%)}
+        #page-library:before,#page-lessons:before{background:radial-gradient(circle at 8% 8%,rgba(187,151,108,.2),transparent 30%),radial-gradient(circle at 95% 90%,rgba(150,127,111,.14),transparent 32%)}
+        #page-tracker:before,#page-challenges:before{background:radial-gradient(circle at 90% 8%,rgba(133,159,121,.18),transparent 30%),radial-gradient(circle at 8% 90%,rgba(200,180,143,.18),transparent 32%)}
+        #page-quiz:before{background:radial-gradient(circle at 8% 8%,rgba(120,151,183,.17),transparent 30%),radial-gradient(circle at 95% 90%,rgba(171,153,190,.16),transparent 32%)}
+        #page-names:before,#page-ruqya:before{background:radial-gradient(circle at 90% 8%,rgba(179,158,112,.2),transparent 30%),radial-gradient(circle at 8% 90%,rgba(135,165,147,.17),transparent 32%)}
+        #page-radio:before{background:radial-gradient(circle at 8% 8%,rgba(141,154,179,.17),transparent 30%),radial-gradient(circle at 95% 90%,rgba(198,171,133,.16),transparent 32%)}
+        .channel-join-fixed{background:linear-gradient(135deg,#80678f,#a58aa9);box-shadow:0 5px 16px rgba(92,68,105,.2)}
+        .nav-more-btn{border-radius:14px;background:var(--container-bg);box-shadow:0 3px 13px rgba(60,45,30,.14)}
+        @media(max-width:420px){.grid-menu{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.grid-card{padding:10px 2px}.grid-card span{font-size:20px}.grid-card h4{font-size:9px}.top-header>div:first-child span{font-size:23px!important}}
+
+
+        /* الصفحة الرئيسية: تخطيط قريب من النموذج المعتمد */
+        .top-header{min-height:62px;margin-bottom:4px;padding:4px 58px;justify-content:center}
+        .top-header>div:first-child span{font-size:29px!important;color:#725333;letter-spacing:1px}
+        .top-header .header-icons{right:10px;gap:6px}
+        .home-hero{position:relative;display:flex;align-items:center;min-height:176px;overflow:hidden;margin:5px 2px 12px;border-radius:22px;background:linear-gradient(110deg,#d9c6a9,#f0e6d7 55%,#e5d4bc);border:1px solid #e5d6c2;box-shadow:0 6px 18px #72533318;text-align:right;color:#493721}
+        .home-hero-art{position:relative;flex:0 0 43%;height:176px;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 45% 70%,#9c784b 0 3%,transparent 4%),radial-gradient(ellipse at 50% 82%,#6c5033 0 23%,transparent 24%),linear-gradient(145deg,#e6d6c0,#b99a73);overflow:hidden}
+        .home-glow{position:absolute;width:150px;height:150px;border-radius:50%;background:#fff7;filter:blur(12px)}
+        .hero-book{position:relative;display:flex;align-items:center;justify-content:center;width:116px;height:142px;border:5px double #d8b77c;border-radius:8px 14px 14px 8px;background:linear-gradient(135deg,#3e3528,#171b17);color:#e6c987;font-family:'Amiri',serif;font-size:48px;box-shadow:8px 9px 14px #34241466;transform:rotate(-9deg)}
+        .hero-book:after{content:'';position:absolute;inset:10px;border:1px solid #c9a96e;border-radius:4px}
+        .hero-beads{position:absolute;bottom:12px;right:15px;color:#6d4d2e;letter-spacing:3px;font-size:17px}
+        .home-hero-copy{flex:1;padding:16px 13px 16px 7px}
+        .home-hero-kicker{font-size:10px;color:#8a6a45}
+        .home-hero-copy h2{font-family:'Amiri',serif;font-size:21px;line-height:1.55;margin:7px 0 1px;color:#493721}
+        .home-hero-copy p{font-size:14px;margin:0 0 10px;color:#654d35}
+        .home-hero-btn{border:0;border-radius:12px;padding:7px 13px;background:#79572f;color:white;font:inherit;font-size:12px}
+        .home-prayer-strip{margin:0 3px 11px;padding:9px 11px;border:1px solid var(--border-color);border-radius:15px;background:var(--container-bg)}
+        .home-prayer-head{display:flex;justify-content:space-between;align-items:center;font-size:13px}.home-prayer-head span{font-size:10px;opacity:.7}
+        .home-prayer-location{text-align:center;font-size:10px;opacity:.7;margin:3px 0}
+        .home-prayer-strip .prayer-times-mini{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+        .home-prayer-strip .prayer-mini-item{font-size:9px;padding:5px 1px;background:var(--box-bg);border-radius:8px}.home-prayer-strip .prayer-mini-item b{display:block;font-size:10px}
+        .home-prayer-controls{display:flex;align-items:center;gap:5px;margin-top:6px}.home-prayer-controls select{flex:1;min-width:0;margin:0;padding:4px;font-size:10px}.home-prayer-controls .small-btn{margin:0;padding:5px 8px;font-size:10px}
+        .home-shortcuts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:0 2px 12px}
+        .home-shortcut{min-width:0;min-height:91px;border:1px solid #e5d7c6;border-radius:19px;background:color-mix(in srgb,var(--container-bg) 94%,#e8d7c1);color:var(--text-color);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font:inherit;padding:8px 2px}
+        .home-shortcut span{font-family:'Amiri',serif;font-size:27px;color:#80613d;line-height:1.1}.home-shortcut b{font-size:10px;line-height:1.4}
+        .home-reading-card{margin:0 3px 12px;border:1px solid #e7d8c7;border-radius:19px;background:var(--container-bg);padding:10px}
+        .home-reading-title{display:flex;align-items:center;gap:7px;font-size:15px;text-align:right}.home-title-mark{width:4px;height:22px;border-radius:5px;background:#9c7447}.home-reading-title button{margin-right:auto;border:0;background:transparent;color:#84623d;font:inherit;font-size:11px}
+        .home-reading-body{display:flex;align-items:center;gap:12px;margin-top:8px;border-radius:13px;background:linear-gradient(100deg,#f2ece3,#fff 65%);min-height:115px;overflow:hidden}
+        .home-reading-art{width:35%;min-height:115px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,#d8c3a7,#eee4d6);font-size:45px;color:#80613d}.home-reading-art small{font-size:9px;text-align:center}
+        .home-reading-info{flex:1;text-align:right;padding:9px}.home-reading-info span,.home-reading-info small{display:block;font-size:10px;color:#806b55}.home-reading-info strong{display:block;font-family:'Amiri',serif;font-size:18px;color:#765634;margin:5px 0}.home-reading-info button{border:0;border-radius:11px;background:#78562f;color:white;padding:7px 12px;font:inherit;font-size:11px}
+        .home-lower-grid{display:grid;grid-template-columns:1fr 1.45fr;gap:9px;margin:0 3px 12px}
+        .home-azkar-card,.home-quote-card{border:1px solid #e6d8c8;border-radius:18px;min-height:143px;padding:10px;background:var(--container-bg);text-align:right}
+        .home-card-heading{display:flex;justify-content:space-between;font-size:13px}.home-card-heading span{color:#a17c48}.home-azkar-pill{background:#f1e9df;border-radius:12px;padding:7px;margin:9px 0 6px;font-size:12px}.home-azkar-card small{font-size:9px;color:#806b55}.home-azkar-card button{width:100%;margin-top:8px;border:0;border-radius:10px;background:#79572f;color:white;padding:7px;font:inherit;font-size:11px}
+        .home-quote-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,#e9dfd2,#f8f5ef)}.home-quote-heart{position:absolute;top:7px;right:11px;color:#8d6b46}.home-quote-card p{font-family:'Amiri',serif;font-size:18px;margin:12px 0 4px;color:#493721}.home-quote-card small{font-size:10px}.home-quote-dots{margin-top:10px;font-size:11px;letter-spacing:5px;color:#84623d}
+        .home-daily-content{margin:0 3px 12px;padding:10px;border:1px solid var(--border-color);border-radius:15px;background:var(--container-bg);text-align:right}.home-daily-heading{font-weight:700;font-size:13px;margin-bottom:7px}.home-daily-columns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.home-daily-columns>div{padding:8px;border-radius:10px;background:var(--box-bg);font-size:11px}.home-daily-columns b{color:var(--box-text)}.home-daily-columns small{display:block;font-size:9px;opacity:.75}.home-prayer-footnote{font-size:9px;opacity:.6;text-align:center;margin:5px 0}
+        #page-home:before{background:radial-gradient(circle at 5% 8%,rgba(215,191,160,.18),transparent 28%),radial-gradient(circle at 95% 90%,rgba(178,195,177,.16),transparent 30%)}
+        @media(max-width:390px){.home-hero{min-height:158px}.home-hero-art{height:158px}.hero-book{width:95px;height:120px}.home-hero-copy h2{font-size:18px}.home-shortcuts{gap:4px}.home-shortcut{min-height:82px}.home-shortcut b{font-size:9px}.home-prayer-strip .prayer-mini-item{font-size:8px}}
+        body.dark-mode .home-prayer-strip,body.dark-mode .home-reading-card,body.dark-mode .home-azkar-card,body.dark-mode .home-daily-content{background:var(--container-bg);color:var(--text-color)}
+        body.dark-mode .home-reading-body,body.dark-mode .home-quote-card{background:linear-gradient(145deg,#302b25,#25221e)}
+        body.dark-mode .home-hero{background:linear-gradient(110deg,#55432e,#3c342a 55%,#4b3b2a);color:#f4eadb}
+        body.dark-mode .home-hero-copy h2,body.dark-mode .home-hero-copy p{color:#f4eadb}
+
     </style>
 </head>
 <body>
@@ -500,141 +573,63 @@
         <div>
             <!-- الشريط العلوي -->
             <div class="top-header">
-                <div style="display:flex;align-items:center;gap:8px;"><button class="back-page-btn" id="backPageBtn" onclick="goBackPage()" aria-label="رجوع" title="رجوع">→</button><span style="font-size: 13px; font-weight: bold;">تطبيق ذَكِّر الشامل</span></div>
+                <div style="display:flex;align-items:center;gap:8px;"><button class="back-page-btn" id="backPageBtn" onclick="goBackPage()" aria-label="رجوع" title="رجوع">→</button><span style="font-size: 13px; font-weight: bold;">ذَكِّر</span></div>
                 <div class="header-icons">
                     <button class="icon-btn" onclick="switchPage('favorites')" title="المفضلة">❤️</button>
                     <button class="icon-btn" onclick="switchPage('notifications')" title="الإشعارات">🔔</button>
                     <button class="icon-btn" id="nightModeBtn" onclick="toggleNightMode()" title="الوضع الليلي">🌙</button>
                     <button class="icon-btn" id="energyModeBtn" onclick="toggleEnergySaver()" title="الوضع الموفر للطاقة">🔋</button>
-                    <button class="icon-btn" id="settingsToggleBtn" onclick="toggleSettingsPanel()" title="الخط والألوان">⋮</button>
                 </div>
             </div>
 
-            <div id="settingsPanel" class="settings-panel" aria-label="إعدادات الخط والألوان">
-                <b style="font-size:13px;">⚙️ الخط والألوان</b>
-                <div class="settings-row">
-                    <label for="appFontSelect">نوع الخط</label>
-                    <select id="appFontSelect" onchange="setAppFont(this.value)">
-                        <option value="'Noto Naskh Arabic', serif">نسخ واضح</option>
-                        <option value="'Amiri', serif">أميري</option>
-                        <option value="'Cairo', sans-serif">كايرو</option>
-                        <option value="'Tajawal', sans-serif">تجوال</option>
-                        <option value="system-ui, sans-serif">خط النظام</option>
-                    </select>
-                </div>
-                <div class="settings-row">
-                    <label for="appFontSize">حجم الخط <span id="appFontSizeLabel">18</span></label>
-                    <input id="appFontSize" type="range" min="16" max="32" step="1" value="18" oninput="setAppFontSize(this.value)">
-                </div>
-                <div class="settings-row">
-                    <label for="themeColor">لون التطبيق الأساسي</label>
-                    <input type="color" id="themeColor" value="#65764b" onchange="changeTheme(this.value)" aria-label="اختيار لون التطبيق">
-                </div>
-                <div><b style="font-size:12px">ألوان جاهزة للتطبيق كله</b>
-                    <div class="theme-palette" aria-label="اختيار ثيم التطبيق">
-                        <button class="theme-swatch" style="--swatch:#718454" title="زيتي" aria-label="زيتي" onclick="applyAppPalette('olive')"></button>
-                        <button class="theme-swatch" style="--swatch:#668b83" title="أخضر مائي" aria-label="أخضر مائي" onclick="applyAppPalette('sage')"></button>
-                        <button class="theme-swatch" style="--swatch:#8b789e" title="موف هادئ" aria-label="موف هادئ" onclick="applyAppPalette('mauve')"></button>
-                        <button class="theme-swatch" style="--swatch:#9a765e" title="بني" aria-label="بني" onclick="applyAppPalette('brown')"></button>
-                        <button class="theme-swatch" style="--swatch:#6683a2" title="أزرق" aria-label="أزرق" onclick="applyAppPalette('blue')"></button>
-                        <button class="theme-swatch" style="--swatch:#ad7884" title="وردي هادئ" aria-label="وردي هادئ" onclick="applyAppPalette('rose')"></button>
-                    </div>
-                </div>
-                <button class="small-btn" type="button" onclick="resetAppearanceSettings()">استعادة الإعدادات الافتراضية</button>
-            </div>
 
             <!-- 1. الشاشة الرئيسية -->
             <div id="page-home" class="page active">
-                <div class="banner">
-                    <div class="banner-top-row">
-                        <span id="hijriDate" title="التاريخ الهجري حسب تقويم الجهاز وقد يختلف يومًا عن الرؤية المحلية">التاريخ الهجري</span>
-                        <span id="liveClock" style="font-weight: bold;">18:36</span>
+                <div style="text-align:center;color:var(--box-text);font-size:12px;margin:0 0 9px;letter-spacing:.2px;">وَاذْكُر رَبَّكَ إِذَا نَسِيتَ</div>
+                <div class="home-hero">
+                    <div class="home-hero-art" aria-hidden="true"><span class="hero-glow"></span><span class="hero-book">۞</span><span class="hero-beads">● ● ● ● ●</span></div>
+                    <div class="home-hero-copy">
+                        <span class="home-hero-kicker">مساحة للطمأنينة والذكر</span>
+                        <h2>اللهم اجعل القرآن ربيع قلوبنا</h2>
+                        <p>ونور صدورنا وجلاء أحزاننا</p>
+                        <button class="home-hero-btn" onclick="switchPage('quran')">افتح المصحف <span>←</span></button>
                     </div>
-                    <div style="font-size: 15px; font-weight: bold; margin-bottom: 2px;">مواقيت الصلاة اليومية</div>
-                    <div id="prayerLocationLabel" style="font-size:10px;opacity:.85;text-align:center;margin:3px 0;">اختاري مدينتك أو حددي موقعك تلقائيًا</div>
-                    <div style="font-size:9px;opacity:.75;text-align:center;">التاريخ الهجري تقريبي حسب تقويم الجهاز وقد يختلف يومًا بحسب ثبوت الهلال.</div>
+                </div>
+                <div class="home-prayer-strip">
+                    <div class="home-prayer-head"><strong>مواقيت الصلاة</strong><span id="hijriDate">التاريخ الهجري</span></div>
+                    <div id="prayerLocationLabel" class="home-prayer-location">اختر مدينتك أو حدّد موقعك تلقائيًا</div>
                     <div class="prayer-times-mini" id="prayerTimesMini">
-                        <div class="prayer-mini-item">الفجر<b>--:--</b></div>
-                        <div class="prayer-mini-item">الشروق<b>--:--</b></div>
-                        <div class="prayer-mini-item">الظهر<b>--:--</b></div>
-                        <div class="prayer-mini-item">العصر<b>--:--</b></div>
-                        <div class="prayer-mini-item">المغرب<b>--:--</b></div>
-                        <div class="prayer-mini-item">العشاء<b>--:--</b></div>
+                        <div class="prayer-mini-item">الفجر<b>--:--</b></div><div class="prayer-mini-item">الشروق<b>--:--</b></div><div class="prayer-mini-item">الظهر<b>--:--</b></div><div class="prayer-mini-item">العصر<b>--:--</b></div><div class="prayer-mini-item">المغرب<b>--:--</b></div><div class="prayer-mini-item">العشاء<b>--:--</b></div>
                     </div>
-                    <button class="action-btn" onclick="requestPrayerLocation()" style="margin:6px auto 0;padding:5px 12px;width:auto;font-size:10px;">📍 تحديد موقعي تلقائيًا</button>
-                    <div style="display:flex;gap:6px;align-items:center;margin-top:7px;">
-                        <select id="prayerCitySelect" class="form-control" style="margin:0;flex:1;padding:6px;font-size:11px;">
-                            <option value="" selected>اختاري مدينتك</option><option value="arish">العريش</option><option value="cairo">القاهرة</option><option value="alex">الإسكندرية</option><option value="ismailia">الإسماعيلية</option><option value="suez">السويس</option><option value="port_said">بورسعيد</option><option value="mansoura">المنصورة</option><option value="tanta">طنطا</option><option value="assiut">أسيوط</option><option value="aswan">أسوان</option>
-                        </select>
-                        <button class="small-btn" onclick="loadSelectedCity()" style="margin:0;white-space:nowrap;">ضبط المدينة</button>
-                    </div>
-                    <div style="font-size:9px;opacity:.8;margin-top:4px;">طريقة الحساب: الهيئة المصرية العامة للمساحة · يمكنك تغيير المدينة يدويًا</div>
+                    <div class="home-prayer-controls"><button class="small-btn" onclick="requestPrayerLocation()">تحديد موقعي</button><select id="prayerCitySelect" class="form-control"><option value="" selected>اختر مدينتك</option><option value="arish">العريش</option><option value="cairo">القاهرة</option><option value="alex">الإسكندرية</option><option value="ismailia">الإسماعيلية</option><option value="suez">السويس</option><option value="port_said">بورسعيد</option><option value="mansoura">المنصورة</option><option value="tanta">طنطا</option><option value="assiut">أسيوط</option><option value="aswan">أسوان</option></select><button class="small-btn" onclick="loadSelectedCity()">ضبط</button></div>
                 </div>
 
-                <div class="grid-menu">
-                    <div class="grid-card" onclick="switchPage('quran')">
-                        <span>📖</span>
-                        <h4>القرآن الكريم</h4>
-                    </div>
-                    <div class="grid-card" onclick="switchPage('azkar')">
-                        <span>📿</span>
-                        <h4>الأذكار</h4>
-                    </div>
-                    <div class="grid-card" onclick="switchPage('duas')">
-                        <span>🤲</span>
-                        <h4>باب الأدعية</h4>
-                    </div>
-                    <div class="grid-card" onclick="switchPage('tasbeeh')">
-                        <span>🕊️</span>
-                        <h4>السبحة</h4>
-                    </div>
-                    <div class="grid-card" onclick="switchPage('library')">
-                        <span>📚</span>
-                        <h4>المكتبة العلمية</h4>
-                    </div>
-                    <div class="grid-card" onclick="switchPage('lessons')">
-                        <span>🎓</span>
-                        <h4>دروس المبتدئين</h4>
-                    </div>
-                    <div class="grid-card" onclick="switchPage('occasions')">
-                        <span>🌙</span>
-                        <h4>المناسبات</h4>
-                    </div>
-                    <div class="grid-card" onclick="switchPage('tracker')">
-                        <span>📝</span>
-                        <h4>وردِي اليومي</h4>
-                    </div>
-                    <div class="grid-card" onclick="switchPage('challenges')"><span>🏅</span><h4>التحديات</h4></div>
-                    <div class="grid-card" onclick="switchPage('quiz')"><span>❔</span><h4>بنك الأسئلة</h4></div>
-                    <div class="grid-card" onclick="switchPage('names')"><span>أسماء</span><h4>أسماء الله الحسنى</h4></div>
-                    <div class="grid-card" onclick="switchPage('ruqya')"><span>📖</span><h4>الرقية الشرعية</h4></div>
-                    <div class="grid-card" onclick="switchPage('radio')"><span>📻</span><h4>إذاعة القرآن</h4></div>
+                <div class="home-shortcuts">
+                    <button class="home-shortcut" onclick="switchPage('quran')"><span>▤</span><b>القرآن الكريم</b></button>
+                    <button class="home-shortcut" onclick="switchPage('azkar')"><span>۞</span><b>الأذكار</b></button>
+                    <button class="home-shortcut" onclick="switchPage('tasbeeh')"><span>◉</span><b>السبحة</b></button>
+                    <button class="home-shortcut" onclick="switchPage('library')"><span>▥</span><b>الكتب</b></button>
+                    <button class="home-shortcut" onclick="document.getElementById('homePrayerDetails').scrollIntoView({behavior:'smooth',block:'center'})"><span>☾</span><b>مواقيت الصلاة</b></button>
                 </div>
+                <div class="home-reading-card">
+                    <div class="home-reading-title"><span class="home-title-mark"></span><strong>اليوم مع القرآن</strong><button onclick="switchPage('quran')">المصحف ←</button></div>
+                    <div class="home-reading-body"><div class="home-reading-art">۞<small>وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</small></div><div class="home-reading-info"><span>متابعة القراءة</span><strong>تابع من موضعك الأخير</strong><small>احفظ موضع القراءة من داخل المصحف</small><button onclick="switchPage('quran')">متابعة القراءة ▣</button></div></div>
+                </div>
+                <div class="home-lower-grid">
+                    <div class="home-azkar-card"><div class="home-card-heading"><strong>أذكاري اليومية</strong><span>☼</span></div><div class="home-azkar-pill">أذكار الصباح</div><small>ابدأ وردك اليومي من الأذكار</small><button onclick="switchPage('azkar')">عرض الأذكار</button></div>
+                    <div class="home-quote-card"><span class="home-quote-heart">♡</span><p>ألا بذكر الله تطمئن القلوب</p><small>الرعد: ٢٨</small><div class="home-quote-dots">● ○ ○</div></div>
+                </div>
+                <div class="home-daily-content">
+                    <div class="home-daily-heading">زاد اليوم: آية وحديث</div>
+                    <div class="home-daily-columns"><div><b>آية اليوم</b><div id="dailyAyahText"></div><small id="dailyAyahMeaning"></small><small id="dailyAyahSource"></small></div><div><b>حديث اليوم</b><div id="dailyHadithText"></div><small id="dailyHadithSource"></small></div></div>
+                </div>
+                <div id="homePrayerDetails" class="home-prayer-footnote">طريقة الحساب: الهيئة المصرية العامة للمساحة · يمكنك تغيير المدينة من هنا</div>
 
-                <div class="section" style="padding: 10px;">
-                    <h3 style="font-size: 13px;">🌿 زاد اليوم: آية وحديث</h3>
-                    <div style="background:var(--container-bg);border:1px solid var(--border-color);border-radius:10px;padding:10px;margin-bottom:8px;text-align:right;">
-                        <b style="font-size:11px;color:var(--box-text);">📖 آية اليوم</b>
-                        <div id="dailyAyahText" style="font-size:14px;line-height:2.1;margin:7px 0;"></div>
-                        <div id="dailyAyahMeaning" class="subtle-note"></div>
-                        <div id="dailyAyahSource" style="font-size:10px;color:var(--box-text);"></div>
-                    </div>
-                    <div style="background:var(--container-bg);border:1px solid var(--border-color);border-radius:10px;padding:10px;text-align:right;">
-                        <b style="font-size:11px;color:var(--box-text);">🕊️ حديث اليوم</b>
-                        <div id="dailyHadithText" style="font-size:13px;line-height:2;margin:7px 0;"></div>
-                        <div id="dailyHadithSource" style="font-size:10px;color:var(--box-text);"></div>
-                    </div>
-                    <p class="subtle-note" style="margin-bottom:0;">يتغير المحتوى تلقائيًا كل يوم، مع ذكر مصدر الحديث ومرجع الآية.</p>
-                </div>
 
-                <div class="section" style="padding: 10px;">
-                    <h3 style="font-size: 13px;">📜 سؤال سريع من بنك الأسئلة</h3>
-                    <div id="quizQuestionText" style="font-size: 12px; font-weight: bold; text-align: center; margin-bottom: 6px;">جاري التحميل...</div>
-                    <div id="quizOptionsContainer" style="display: flex; flex-direction: column; gap: 4px;"></div>
-                    <div id="quizResultText" style="font-size: 11px; font-weight: bold; text-align: center; margin-top: 4px;"></div>
-                    <button class="action-btn" onclick="loadNewQuiz()" style="font-size: 11px; padding: 5px; margin-top: 6px;">سؤال آخر</button>
-                    <button class="small-btn" onclick="switchPage('quiz')" style="width:100%;margin-top:6px;">افتحي بنك الأسئلة كاملًا ←</button>
-                </div>
+
+                <a class="channel-join-fixed" href="https://whatsapp.com/channel/0029VbCN7CA2f3EOO9zLi613" target="_blank" rel="noopener noreferrer" aria-label="انضم لقناة ذَكِّر على واتساب">
+                    <span class="channel-join-mark">ذَكِّر</span><span>انضم لقناة ذَكِّر</span><span class="channel-join-arrow">↗</span>
+                </a>
             </div>
 
             <!-- 2. الأذكار الكاملة -->
@@ -896,15 +891,16 @@
             <div id="page-duas" class="page">
                 <div class="section">
                     <div id="duasIndexView">
-                        <h3>🤲 باب الأدعية من الكتاب والسنة</h3>
-                        <p class="subtle-note">اختاري بابًا لفتح صفحة مستقلة بالأدعية ومصادرها.</p>
-                        <input id="duaIndexSearch" class="form-control" placeholder="ابحثي عن باب دعاء..." oninput="renderDuaCategories(this.value)">
+                        <h3>🤲 الأدعية من القرآن والسنة</h3>
+                        <p class="subtle-note">الأدعية موجودة داخل الأبواب التالية؛ اضغط على اسم الباب لعرض النصوص والمصادر.</p>
+                        <p class="subtle-note">اختر بابًا لفتح صفحة مستقلة بالأدعية ومصادرها.</p>
+                        <input id="duaIndexSearch" class="form-control" placeholder="ابحث عن باب دعاء..." oninput="renderDuaCategories(this.value)">
                         <div id="duaCategories" class="azkar-accordion"></div>
                     </div>
                     <div id="duasDetailView" style="display:none;">
                         <button type="button" class="small-btn" onclick="backToDuaIndex()" style="width:100%;margin-bottom:10px;">→ العودة لأبواب الأدعية</button>
                         <h3 id="duaDetailTitle">الأدعية</h3>
-                        <input id="duaSearch" class="form-control" placeholder="ابحثي داخل هذا الباب..." oninput="renderDuas()">
+                        <input id="duaSearch" class="form-control" placeholder="ابحث داخل هذا الباب..." oninput="renderDuas()">
                         <div id="duasList" class="scrollable-list"></div>
                     </div>
                 </div>
@@ -957,10 +953,45 @@
                 <button class="nav-btn" onclick="navMoreGo('library',this)">المكتبة</button>
                 <button class="nav-btn" onclick="navMoreGo('tracker',this)">يوم المسلم</button>
                 <button class="nav-btn" onclick="navMoreGo('challenges',this)">التحديات</button>
+                <button class="nav-btn" onclick="navMoreGo('quiz',this)">❔ بنك الأسئلة</button>
                 <button class="nav-btn" onclick="navMoreGo('names',this)">أسماء الله الحسنى</button>
                 <button class="nav-btn" onclick="navMoreGo('ruqya',this)">الرقية الشرعية</button>
                 <button class="nav-btn" onclick="navMoreGo('radio',this)">إذاعة القرآن</button>
                 <button class="nav-btn" onclick="navMoreGo('favorites',this)">المفضلة</button>
+                <button class="nav-btn" id="settingsToggleBtn" type="button" onclick="toggleSettingsPanel()">⚙️ الخط والألوان</button>
+                <div id="settingsPanel" class="settings-panel" aria-label="إعدادات الخط والألوان">
+                    <b style="font-size:13px;">الخط والألوان</b>
+                    <div class="settings-row">
+                        <label for="appFontSelect">نوع الخط</label>
+                        <select id="appFontSelect" onchange="setAppFont(this.value)">
+                            <option value="'Noto Naskh Arabic', serif">نسخ واضح</option>
+                            <option value="'Amiri', serif">أميري</option>
+                            <option value="'Cairo', sans-serif">كايرو</option>
+                            <option value="'Tajawal', sans-serif">تجوال</option>
+                            <option value="system-ui, sans-serif">خط النظام</option>
+                        </select>
+                    </div>
+                    <div class="settings-row">
+                        <label for="appFontSize">حجم الخط <span id="appFontSizeLabel">18</span></label>
+                        <input id="appFontSize" type="range" min="16" max="32" step="1" value="18" oninput="setAppFontSize(this.value)">
+                    </div>
+                    <div class="settings-row">
+                        <label for="themeColor">لون التطبيق الأساسي</label>
+                        <input type="color" id="themeColor" value="#65764b" onchange="changeTheme(this.value)" aria-label="اختيار لون التطبيق">
+                    </div>
+                    <div><b style="font-size:12px">ألوان جاهزة للتطبيق كله</b>
+                        <div class="theme-palette" aria-label="اختيار ثيم التطبيق">
+                            <button class="theme-swatch" style="--swatch:#718454" title="زيتي" aria-label="زيتي" onclick="applyAppPalette('olive')"></button>
+                            <button class="theme-swatch" style="--swatch:#668b83" title="أخضر مائي" aria-label="أخضر مائي" onclick="applyAppPalette('sage')"></button>
+                            <button class="theme-swatch" style="--swatch:#8b789e" title="موف هادئ" aria-label="موف هادئ" onclick="applyAppPalette('mauve')"></button>
+                            <button class="theme-swatch" style="--swatch:#80624f" title="بني موكا" aria-label="بني موكا" onclick="applyAppPalette('brown')"></button>
+                            <button class="theme-swatch" style="--swatch:#c7ad83" title="بيج رملي" aria-label="بيج رملي" onclick="applyAppPalette('beige')"></button>
+                            <button class="theme-swatch" style="--swatch:#6683a2" title="أزرق" aria-label="أزرق" onclick="applyAppPalette('blue')"></button>
+                            <button class="theme-swatch" style="--swatch:#ad7884" title="وردي هادئ" aria-label="وردي هادئ" onclick="applyAppPalette('rose')"></button>
+                        </div>
+                    </div>
+                    <button class="small-btn" type="button" onclick="resetAppearanceSettings()">استعادة الإعدادات الافتراضية</button>
+                </div>
             </div>
         </div>
         <div class="nav-scrim" id="navScrim" onclick="closeNavMore()"></div>
@@ -1234,25 +1265,25 @@
         }
         async function loadSelectedCity(){
             const key=document.getElementById('prayerCitySelect').value,city=prayerCities[key];
-            const label=document.getElementById('prayerLocationLabel');if(!city){label.innerText='اختاري مدينتك أولًا لعرض المواقيت الصحيحة.';return;}label.innerText='جارٍ تحميل مواقيت '+city.name+'...';
+            const label=document.getElementById('prayerLocationLabel');if(!city){label.innerText='اختر مدينتك أولًا لعرض المواقيت الصحيحة.';return;}label.innerText='جارٍ تحميل مواقيت '+city.name+'...';
             try{await loadPrayerTimes(city.lat,city.lon,city.name);}catch(e){label.innerText='تعذر الاتصال بخدمة المواقيت. تحققي من الإنترنت ثم حاولي مجددًا.';}
         }
         function requestPrayerLocation(){
             const label=document.getElementById('prayerLocationLabel');
-            if(!window.isSecureContext||!navigator.geolocation){label.innerText='التحديد التلقائي غير متاح في طريقة فتح الملف؛ اختاري مدينتك يدويًا بالأسفل.';return;}
+            if(!window.isSecureContext||!navigator.geolocation){label.innerText='التحديد التلقائي غير متاح في طريقة فتح الملف؛ اختر مدينتك يدويًا بالأسفل.';return;}
             label.innerText='جارٍ طلب إذن الموقع...';
             navigator.geolocation.getCurrentPosition(async position=>{
                 try{await loadPrayerTimes(position.coords.latitude,position.coords.longitude,'موقعك الحالي');}
-                catch(error){label.innerText='تم تحديد الموقع لكن تعذر جلب المواقيت؛ اختاري مدينتك يدويًا.';}
+                catch(error){label.innerText='تم تحديد الموقع لكن تعذر جلب المواقيت؛ اختر مدينتك يدويًا.';}
             },error=>{
-                label.innerText=error.code===1?'إذن الموقع مرفوض. اختاري مدينتك يدويًا أو فعّلي إذن الموقع.':'تعذر تحديد الموقع. اختاري مدينتك يدويًا.';
+                label.innerText=error.code===1?'إذن الموقع مرفوض. اختر مدينتك يدويًا أو فعّلي إذن الموقع.':'تعذر تحديد الموقع. اختر مدينتك يدويًا.';
             },{enableHighAccuracy:true,timeout:20000,maximumAge:300000});
         }
         // استعادة آخر موقع محفوظ، وإلا نبدأ بالعريش كاختيار قابل للتغيير وليس كتحديد جغرافي للمستخدم.
         (function initPrayerLocation(){
             const saved=readStore('zakkir-prayer-location',null);
             if(saved?.lat&&saved?.lon){loadPrayerTimes(saved.lat,saved.lon,saved.label||'الموقع المحفوظ').catch(()=>{document.getElementById('prayerLocationLabel').innerText='تعذر تحديث المواقيت؛ اختاري المدينة يدويًا.';});}
-            else{document.getElementById('prayerCitySelect').value='';document.getElementById('prayerLocationLabel').innerText='اختاري مدينتك يدويًا أو حددي موقعك تلقائيًا.';}
+            else{document.getElementById('prayerCitySelect').value='';document.getElementById('prayerLocationLabel').innerText='اختر مدينتك يدويًا أو حددي موقعك تلقائيًا.';}
         })();
 
         // كل ذكر مستقل بعدد مرات واضح، ويختفي من القائمة عند إكماله.
@@ -1807,7 +1838,8 @@
             olive:{accent:'#718454',bg:'#f3f1e8',surface:'#fffdf7',box:'#e8eadf',text:'#343b2d',border:'#d8ddce'},
             sage:{accent:'#668b83',bg:'#eff4f1',surface:'#ffffff',box:'#e2eeea',text:'#30443f',border:'#d0e0da'},
             mauve:{accent:'#8b789e',bg:'#f4f0f6',surface:'#fff',box:'#ebe4f0',text:'#403748',border:'#ddd2e5'},
-            brown:{accent:'#9a765e',bg:'#f5f0eb',surface:'#fffdfb',box:'#eee4da',text:'#49382d',border:'#e0d1c4'},
+            brown:{accent:'#80624f',bg:'#eee7df',surface:'#faf7f2',box:'#e4d7ca',text:'#3e3028',border:'#d2c1b1'},
+            beige:{accent:'#b08f61',bg:'#f3ead9',surface:'#fffaf0',box:'#eadfc9',text:'#514535',border:'#dfd0b5'},
             blue:{accent:'#6683a2',bg:'#eff3f8',surface:'#fff',box:'#e3ebf4',text:'#304052',border:'#d2deeb'},
             rose:{accent:'#ad7884',bg:'#f7f0f2',surface:'#fffdfd',box:'#f0e3e7',text:'#49343a',border:'#e5d2d8'}
         };
@@ -1817,7 +1849,7 @@
             root.style.setProperty('--box-bg',p.box);root.style.setProperty('--text-color',p.text);
             root.style.setProperty('--border-color',p.border);changeTheme(p.accent);
             localStorage.setItem('zakkir-app-palette',name);
-            document.querySelectorAll('.theme-swatch').forEach(b=>b.setAttribute('aria-pressed',String(b.title===({olive:'زيتي',sage:'أخضر مائي',mauve:'موف هادئ',brown:'بني',blue:'أزرق',rose:'وردي هادئ'}[name]))));
+            document.querySelectorAll('.theme-swatch').forEach(b=>b.setAttribute('aria-pressed',String(b.title===({olive:'زيتي',sage:'أخضر مائي',mauve:'موف هادئ',brown:'بني موكا',beige:'بيج رملي',blue:'أزرق',rose:'وردي هادئ'}[name]))));
         }
         function changeTheme(hex) {
             const root=document.documentElement;
@@ -1964,7 +1996,7 @@
             const term=(document.getElementById('duaSearch')?.value||'').trim().toLowerCase();
             const filtered=duaItems.filter(d=>d.cat===activeDuaCategory&&(!term||(d.title+' '+d.text+' '+d.source+' '+duaCategoryNames[d.cat]).toLowerCase().includes(term)));
             list.innerHTML='';
-            if(!filtered.length){list.innerHTML='<p class="subtle-note">لا توجد أدعية مطابقة. جرّبي كلمة أخرى.</p>';return;}
+            if(!filtered.length){list.innerHTML='<p class="subtle-note">لا توجد أدعية مطابقة. جرّب كلمة أخرى.</p>';return;}
             filtered.forEach(d=>{const card=document.createElement('div');card.className='item-card';
                 const title=document.createElement('b');title.textContent=d.title;
                 const categoryLine=document.createElement('div');categoryLine.className='subtle-note';categoryLine.textContent=duaCategoryNames[d.cat]+' · '+d.kind;
@@ -1978,10 +2010,6 @@
         document.addEventListener('DOMContentLoaded',()=>{renderDuas();renderTasbeeh();});
 
     </script>
-
-    <a class="channel-join-fixed" href="https://whatsapp.com/channel/0029VbCN7CA2f3EOO9zLi613" target="_blank" rel="noopener noreferrer" aria-label="انضم لقناة ذَكِّر على واتساب">
-        <span class="channel-join-mark">ذَكِّر</span><span>انضم لقناة ذَكِّر</span><span class="channel-join-arrow">↗</span>
-    </a>
 
 </body>
 </html>
